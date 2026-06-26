@@ -1,0 +1,75 @@
+name: GlobusIMPSimulator
+options:
+  bundleIdPrefix: com.sid
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "13.0"
+
+settings:
+  base:
+    CLANG_ENABLE_OBJC_ARC: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    GCC_GENERATE_DEBUGGING_SYMBOLS: YES
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ONLY_ACTIVE_ARCH: NO
+
+targets:
+  GlobusIMPSimulator:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sid.globusimpsimulator
+        PRODUCT_NAME: GlobusIMPSimulator
+        INFOPLIST_FILE: Support/Info.plist
+        GCC_PRECOMPILE_PREFIX_HEADER: NO
+    dependencies: []
+  GlobusIMPSimulatorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: GlobusIMPSimulator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sid.globusimpsimulatortests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/GlobusIMPSimulator.app/Contents/MacOS/GlobusIMPSimulator"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  GlobusIMPSimulatorUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: GlobusIMPSimulator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sid.globusimpsimulatoruitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: GlobusIMPSimulator
+        # Ad-hoc signing + hardened runtime makes the XCTest runner reject the
+        # ad-hoc signed test bundle ("different Team IDs"). UI tests only run
+        # locally, so opt out of the hardened runtime for the runner.
+        ENABLE_HARDENED_RUNTIME: NO
+
+schemes:
+  GlobusIMPSimulator:
+    build:
+      targets:
+        GlobusIMPSimulator: all
+        GlobusIMPSimulatorTests: [test]
+        GlobusIMPSimulatorUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - GlobusIMPSimulatorTests
+        - GlobusIMPSimulatorUITests

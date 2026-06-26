@@ -1,0 +1,9 @@
+# XcodeGen: .xcodeproj is regenerated with `xcodegen generate`
+*.xcodeproj
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.swp
+.config

@@ -1,0 +1,1488 @@
+{
+ "meta": {
+  "title": "Vostok-1 radio communications",
+  "date": "12 April 1961",
+  "video": "https://www.youtube.com/watch?v=Lr60VlOAlZE",
+  "russianSource": "Izvestiya TsK KPSS, 1991, No. 5",
+  "englishSource": "English subtitles from the video, lightly edited"
+ },
+ "turns": [
+  {
+   "time": "07:44",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "У нас все идет отлично. Как чувствуете?",
+   "en": "Everything is going well for us. How do you feel?"
+  },
+  {
+   "time": "07:44",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял. У меня тоже идет все хорошо, самочувствие хорошее, сейчас будут закрывать люк № 1.",
+   "en": "I understand. Everything is going well with me too, I feel good. Hatch No. 1 is about to be closed."
+  },
+  {
+   "time": "07:47",
+   "speaker": "bikov",
+   "channel": "VHF",
+   "ru": "Как слышите? Проверяю связь из бункера.",
+   "en": "How do you hear me? I am checking communications from the bunker."
+  },
+  {
+   "time": "07:47",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо. Немножко потише говорите. Как поняли?",
+   "en": "I hear you well. Speak a little quieter. How did you understand?"
+  },
+  {
+   "time": "07:47",
+   "speaker": "bikov",
+   "channel": "VHF",
+   "ru": "Вас поняли.",
+   "en": "Understood."
+  },
+  {
+   "time": "07:50",
+   "speaker": "bikov",
+   "channel": "VHF",
+   "ru": "Передайте, Вы работали по КВ по одной или по обоим кнопкам?",
+   "en": "Tell me, did you work on VHF with one button or both?"
+  },
+  {
+   "time": "07:50",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Сейчас работал кнопкой на пульте. Сейчас работаю кнопкой на ручке управления. Работал с обоих кнопок. Вы слышите хорошо? Как поняли?",
+   "en": "I was working with the button on the control panel. Now I am using the button on the control handle. I have worked with both buttons. Do you hear me well? How did you understand?"
+  },
+  {
+   "time": "07:50",
+   "speaker": "bikov",
+   "channel": "VHF",
+   "ru": "Понял тебя. Хорошо слышу тебя обоими.",
+   "en": "I understand you. I hear you well on both buttons. Normal."
+  },
+  {
+   "time": "07:52",
+   "speaker": "gallay",
+   "channel": "VHF",
+   "ru": "Проверьте удобства пользования памяткой и видимость кодовой таблицы на «гастрономе». Как поняли?",
+   "en": "Yuri, check how convenient the memo is and whether the code table on the \"gastronome\" is visible. How did you understand?"
+  },
+  {
+   "time": "07:52",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас правильно, проверяю. Пользование памяткой и возможность считывания сигналов проверил, все нормально.",
+   "en": "I understand you correctly. Checking. I have checked the use of the memo and the readability of the signals. Everything is normal."
+  },
+  {
+   "time": "07:52",
+   "speaker": "gallay",
+   "channel": "VHF",
+   "ru": "Понял Вас. Ну, отлично, молодец.",
+   "en": "Understood. Well, excellent, well done."
+  },
+  {
+   "time": "07:54",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Юра, тебе привет коллективный от всех ребят. Сейчас был у них. Как понял?",
+   "en": "Yura, a collective greeting to you from all the guys. I have just been with them. How did you understand?"
+  },
+  {
+   "time": "07:54",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас. Большое спасибо. Передайте им самый горячий от меня.",
+   "en": "I understand. Thank you very much. Give them my warmest greetings."
+  },
+  {
+   "time": "07:54",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Добро.",
+   "en": "Good."
+  },
+  {
+   "time": "07:55",
+   "speaker": "rudnev",
+   "channel": "VHF",
+   "ru": "Как меня слышите?",
+   "en": "How do you hear me?"
+  },
+  {
+   "time": "07:55",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Слышу Вас хорошо. Как меня?",
+   "en": "I hear you well. How do you hear me?"
+  },
+  {
+   "time": "07:55",
+   "speaker": "rudnev",
+   "channel": "VHF",
+   "ru": "Слышу Вас хорошо. Подготовка изделия идет нормально. Все отлично, Юра.",
+   "en": "I hear you well. The preparation of the spacecraft is proceeding normally. Everything is excellent, Yura."
+  },
+  {
+   "time": "07:55",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял. Подготовка изделия нормально. У меня тоже. Самочувствие и настроение нормально, к старту готов.",
+   "en": "Understood. The spacecraft preparation is normal. Everything is fine with me too. I feel well, my mood is good, I am ready for launch."
+  },
+  {
+   "time": "07:55",
+   "speaker": "rudnev",
+   "channel": "VHF",
+   "ru": "Понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "07:56",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Юрий Алексеевич, как слышите меня?",
+   "en": "Yuri Alekseevich, how do you hear me?"
+  },
+  {
+   "time": "07:56",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Слышу Вас хорошо, знаю, с кем разговариваю.",
+   "en": "I hear you well. I know whom I am talking to."
+  },
+  {
+   "time": "07:56",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Юрий Алексеевич, я хочу Вам напомнить, что я не буду давать слово «секунды», а просто давать цифры примерно каждые полсотни, примерно: 50, 100, 150 и дальше. Понятно?",
+   "en": "Yuri Alekseevich, I want to remind you that I will not say the word \"seconds\"; I will simply give the numbers about every fifty: 50, 100, 150 and so on. Is that clear?"
+  },
+  {
+   "time": "07:56",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял, так я и думал.",
+   "en": "Understood. That is what I thought."
+  },
+  {
+   "time": "07:56",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Хорошо.",
+   "en": "Good."
+  },
+  {
+   "time": "07:57",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Прошу двадцатого на связь.",
+   "en": "I ask the Twentieth to come on the line."
+  },
+  {
+   "time": "07:57",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Двадцатый на связи.",
+   "en": "The Twentieth is on the line."
+  },
+  {
+   "time": "07:57",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Прошу при надежной связи на активном участке сообщить время позже или раньше до секунды старта, если таковое будет.",
+   "en": "With reliable communications during the active phase, I ask you to report the time, later or earlier, to the second of launch, if possible."
+  },
+  {
+   "time": "07:57",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понял Вас, понял. Ваша просьба будет выполнена, Юрий Алексеевич.",
+   "en": "Understood, understood. Your request will be fulfilled, Yuri Alekseevich."
+  },
+  {
+   "time": "07:58",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Юрий Алексеевич, у нас так получилось: после закрытия люка вроде один контактик не показал, что он прижался, поэтому мы, наверное, сейчас будем снимать люк и потом его поставим снова. Как поняли меня?",
+   "en": "Yuri Alekseevich, this is what happened: after the hatch was closed, one contact did not show that it was pressed, so we will probably remove the hatch now and then put it back. How did you understand me?"
+  },
+  {
+   "time": "07:58",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас правильно. Люк открыт, проверяют сигнализаторы.",
+   "en": "I understand you correctly. The hatch is open; the sensors are being checked."
+  },
+  {
+   "time": "07:58",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ну, отлично, хорошо.",
+   "en": "Well, excellent, good."
+  },
+  {
+   "time": "08:05",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Объявлена готовность часовая. Продолжайте осмотр оборудования. Как поняли?",
+   "en": "One-hour readiness has been declared. Continue inspecting the equipment. How did you understand?"
+  },
+  {
+   "time": "08:05",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял. Объявлена часовая готовность. Все нормально, самочувствие хорошее, настроение бодрое, к старту готов.",
+   "en": "I understand. One-hour readiness has been declared. Everything is normal, I feel well, my mood is cheerful, I am ready for launch."
+  },
+  {
+   "time": "08:05",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Понял отлично тебя, Юра.",
+   "en": "I hear you perfectly, Yura."
+  },
+  {
+   "time": "08:06",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ты сейчас работаешь на ларинге или ДЭМШе?",
+   "en": "Are you working on the laryngophone or the DEMS now?"
+  },
+  {
+   "time": "08:06",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Работаю на ДЭМШ.",
+   "en": "I am working on the DEMS."
+  },
+  {
+   "time": "08:06",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Понял тебя.",
+   "en": "Understood."
+  },
+  {
+   "time": "08:06",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Проверяю связь. Как слышите?",
+   "en": "Checking communications. How do you hear me?"
+  },
+  {
+   "time": "08:06",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо. Как меня?",
+   "en": "I hear you well. How do you hear me?"
+  },
+  {
+   "time": "08:06",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас слышу отлично.",
+   "en": "I hear you perfectly."
+  },
+  {
+   "time": "08:07",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Пакет смотрел? До него можно дотянуться? Посмотри пакет и доложи.",
+   "en": "Have you looked at the package? Can you reach it? Look at the package and report."
+  },
+  {
+   "time": "08:07",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Пакет проверил. Дотянуться легко, свободно. Как поняли?",
+   "en": "I have checked the package. It is easy to reach, freely. How did you understand?"
+  },
+  {
+   "time": "08:07",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас понял, хорошо.",
+   "en": "Understood, good."
+  },
+  {
+   "time": "08:08",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вот сейчас уходят железнодорожные вагоны. Интересно: Вы слышите или нет?",
+   "en": "The railway cars are leaving now. Interesting: can you hear them or not?"
+  },
+  {
+   "time": "08:08",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Ухода этих вагонов не слышу: больно шум большой, слышу Вас только.",
+   "en": "I cannot hear the cars leaving: the noise is too loud. I hear only you."
+  },
+  {
+   "time": "08:08",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Ясно, Вас понял.",
+   "en": "Clear, understood."
+  },
+  {
+   "time": "08:10",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Объявлена 50-минутная готовность.",
+   "en": "Fifty-minute readiness has been declared."
+  },
+  {
+   "time": "08:10",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: объявлена 50-минутная готовность.",
+   "en": "I understand: fifty-minute readiness has been declared."
+  },
+  {
+   "time": "08:13",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Как слышите меня? Крышку уже начали ставить, наверно?",
+   "en": "How do you hear me? They have probably started putting the cover on?"
+  },
+  {
+   "time": "08:13",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо. Крышку уже, очевидно, кончают заворачивать.",
+   "en": "I hear you well. They are probably finishing tightening the cover."
+  },
+  {
+   "time": "08:13",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понял Вас, у нас все хорошо.",
+   "en": "Understood. Everything is fine with us."
+  },
+  {
+   "time": "08:13",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "У меня тоже все хорошо. Самочувствие хорошее, настроение бодрое.",
+   "en": "Everything is fine with me too. I feel well, my mood is cheerful."
+  },
+  {
+   "time": "08:13",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ну, очень хорошо. Только что справлялись из Москвы о Вашем самочувствии. Мы туда передали, что все нормально.",
+   "en": "Very good. Moscow has just asked about your condition. We reported that everything is normal."
+  },
+  {
+   "time": "08:13",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас.",
+   "en": "Understood."
+  },
+  {
+   "time": "08:14",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Юра, ну, не скучаешь там?",
+   "en": "Yura, are you bored there?"
+  },
+  {
+   "time": "08:14",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Если есть музычка, можно немножко пустить.",
+   "en": "If there is some music, you could play a little."
+  },
+  {
+   "time": "08:14",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Одну минутку.",
+   "en": "One minute."
+  },
+  {
+   "time": "08:15",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Вы, наверно, сейчас слышите шум. Это опускают площадки обслуживания. На фермах работы все окончены. Как поняли?",
+   "en": "You can probably hear the noise now. They are lowering the service platforms. All work on the gantries is finished. How did you understand?"
+  },
+  {
+   "time": "08:15",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: опускают площадки обслуживания, но я шума не слышу. Некоторые колебания ощущаю.",
+   "en": "I understand: the service platforms are being lowered, but I do not hear the noise. I feel some vibration."
+  },
+  {
+   "time": "08:15",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понятно, понятно. Все нормально. Станция «Заря», я «Заря-1». Выполните просьбу «Кедра». Дайте ему музычку, дайте ему музычку.",
+   "en": "Clear, clear. Everything is fine. Station \"Zarya\", this is \"Zarya-1\". Fulfill Kedr's request. Give him some music, give him music."
+  },
+  {
+   "time": "08:15",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Вы слышали? Отвечает «Заря»: постараюсь выполнить Вашу просьбу. Вот давайте музычку, а то скучно.",
+   "en": "Did you hear? \"Zarya\" answers: I will try to fulfill your request. Let us have some music, otherwise it is boring."
+  },
+  {
+   "time": "08:17",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ну, как? — Музыка есть?",
+   "en": "Well, how is it? Is there music?"
+  },
+  {
+   "time": "08:17",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Пока музыки нет, но, надеюсь, сейчас будет.",
+   "en": "There is no music yet, but I hope it will be soon."
+  },
+  {
+   "time": "08:17",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ну, ты слышал, как пообещали?",
+   "en": "Well, did you hear what they promised?"
+  },
+  {
+   "time": "08:17",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ну, как музыку дали Вам, нет?",
+   "en": "Well, did they give you music or not?"
+  },
+  {
+   "time": "08:17",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Пока не дали.",
+   "en": "Not yet."
+  },
+  {
+   "time": "08:19",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понятно, это же музыканты: пока туда, пока сюда, не так то быстро дело делается, как сказка сказывается, Юрий Алексеевич.",
+   "en": "I see, they are musicians: while they get here and there, things are not done as quickly as a fairy tale is told, Yuri Alekseevich."
+  },
+  {
+   "time": "08:19",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Дали про любовь.",
+   "en": "They played something about love."
+  },
+  {
+   "time": "08:19",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Дали музычку про любовь? Это толково, Юрий Алексеевич, я считаю.",
+   "en": "They gave you music about love? That is sensible, I think, Yuri Alekseevich."
+  },
+  {
+   "time": "08:19",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Юра, ну, что, дали музыку, да?",
+   "en": "Yura, well, did they give you music, right?"
+  },
+  {
+   "time": "08:19",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Музыку дали, все хорошо.",
+   "en": "The music is on, everything is fine."
+  },
+  {
+   "time": "08:19",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ну, добро, значит, тебе будет не так скучно.",
+   "en": "Good, so you will not be so bored."
+  },
+  {
+   "time": "08:20",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Юра, ребята все довольны очень тем, что у тебя все хорошо и все нормально. Понял?",
+   "en": "Yura, the guys are all very happy that everything is fine with you. Understood?"
+  },
+  {
+   "time": "08:20",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял. Сердечный привет им. Слушаю Утесова. От души — «Ландыши».",
+   "en": "Understood. My heartfelt greetings to them. I am listening to Utyosov. \"Lilies of the Valley\", from the heart."
+  },
+  {
+   "time": "08:20",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ну, давай, давай, слушай.",
+   "en": "Well, go on, go on, listen."
+  },
+  {
+   "time": "08:25",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Герметичность проверена — все в норме, в полном порядке. Как поняли?",
+   "en": "The seal has been checked — everything is normal, in complete order. How did you understand?"
+  },
+  {
+   "time": "08:25",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: герметичность в порядке. Слышу и наблюдаю: герметичность проверили. Они что-то там постукивают немножко.",
+   "en": "I understand: the seal is in order. I hear and see that they have checked it. They are knocking a little somewhere."
+  },
+  {
+   "time": "08:25",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ну, вот и отлично, все хорошо.",
+   "en": "Well, excellent, everything is fine."
+  },
+  {
+   "time": "08:27",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Смотрели сейчас Вас по телевидению — все нормально, вид у Вас порадовал нас: бодрый. Как слышите меня?",
+   "en": "We have just watched you on television — everything is normal; your appearance pleased us: cheerful. How do you hear me?"
+  },
+  {
+   "time": "08:27",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо. Самочувствие хорошее, настроение бодрое, к старту готов.",
+   "en": "I hear you well. I feel well, my mood is cheerful, I am ready for launch."
+  },
+  {
+   "time": "08:27",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ну, отлично, хорошо. У нас идет все нормально.",
+   "en": "Excellent, good. Everything is going normally with us."
+  },
+  {
+   "time": "08:30",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Юра, ну, сейчас не скучно?",
+   "en": "Yura, are you not bored now?"
+  },
+  {
+   "time": "08:30",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Хорошо. Про любовь поют там.",
+   "en": "Good. They are singing about love there."
+  },
+  {
+   "time": "08:30",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ну как дела, Юра? У нас все нормально, идет подготовка. Здесь хорошо идет, без всяких запинок, без всего. Ребята сейчас едут на «Зарю».",
+   "en": "How are things, Yura? Everything is normal with us; preparations are under way. Everything is going well here, without any hitches. The guys are now going to \"Zarya\"."
+  },
+  {
+   "time": "08:30",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял. У меня тоже все хорошо: спокоен, самочувствие хорошее. Привет ребятам. Все время чувствую их хорошую дружескую поддержку. Они вместе со мной.",
+   "en": "Understood. Everything is fine with me too: calm, I feel well. Greetings to the guys. All the time I feel their good, friendly support. They are with me."
+  },
+  {
+   "time": "08:30",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Ну, добро, добро, Юра.",
+   "en": "Good, good, Yura."
+  },
+  {
+   "time": "08:32",
+   "speaker": "popovich",
+   "channel": "VHF",
+   "ru": "Юра, тебе тоже все желают, все подходят и говорят, чтобы передать тебе всего, счастливого пути и все, все, все, понял? Всего хорошего. Все желают только добра.",
+   "en": "Yura, everyone wishes you the same; everyone comes up and asks me to pass on all the best, a happy journey and everything, everything, everything. Understood? All the best. Everyone wishes you only good."
+  },
+  {
+   "time": "08:32",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял. Большое спасибо, сердечное спасибо.",
+   "en": "Understood. Thank you very much, heartfelt thanks."
+  },
+  {
+   "time": "08:32",
+   "speaker": "rudnev",
+   "channel": "VHF",
+   "ru": "Говорит Руднев. Вашим здоровьем и самочувствием интересовались товарищи из Москвы. Передали, что Вы себя хорошо чувствуете и, значит, готовы к дальнейшим делам.",
+   "en": "Rudnev speaking. Comrades in Moscow asked about your health and well-being. We reported that you feel well and are therefore ready for further work."
+  },
+  {
+   "time": "08:32",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Доложили правильно. Самочувствие хорошее, настроение бодрое, к дальнейшей работе готов.",
+   "en": "You reported correctly. I feel well, my mood is cheerful, I am ready for further work."
+  },
+  {
+   "time": "08:32",
+   "speaker": "rudnev",
+   "channel": "VHF",
+   "ru": "Поняли тебя.",
+   "en": "Understood."
+  },
+  {
+   "time": "08:33",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Займите исходное положение для регистрации физиологических функций.",
+   "en": "Take the starting position for the recording of physiological functions."
+  },
+  {
+   "time": "08:33",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Исходное положение для регистрации физиологических функций занял.",
+   "en": "I have taken the starting position for the recording of physiological functions."
+  },
+  {
+   "time": "08:33",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "08:35",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Сейчас будут отводить установщик. Как понял?",
+   "en": "They are about to move the installer away. How did you understand?"
+  },
+  {
+   "time": "08:35",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: будут отводить установщик.",
+   "en": "I understand: they are about to move the installer away."
+  },
+  {
+   "time": "08:37",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Стрела установщика отошла нормально. Как поняли?",
+   "en": "The installer arm has moved away normally. How did you understand?"
+  },
+  {
+   "time": "08:37",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас: стрела установщика отошла нормально.",
+   "en": "I understand: the installer arm has moved away normally."
+  },
+  {
+   "time": "08:40",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Юрий Алексеевич, мы сейчас вот эту переговорную точку переносим отсюда, со старта, в бункер. Так что у Вас будет пятиминутная пауза, а в бункер переходят Николай Петрович и Павел Романович. Я остаюсь пока здесь до пятиминутной готовности. Но они будут транслировать, что я им буду говорить. Поняли меня?",
+   "en": "Yuri Alekseevich, we are now moving this communications point from the launch site to the bunker. So you will have a five-minute pause, and Nikolai Petrovich and Pavel Romanovich are moving into the bunker. I will stay here until the five-minute readiness. But they will relay what I tell them. Did you understand me?"
+  },
+  {
+   "time": "08:40",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас: сейчас со старта переходят в бункер, минутный перерыв, затем передачу будете осуществлять через них.",
+   "en": "I understand: they are moving from the launch site to the bunker, a five-minute break, then you will communicate through them."
+  },
+  {
+   "time": "08:40",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ну, вот, все нормально: сейчас отводим фермы, все идет по графику, на машине все идет хорошо.",
+   "en": "Well, everything is normal: we are moving the gantries away, everything is on schedule, the spacecraft is doing well."
+  },
+  {
+   "time": "08:40",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Тоже все превосходно. Как по данным медицины — сердце бьется?",
+   "en": "Everything is excellent with me too. According to the medical data, is the heart beating?"
+  },
+  {
+   "time": "08:41",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Как меня слышите?",
+   "en": "How do you hear me?"
+  },
+  {
+   "time": "08:41",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо. Как меня?",
+   "en": "I hear you well. How do you hear me?"
+  },
+  {
+   "time": "08:41",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас слышу отлично. Пульс у Вас 64, дыхание 24. Все идет нормально.",
+   "en": "I hear you perfectly. Your pulse is 64, breathing 24. Everything is going normally."
+  },
+  {
+   "time": "08:41",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял. Значит, сердце бьется.",
+   "en": "Understood. So the heart is beating."
+  },
+  {
+   "time": "08:45",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Какая сейчас готовность?",
+   "en": "What is the readiness now?"
+  },
+  {
+   "time": "08:45",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "15-минутная готовность. Напоминаю: оденьте перчатки. Как поняли?",
+   "en": "Fifteen-minute readiness. I remind you: put on your gloves. How did you understand?"
+  },
+  {
+   "time": "08:45",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: 15-минутная готовность, одеть перчатки. Выполняю. Перчатки одел, все нормально.",
+   "en": "I understand: fifteen-minute readiness, put on gloves. I am doing it. Gloves are on, everything is normal."
+  },
+  {
+   "time": "08:46",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "08:48",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Магнитофон на автоматическую и ручную запись не работает: очевидно, кончилась пленка. Прошу перемотать.",
+   "en": "The tape recorder for automatic and manual recording is not working: apparently the tape has run out. Please rewind it."
+  },
+  {
+   "time": "08:48",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Я Вас понял: передам команду. Идет перемотка ленты. Горит ли у Вас лампочка?",
+   "en": "I understand: I will pass on the command. The tape is being rewound. Is your lamp on?"
+  },
+  {
+   "time": "08:50",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас: идет перемотка. Пусть перемотают всю пленку.",
+   "en": "I understand: it is rewinding. Let them rewind the whole tape."
+  },
+  {
+   "time": "08:50",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Понял, все в порядке.",
+   "en": "Understood, everything is in order."
+  },
+  {
+   "time": "08:55",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Объявлена 10-минутная готовность. Как у Вас гермошлем, закрыт? Закройте гермошлем, доложите.",
+   "en": "Ten-minute readiness has been declared. How is your pressure helmet, is it closed? Close the pressure helmet and report."
+  },
+  {
+   "time": "08:55",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: объявлена 10-минутная готовность. Гермошлем закрыл. Все нормально, самочувствие хорошее, к старту готов.",
+   "en": "I understand: ten-minute readiness has been declared. I have closed the pressure helmet. Everything is normal, I feel well, I am ready for launch."
+  },
+  {
+   "time": "08:55",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "08:56",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Готовность 5 мин. Поставьте громкость на полную, громкость на полную.",
+   "en": "Five-minute readiness. Turn the volume to full, full volume."
+  },
+  {
+   "time": "08:56",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: объявлена 5-минутная готовность, поставить громкость на полную. Полную громкость ввел.",
+   "en": "I understand: five-minute readiness has been declared, turn the volume to full. I have set full volume."
+  },
+  {
+   "time": "08:58",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Все идет нормально. Займите исходное положение для регистрации физиологических функций.",
+   "en": "Everything is going normally. Take the starting position for the recording of physiological functions."
+  },
+  {
+   "time": "08:58",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял. Все идет нормально, занять исходное положение для регистрации физиологических функций. Положение занял.",
+   "en": "I understand. Everything is going normally; take the starting position for the recording of physiological functions. I have taken the position."
+  },
+  {
+   "time": "08:58",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:00",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "У нас все нормально. До начала наших операций — до минутной готовности — еще пара минут. Как слышите меня?",
+   "en": "Everything is normal with us. There are still a couple of minutes before the start of our operations, until minute readiness. How do you hear me?"
+  },
+  {
+   "time": "09:00",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Я слышу Вас хорошо. Вас понял: до начала операции осталось еще парочка минут. Самочувствие хорошее, настроение бодрое, к старту готов, все нормально.",
+   "en": "I hear you well. I understand: there are still a couple of minutes before the operation. I feel well, my mood is cheerful, I am ready for launch, everything is normal."
+  },
+  {
+   "time": "09:00",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понял Вас, понял хорошо.",
+   "en": "Understood, understood well."
+  },
+  {
+   "time": "09:02",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Минутная готовность. Как Вы слышите?",
+   "en": "Minute readiness. How do you hear me?"
+  },
+  {
+   "time": "09:02",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял: минутная готовность. Занимал исходное положение, занял, поэтому несколько задержался с ответом.",
+   "en": "I understand: minute readiness. I was taking the starting position and have taken it, so I was a little late in answering."
+  },
+  {
+   "time": "09:02",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понял Вас.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:03",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Во время запуска можете мне не отвечать. Ответьте, как у Вас появится возможность, потому что я буду транслировать подробности.",
+   "en": "During the launch you need not answer me. Answer as soon as you have the opportunity, because I will be broadcasting the details."
+  },
+  {
+   "time": "09:03",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:03",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ключ на старт! Дается продувка.",
+   "en": "Key to start! Purge is being given."
+  },
+  {
+   "time": "09:03",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:04",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Ключ поставлен на дренаж.",
+   "en": "The key is set to drain."
+  },
+  {
+   "time": "09:04",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:05",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Все нормально: дренажные клапана закрылись.",
+   "en": "Everything is normal: the drain valves have closed."
+  },
+  {
+   "time": "09:05",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас. Настроение бодрое, самочувствие хорошее, к старту готов.",
+   "en": "Understood. My mood is cheerful, I feel well, I am ready for launch."
+  },
+  {
+   "time": "09:05",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Отлично.",
+   "en": "Excellent."
+  },
+  {
+   "time": "09:06",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Идут наддувы, отошла кабель-мачта, все нормально.",
+   "en": "Pressurization is under way, the cable mast has moved away, everything is normal."
+  },
+  {
+   "time": "09:06",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас, почувствовал. Слышу работу клапанов.",
+   "en": "Understood, I felt it. I hear the valves working."
+  },
+  {
+   "time": "09:06",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понял Вас. Хорошо.",
+   "en": "Understood. Good."
+  },
+  {
+   "time": "09:07",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Дается зажигание…",
+   "en": "Ignition is being given..."
+  },
+  {
+   "time": "09:07",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял: дается зажигание.",
+   "en": "Understood: ignition is being given."
+  },
+  {
+   "time": "09:07",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Предварительная ступень… Промежуточная… Главная… Подъем!",
+   "en": "Preliminary stage... Intermediate... Main... Lift-off!"
+  },
+  {
+   "time": "09:07",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Поехали!.. Шум в кабине слабо слышно. Все проходит нормально, самочувствие хорошее, настроение бодрое, все нормально.",
+   "en": "Let us go!.. The noise in the cabin is faintly audible. Everything is going normally, I feel well, my mood is cheerful, everything is normal."
+  },
+  {
+   "time": "09:07",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Мы все желаем Вам доброго полета, все нормально.",
+   "en": "We all wish you a good flight, everything is normal."
+  },
+  {
+   "time": "09:07",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "До свидания, до скорой встречи, дорогие друзья!",
+   "en": "Goodbye, see you soon, dear friends!"
+  },
+  {
+   "time": "09:07",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "До свидания, до скорой встречи!",
+   "en": "Goodbye, see you soon!"
+  },
+  {
+   "time": "09:07",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вибрация учащается, шум несколько нарастает…",
+   "en": "The vibration is increasing, the noise is growing somewhat..."
+  },
+  {
+   "time": "09:08",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Время 70..",
+   "en": "Time 70."
+  },
+  {
+   "time": "09:08",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас, 70. Самочувствие отличное, продолжаю полет, растут перегрузки, все хорошо.",
+   "en": "Understood, 70. I feel excellent, I continue the flight, the G-loads are growing, everything is fine."
+  },
+  {
+   "time": "09:09",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Сто. Как чувствуете?",
+   "en": "One hundred. How do you feel?"
+  },
+  {
+   "time": "09:09",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Самочувствие хорошее. Как у Вас?",
+   "en": "I feel good. How are you?"
+  },
+  {
+   "time": "09:09",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "По скорости и времени все нормально. Как чувствуете себя?",
+   "en": "Speed and time are all normal. How do you feel?"
+  },
+  {
+   "time": "09:09",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Чувствую себя хорошо…",
+   "en": "I feel good..."
+  },
+  {
+   "time": "09:09",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Все в порядке, машина идет хорошо.",
+   "en": "Everything is in order, the machine is going well."
+  },
+  {
+   "time": "09:10",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Сброшен конус, все нормально. Как самочувствие?",
+   "en": "The cone has been jettisoned, everything is normal. How do you feel?"
+  },
+  {
+   "time": "09:10",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Сброс головного обтекателя… Вижу Землю… Несколько растут перегрузки, самочувствие отличное, настроение бодрое.",
+   "en": "...The head fairing has been jettisoned... I see the Earth... The G-loads are increasing somewhat, I feel excellent, my mood is cheerful."
+  },
+  {
+   "time": "09:11",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Молодец, отлично! Все идет хорошо.",
+   "en": "Well done, excellent! Everything is going well."
+  },
+  {
+   "time": "09:11",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Наблюдаю облака… Место посадки… Красиво, красота-то какая! Как слышите?",
+   "en": "I observe clouds... The landing site... Beautiful, what a beauty! How do you hear me?"
+  },
+  {
+   "time": "09:11",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Слышим Вас отлично, продолжайте полет.",
+   "en": "We hear you perfectly, continue the flight."
+  },
+  {
+   "time": "09:11",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Полет продолжается хорошо, перегрузки растут, медленное вращение, все переносится хорошо, перегрузки небольшие, самочувствие отличное. В иллюминаторе «взора» наблюдаю Землю: все больше закрывается облаками.",
+   "en": "The flight continues well, the G-loads are growing, there is a slow rotation, everything is tolerated well, the G-loads are small, I feel excellent. Through the \"Vzor\" window I observe the Earth: it is increasingly covered by clouds."
+  },
+  {
+   "time": "09:11",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Все идет нормально. Вас поняли, слышим отлично.",
+   "en": "Everything is going normally. Understood, we hear you perfectly."
+  },
+  {
+   "time": "09:12",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Произошло выключение второй ступени.",
+   "en": "The second stage has shut down."
+  },
+  {
+   "time": "09:12",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Работает то, что нужно. Последний этап. Все нормально.",
+   "en": "What is needed is working. The final stage. Everything is normal."
+  },
+  {
+   "time": "09:12",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас: слышал включение. Самочувствие отличное. Наблюдаю Землю: видимость хорошая,…настроение бодрое, перегрузки растут, чувствую отлично.",
+   "en": "Understood: I heard the ignition. I feel excellent. I observe the Earth: visibility is good... my mood is cheerful, the G-loads are growing, I feel excellent."
+  },
+  {
+   "time": "09:12",
+   "speaker": "korolev",
+   "channel": "VHF",
+   "ru": "Понял Вас.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:13",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Все идет хорошо. Как слышите? Как самочувствие?",
+   "en": "Everything is going well. How do you hear me? How do you feel?"
+  },
+  {
+   "time": "09:13",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Слышу Вас отлично. Самочувствие отличное, полет продолжается хорошо. Наблюдаю Землю, видимость хорошая, различить, видеть можно все, некоторое пространство покрыто кучевой облачностью, полет продолжается, все нормально.",
+   "en": "I hear you perfectly. I feel excellent, the flight continues well. I observe the Earth, visibility is good; you can distinguish everything, some areas are covered with cumulus clouds; the flight continues, everything is normal."
+  },
+  {
+   "time": "09:13",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Вас понял, молодец! Связь отлично держите, продолжайте в том же духе.",
+   "en": "Understood, well done! You are keeping communications excellently; continue in the same spirit."
+  },
+  {
+   "time": "09:14",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Все работает отлично, идем дальше.",
+   "en": "Everything is working excellently; we are moving on."
+  },
+  {
+   "time": "09:15",
+   "speaker": "kamanin",
+   "channel": "VHF",
+   "ru": "Как самочувствие?",
+   "en": "How do you feel?"
+  },
+  {
+   "time": "09:15",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Слышу Вас очень слабо, настроение бодрое, самочувствие хорошее, продолжаю полет, все идет хорошо, машина работает нормально.",
+   "en": "I hear you very faintly. My mood is cheerful, I feel well, I continue the flight, everything is going well, the machine is working normally."
+  },
+  {
+   "time": "09:16",
+   "speaker": "seleznev",
+   "channel": "VHF",
+   "ru": "Вас понял, я 22-й.",
+   "en": "Understood, I am 22nd."
+  },
+  {
+   "time": "09:17",
+   "speaker": "seleznev",
+   "channel": "VHF",
+   "ru": "Как самочувствие?",
+   "en": "How do you feel?"
+  },
+  {
+   "time": "09:17",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо, самочувствие отличное, машина работает нормально. В иллюминатор «взора» наблюдаю Землю. Все нормально. Привет. Как поняли меня?",
+   "en": "I hear you well. I feel excellent, the machine is working normally. Through the \"Vzor\" window I observe the Earth. Everything is normal. Greetings. How did you understand me?"
+  },
+  {
+   "time": "09:17",
+   "speaker": "seleznev",
+   "channel": "VHF",
+   "ru": "Вас поняли.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:17",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял. Знаю, с кем связь имею. Привет.",
+   "en": "Understood. I know with whom I am in contact. Greetings."
+  },
+  {
+   "time": "09:21",
+   "speaker": "titarev",
+   "channel": "VHF",
+   "ru": "Как Ваше самочувствие? Я 22-й.",
+   "en": "How do you feel? I am 22nd."
+  },
+  {
+   "time": "09:21",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Самочувствие отличное, продолжаю полет. Машина работает отлично. В иллюминаторы наблюдаю Землю, небо, горизонт. Полет проходит нормально. Как поняли меня?",
+   "en": "I feel excellent, I continue the flight. The machine is working excellently. Through the windows I observe the Earth, the sky, the horizon. The flight is proceeding normally. How did you understand me?"
+  },
+  {
+   "time": "09:21",
+   "speaker": "seleznev",
+   "channel": "VHF",
+   "ru": "Поняли Вас.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:25",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "«Заря-3» на связь. Как меня слышите? «Заря-3», как меня слышите, как меня слышите? «Весну» не слышу, не слышу «Весну»…",
+   "en": "\"Zarya-3\", come on the line. How do you hear me? \"Zarya-3\", how do you hear me, how do you hear me? I do not hear \"Vesna\", I do not hear \"Vesna\"..."
+  },
+  {
+   "time": "09:25",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Вас понял, слышу удовлетворительно.",
+   "en": "Understood, I hear you satisfactorily."
+  },
+  {
+   "time": "09:25",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Полет проходит хорошо, все идет хорошо. Что можете мне сообщить?",
+   "en": "The flight is going well, everything is going well. What can you tell me?"
+  },
+  {
+   "time": "09:26",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Полет проходит успешно. Чувство невесомости нормальное. Самочувствие хорошее. Все приборы, вся система работают хорошо. Что можете мне сообщить?",
+   "en": "The flight is proceeding successfully. The feeling of weightlessness is normal. I feel well. All instruments and the whole system are working well. What can you tell me?"
+  },
+  {
+   "time": "09:26",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Слышу Вас хорошо, приборы работают нормально, самочувствие нормальное.",
+   "en": "I hear you well, the instruments are working normally, I feel normal."
+  },
+  {
+   "time": "09:26",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу отлично. Что можете сообщить о полете? Что сообщить мне можете?",
+   "en": "I hear you perfectly. What can you report about the flight? What can you tell me?"
+  },
+  {
+   "time": "09:26",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Указаний от 20-го не поступает, полет проходит нормально.",
+   "en": "No instructions from the Twentieth have been received; the flight is proceeding normally."
+  },
+  {
+   "time": "09:27",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Понял Вас, от 20-го указаний не поступает. Сообщите ваши данные о полете! Привет Блондину!",
+   "en": "Understood: no instructions from the Twentieth. Report your flight data! Greetings to Blondin!"
+  },
+  {
+   "time": "09:27",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Как слышите меня?",
+   "en": "How do you hear me?"
+  },
+  {
+   "time": "09:27",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Вас слышу хорошо. Как меня?",
+   "en": "I hear you well. How do you hear me?"
+  },
+  {
+   "time": "09:29",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Как Ваше самочувствие?",
+   "en": "How do you feel?"
+  },
+  {
+   "time": "09:29",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Мое самочувствие превосходное, отличное, отличное, отличное. Сообщите мне результаты о полете!",
+   "en": "I feel excellent, excellent, excellent. Report the flight results to me!"
+  },
+  {
+   "time": "09:29",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Повторите, плохо слышу.",
+   "en": "Repeat, I hear you poorly."
+  },
+  {
+   "time": "09:29",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Чувствую себя очень хорошо, очень хорошо, хорошо.",
+   "en": "I feel very well, very well, well."
+  },
+  {
+   "time": "09:30",
+   "speaker": "gagarin",
+   "channel": "VHF",
+   "ru": "Сообщите мне ваши данные о полете!",
+   "en": "Report your flight data to me!"
+  },
+  {
+   "time": "09:30",
+   "speaker": "karpenko",
+   "channel": "VHF",
+   "ru": "Как меня слышно?",
+   "en": "How do you hear me?"
+  },
+  {
+   "time": "09:21",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Огни ПКРС горят, самочувствие хорошее, настроение бодрое. Параметры кабины: давление 1, влажность 65, температура 20, давление в отсеке 1, первая автоматическая 155, вторая автоматическая 155, давление в баллоне ТДУ 320 атмосфер…",
+   "en": "...The PKRS lights are on, I feel well, my mood is cheerful. Cabin parameters: pressure 1, humidity 65, temperature 20, compartment pressure 1, first automatic 155, second automatic 155, TDU cylinder pressure 320 atmospheres..."
+  },
+  {
+   "time": "09:43",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Как слышно? Прием…",
+   "en": "...How do you hear me? Over..."
+  },
+  {
+   "time": "09:47",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Как слышите? Передаю очередное отчетное сообщение: 9 часов 48 минут, полет проходит успешно. «Спуск-1» работает нормально. Подвижный индекс ПКРС движется. Давление в кабине единица, влажность 65, температура 20°, давление в отсеке 1,2… Ручной 150, первая автоматическая 155, вторая автоматическая 155, баллоны ТДУ 320 атмосфер. Самочувствие хорошее, настроение бодрое.",
+   "en": "How do you hear me? I am transmitting the next report: 9 hours 48 minutes, the flight is proceeding successfully. \"Spusk-1\" is working normally. The moving PKRS index is moving. Cabin pressure 1, humidity 65, temperature 20°, compartment pressure 1.2... Manual 150, first automatic 155, second automatic 155, TDU cylinders 320 atmospheres. I feel well, my mood is cheerful."
+  },
+  {
+   "time": "09:49",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Землю не слышу. Нахожусь в тени.",
+   "en": "I do not hear the Earth. I am in the shadow."
+  },
+  {
+   "time": "09:50",
+   "speaker": "kadushkin",
+   "channel": "HF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:51",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Включилась солнечная ориентация.",
+   "en": "Solar orientation has switched on."
+  },
+  {
+   "time": "09:51",
+   "speaker": "kadushkin",
+   "channel": "HF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "09:54",
+   "speaker": "kadushkin",
+   "channel": "HF",
+   "ru": "Полет проходит нормально, орбита расчетная.",
+   "en": "The flight is proceeding normally, the orbit is as calculated."
+  },
+  {
+   "time": "09:55",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Вас понял: полет проходит нормально.",
+   "en": "Understood: the flight is proceeding normally."
+  },
+  {
+   "time": "09:57",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Настроение бодрое, продолжаю полет, нахожусь над Америкой.",
+   "en": "My mood is cheerful, I continue the flight, I am over America."
+  },
+  {
+   "time": "09:57",
+   "speaker": "kadushkin",
+   "channel": "HF",
+   "ru": "Вас понял.",
+   "en": "Understood."
+  },
+  {
+   "time": "10:13",
+   "speaker": "khoroshilov",
+   "channel": "HF",
+   "ru": "Как слышите?",
+   "en": "How do you hear me?"
+  },
+  {
+   "time": "10:13",
+   "speaker": "gagarin",
+   "channel": "HF",
+   "ru": "Вас слышу хорошо. Полет протекает… нормально…",
+   "en": "I hear you well. The flight is proceeding... normally..."
+  },
+  {
+   "time": "10:16",
+   "speaker": "khoroshilov",
+   "channel": "HF",
+   "ru": "Полет протекает нормально.",
+   "en": "The flight is proceeding normally."
+  },
+  {
+   "time": "10:18",
+   "speaker": "khoroshilov",
+   "channel": "HF",
+   "ru": "Майор ГАГАРИН, Ваш полет идет нормально.",
+   "en": "Major Gagarin, your flight is going normally."
+  }
+ ]
+}

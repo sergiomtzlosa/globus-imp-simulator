@@ -1,0 +1,193 @@
+/* Generated from OMLocalization.m. Runtime language is chosen in-app,
+   so both .lproj bundles ship and Localizable.strings is loaded explicitly. */
+
+"app.title" = "Globus IMP — Vostok 1 Simulator";
+"app.about" = "About Globus IMP Simulator";
+"app.services" = "Services";
+"app.hide" = "Hide Globus IMP Simulator";
+"app.hideOthers" = "Hide Others";
+"app.showAll" = "Show All";
+"app.credits" = "A simulation of the Globus IMP navigation instrument and the Vostok-1 mission.";
+"app.quit" = "Quit Globus IMP Simulator";
+"menu.view" = "View";
+"menu.playPause" = "Play / Pause";
+"menu.language" = "Language";
+"tab.globus2d" = "Globus 2D";
+"tab.earth3d" = "Vostok & Earth 3D";
+"tab.missions" = "Missions";
+"config.toggle" = "Configuration";
+"config.tooltip" = "Show or hide the globus configuration panel";
+"config.panel" = "Configuration";
+"config.close" = "Close configuration panel";
+"language.accessibility" = "Interface language";
+"pip.title" = "Globus 3D";
+"pip.toggle" = "3D";
+"pip.toggle.tooltip" = "Show or hide the 3D Globus inset";
+"pip.expand" = "Expand 3D inset";
+"pip.collapse" = "Shrink 3D inset";
+"pip.close" = "Hide 3D inset";
+"pip.resize" = "Drag to resize the 3D inset";
+"playback.playPause.tooltip" = "Play / Pause (Space)";
+"playback.autotravel" = "Gagarin route";
+"playback.autotravel.stop" = "Stop route";
+"playback.autotravel.tooltip" = "Auto-fly the historical Vostok 1 orbit from launch to landing";
+"playback.autotravel.complete" = "Gagarin route complete — landing confirmed";
+"settings.title" = "Configuration";
+"settings.subtitle" = "Globus IMP · orbital parameters";
+"settings.inclination" = "Inclination (globe axis, °)";
+"settings.period" = "Nominal orbital period (min)";
+"settings.correction" = "Period correction (± min)";
+"settings.lambda" = "λ node (Э dial, °)";
+"settings.landingAngle" = "Landing angle (° along orbit)";
+"settings.terminator" = "Day/night terminator";
+"settings.terminator.epoch" = "Sun from mission epoch";
+"settings.terminator.live" = "Sun from live clock";
+"settings.terminator.fixed" = "Fixed subsolar point";
+"settings.map" = "Globe map style";
+"settings.map.soviet" = "Soviet duotone map";
+"settings.map.modern" = "NASA Blue Marble";
+"settings.graticule" = "Show graticule";
+"settings.shading" = "Day/night terminator shading";
+"settings.stepping" = "Emulate 1 Hz solenoid steps";
+"settings.match3D" = "Match 3D Globus view";
+"settings.match3D.help" = "Orient the 2D map and route exactly like the 3D inset.";
+"settings.save" = "Save Configuration…";
+"settings.load" = "Load Configuration…";
+"settings.delete" = "Delete Configuration…";
+"settings.reset" = "Reset to Vostok 1";
+"settings.accessibility" = "Globus configuration";
+"settings.saveTitle" = "Save configuration";
+"settings.configName" = "Configuration name:";
+"settings.loadFromDisk" = "Load from file…";
+"settings.alert.loadTitle" = "Load configuration";
+"settings.alert.loadFailed" = "Could not load the configuration.";
+"settings.alert.saveFailed" = "Could not save the configuration.";
+"settings.alert.deleteTitle" = "Delete configuration";
+"settings.alert.deleteEmpty" = "There are no saved configurations to delete.";
+"settings.alert.deleteFormat" = "Delete “%@”? This cannot be undone.";
+"settings.alert.deletedTitle" = "Configuration deleted";
+"settings.alert.deletedFormat" = "Deleted “%@”.";
+"settings.alert.deleteFailed" = "Could not delete the configuration.";
+"settings.alert.savedTitle" = "Configuration saved";
+"settings.alert.savedFormat" = "Saved as “%@”. It is now available in Load Configuration…";
+"settings.defaultName" = "My configuration";
+"settings.unnamed" = "Unnamed";
+"common.save" = "Save";
+"common.cancel" = "Cancel";
+"common.load" = "Load";
+"common.delete" = "Delete";
+"common.ok" = "OK";
+"missions.accessibility" = "Missions and routes";
+"missions.route" = "Route";
+"missions.load" = "Load";
+"missions.saveAs" = "Save As…";
+"missions.export" = "Export…";
+"missions.import" = "Import…";
+"missions.delete" = "Delete";
+"missions.selectRoute" = "Select a route";
+"missions.met" = "MET";
+"missions.event" = "Event";
+"missions.noElements" = "This route has no orbital elements and cannot be loaded.";
+"missions.saveTitle" = "Save route";
+"missions.routeName" = "Route name:";
+"missions.unnamed" = "Unnamed route";
+"missions.custom" = "Custom route";
+"missions.badFile" = "Could not read the route file.";
+"missions.presetDelete" = "The built-in Vostok 1 preset cannot be deleted.";
+"missions.orbitFormat" = "Orbit: %.0f × %.0f km, i = %.2f°, T = %.2f min.";
+"missions.preset.name" = "Vostok 1 — Yuri Gagarin (12 Apr 1961)";
+"missions.preset.summary" = "First human orbital flight. 1 orbit, 108 min, callsign «Кедр».";
+"instrument.accessibility" = "Globus IMP 2D instrument";
+"instrument.title" = "GLOBUS";
+"instrument.longitude" = "LONGITUDE";
+"instrument.latitude" = "LATITUDE";
+"instrument.revolutions" = "REVOLUTIONS";
+"instrument.correction" = "CORRECTION";
+"instrument.less" = "LESS";
+"instrument.more" = "MORE";
+"instrument.resetZoom" = "Reset view";
+"instrument.resetZoom.tooltip" = "Reset the globe zoom and recenter the view (scroll to zoom)";
+"globus3d.accessibility" = "Globus IMP 3D device";
+"globus3d.reset" = "Reset view";
+"globus3d.title" = "GLOBUS";
+"globus3d.subtitle" = "POSITION INDICATOR · IMP";
+"globus3d.longitude" = "LONGITUDE";
+"globus3d.latitude" = "LATITUDE";
+"globus3d.orbits" = "REVOLUTIONS";
+"globus3d.correction" = "CORRECTION";
+"globus3d.landing" = "LANDING SITE";
+"globus3d.power" = "POWER";
+"globus3d.madein" = "MADE IN USSR · 1961";
+"earth3d.accessibility" = "Vostok 1 and Earth 3D";
+"earth3d.follow" = "Follow";
+"earth3d.nadir" = "Nadir";
+"earth3d.overview" = "Overview";
+"earth3d.camera.tooltip" = "Upper-left camera tab: Follow / Nadir / Overview";
+"earth3d.center" = "Reset view";
+"earth3d.center.tooltip" = "Reset the active Follow / Nadir / Overview camera to its default zoom and rotation (scroll or pinch to zoom; no click needed)";
+"earth3d.landingSite" = "Landing site";
+"earth3d.station.baikonur" = "Baikonur";
+"earth3d.station.moscow" = "Moscow";
+"earth3d.station.kolpashevo" = "Kolpashevo";
+"earth3d.station.komsomolsk" = "Komsomolsk";
+"earth3d.station.anadyr" = "Anadyr";
+"earth3d.station.yelizovo" = "Yelizovo";
+"menu.help" = "Help";
+"menu.radio" = "Radio Communications…";
+"radio.windowTitle" = "Vostok-1 Radio Communications";
+"radio.title" = "Vostok-1 Radio Communications";
+"radio.subtitle" = "12 April 1961 · Baikonur and the Vostok-1 spacecraft";
+"radio.timeNote" = "Moscow time · UTC+3";
+"radio.source" = "Russian: Izvestiya TsK KPSS, 1991, No. 5 · English: the video's subtitles, lightly edited · %lu transmissions";
+"radio.unavailable" = "The radio transcript could not be loaded.";
+"radio.channel.vhf" = "VHF";
+"radio.channel.hf" = "HF";
+"radio.speaker.gagarin" = "Yuri Gagarin";
+"radio.role.gagarin" = "“Kedr” · Vostok-1";
+"radio.speaker.korolev" = "Sergei Korolev";
+"radio.role.korolev" = "“Zarya-1” · Chief Designer";
+"radio.speaker.kamanin" = "Nikolai Kamanin";
+"radio.role.kamanin" = "“Zarya-1” · Air Force";
+"radio.speaker.popovich" = "Pavel Popovich";
+"radio.role.popovich" = "“Zarya-1” · cosmonaut";
+"radio.speaker.rudnev" = "Konstantin Rudnev";
+"radio.role.rudnev" = "“Zarya-1” · State Commission";
+"radio.speaker.gallay" = "Mark Gallay";
+"radio.role.gallay" = "“Zarya-1” · test pilot";
+"radio.speaker.bikov" = "Bykov";
+"radio.role.bikov" = "“Zarya-1” · bunker";
+"radio.speaker.seleznev" = "Seleznev";
+"radio.role.seleznev" = "“Zarya-2” · Kolpashevo";
+"radio.speaker.titarev" = "Titarev";
+"radio.role.titarev" = "“Zarya-2” · Kolpashevo";
+"radio.speaker.karpenko" = "Karpenko";
+"radio.role.karpenko" = "“Zarya-3” · Yelizovo";
+"radio.speaker.kadushkin" = "Kadushkin";
+"radio.role.kadushkin" = "“Vesna” · Khabarovsk";
+"radio.speaker.khoroshilov" = "Khoroshilov";
+"radio.role.khoroshilov" = "“Vesna” · Moscow";
+"help.title" = "Globus IMP Simulator — Help";
+"help.body" = "QUICK START
+• Play / Pause starts or stops the simulation clock (Space).
+• Speed selects 1×, 10×, 60× or 600× so one orbit can be watched quickly.
+• The scrubber jumps to any MET; playback stops automatically at the end of the route, and Play starts the route again from MET 00:00:00.
+• Gagarin route replays the whole Vostok 1 flight in about 26 seconds, switching chase, overview and nadir cameras. Any manual control stops it.
+
+VIEWS
+• Globus 2D is the historical faceplate. Scroll the mouse wheel over the globe to zoom; Reset view at the top right restores the default framing. The revolution drums read 00.0 at launch and only count from orbital insertion. The 3D button shows or hides the SceneKit model inset; drag its corner to resize, and use Reset inside it. The inset opens in a front-on orthographic view, so the green route projects to the same place as the flat 2D globe and both draw the identical measured route on the globe surface. Click the inner КОРРЕКЦИЯ knob to select T / λ / α, then drag the outer knob or its engraved scale along the lower arc for smooth full-range control.
+• Vostok & Earth 3D shows the spacecraft over NASA Earth maps. Follow, Nadir and Overview form a camera tab on the left; Reset view sits on the right. Scroll or pinch to zoom, and drag to orbit: each mode keeps its own framing, wheel and pinch zoom work without a click, and Reset view restores only the active mode.
+• Missions holds the built-in preset and saved routes, with Load / Save As / Import / Export / Delete actions beneath the route list. Automated test-route artifacts are hidden from this sidebar.
+
+CREATING A CONFIGURATION
+1. Click Configuration in the top bar. The opaque aside slides in from the right; it never resizes the instrument. Its inspector scrolls when the content is tall.
+2. Set inclination (globe axis tilt), nominal period, КОРРЕКЦИЯ, λ node and landing angle. These reproduce the settings a Globus operator dialled in.
+3. Choose the day/night terminator source and globe map style, then enable graticule, shading and 1 Hz solenoid stepping as needed. Stepping quantizes the mechanical Globus readout; the 3D spacecraft remains on the smooth flown route.
+4. Click Save Configuration… to name and add a configuration to the Load list; a confirmation names the saved entry. Load Configuration… restores a saved entry or opens a .globusconfig / .json file from disk. Delete Configuration… removes a saved entry after confirmation. Reset to Vostok 1 returns the historical preset and all live readout values, including MET 00:00:00 and revolution 00.0.
+
+RADIO COMMUNICATIONS
+• Help > Radio Communications opens a separate window with the full Vostok-1 air-to-ground record. Each transmission shows the speaker's portrait, Moscow mission time, the Russian original and the English translation. VHF and HF links are labelled; scroll to read the whole conversation.
+
+TIPS
+• EN / РУ in the top bar switches language instantly. The Help and View menus also expose playback and language commands.
+• Saved routes are .globusroute JSON files. Export / Import copies them anywhere.
+• Closing a tab view never loses the playback position or configuration.";

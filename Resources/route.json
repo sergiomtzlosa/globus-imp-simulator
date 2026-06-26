@@ -1,0 +1,212 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "mission": "Vostok 1",
+    "date": "1961-04-12",
+    "instrument": "Globus IMP (reconstructed ground track)",
+    "coordinate_system": "WGS84 / Decimal Degrees (lon, lat)"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Vostok 1 Ground Track",
+        "start_utc": "06:07",
+        "end_utc": "07:55"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [63.3423, 45.9202],
+          [108.5000, 64.1500],
+          [122.4000, 64.9500],
+          [165.1000, 51.6500],
+          [-168.0000, 0.0000],
+          [-67.4000, -64.9500],
+          [-3.2500, -36.4300],
+          [13.3500, -9.5000],
+          [17.2000, 0.0000],
+          [28.8500, 26.5800],
+          [45.9973, 51.2707]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 1,
+        "time_utc": "06:07",
+        "event": "Launch",
+        "region": "Baikonur Cosmodrome, LC-1",
+        "latitude": 45.9202,
+        "longitude": 63.3423,
+        "notes": "Exact launchpad coordinates (Tyuratam)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [63.3423, 45.9202]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 2,
+        "time_utc": "06:18",
+        "event": "Orbit Insertion",
+        "region": "Central Siberia",
+        "latitude": 64.1500,
+        "longitude": 108.5000,
+        "notes": "Final stage cutoff (SECO)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [108.5000, 64.1500]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 3,
+        "time_utc": "06:21",
+        "event": "Northern Apex",
+        "region": "Yakutia / Eastern Siberia",
+        "latitude": 64.9500,
+        "longitude": 122.4000,
+        "notes": "Maximum northern latitude (64.95° N)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [122.4000, 64.9500]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 4,
+        "time_utc": "06:30",
+        "event": "North Pacific Entry",
+        "region": "Kamchatka / Bering Sea",
+        "latitude": 51.6500,
+        "longitude": 165.1000,
+        "notes": "Crossing into the Western Hemisphere"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [165.1000, 51.6500]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 5,
+        "time_utc": "06:48",
+        "event": "Descending Equator Crossing",
+        "region": "Central Pacific",
+        "latitude": 0.0000,
+        "longitude": -168.0000,
+        "notes": "Reported via HF radio to Khabarovsk"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-168.0000, 0.0000]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 6,
+        "time_utc": "07:08",
+        "event": "Southern Apex",
+        "region": "South Pacific / Drake Passage",
+        "latitude": -64.9500,
+        "longitude": -67.4000,
+        "notes": "Maximum southern latitude (64.95° S)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-67.4000, -64.9500]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 7,
+        "time_utc": "07:17",
+        "event": "South Atlantic Crossing",
+        "region": "South Atlantic",
+        "latitude": -36.4300,
+        "longitude": -3.2500,
+        "notes": "Approaching the African coastline"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-3.2500, -36.4300]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 8,
+        "time_utc": "07:25",
+        "event": "Retrofire Burn",
+        "region": "Off Coast of Angola",
+        "latitude": -9.5000,
+        "longitude": 13.3500,
+        "notes": "TDU-1 braking engine fires for 42 seconds"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [13.3500, -9.5000]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 9,
+        "time_utc": "07:28",
+        "event": "Ascending Equator Crossing",
+        "region": "Congo Basin",
+        "latitude": 0.0000,
+        "longitude": 17.2000,
+        "notes": "Crossing back into the Northern Hemisphere"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [17.2000, 0.0000]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 10,
+        "time_utc": "07:35",
+        "event": "Reentry Separation",
+        "region": "Over Egypt",
+        "latitude": 26.5800,
+        "longitude": 28.8500,
+        "notes": "Equipment module separates during entry"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [28.8500, 26.5800]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "order": 11,
+        "time_utc": "07:55",
+        "event": "Landing Site",
+        "region": "Smelovka, Saratov Oblast",
+        "latitude": 51.2707,
+        "longitude": 45.9973,
+        "notes": "Exact capsule & parachute recovery zone"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [45.9973, 51.2707]
+      }
+    }
+  ]
+}
+
