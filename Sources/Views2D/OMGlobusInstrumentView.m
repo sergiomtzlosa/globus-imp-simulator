@@ -41,7 +41,6 @@ static void OMDrawCenteredString(NSString *string, NSPoint center, NSDictionary 
 @property (nonatomic, assign) uint8_t *texBuf;
 @property (nonatomic, assign) NSInteger texW;
 @property (nonatomic, assign) NSInteger texH;
-@property (nonatomic, assign) CGImageRef texImage;
 @property (nonatomic, assign) NSInteger loadedStyle;
 @property (nonatomic, assign) BOOL loadedGraticule;
 @property (nonatomic, assign) NSUInteger textureGeneration;
@@ -156,7 +155,6 @@ static NSString *OMDisplayConfigSignature(OMGlobusConfiguration *cfg) {
     if (_globeBuf) free(_globeBuf);
     if (_globeCtx) CGContextRelease(_globeCtx);
     if (_globeImage) CGImageRelease(_globeImage);
-    if (_texImage) CGImageRelease(_texImage);
 }
 
 - (void)applyLocalization {
@@ -375,10 +373,9 @@ static inline double OMRand01(void) {
 
     CGImageRef img = [OMMapTextureFactory imageForStyle:style graticule:cfg.showGraticule];
     if (!img) return;
-    if (_texImage) CGImageRelease(_texImage);
-    _texImage = img;
     if (_texBuf) free(_texBuf);
     _texBuf = [OMMapTextureFactory rgbaBufferForImage:img width:&_texW height:&_texH];
+    CGImageRelease(img);
     _loadedStyle = style;
     _loadedGraticule = cfg.showGraticule;
     _textureGeneration++;

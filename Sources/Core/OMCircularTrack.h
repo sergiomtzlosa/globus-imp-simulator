@@ -27,13 +27,6 @@ NS_ASSUME_NONNULL_BEGIN
           alongOrbitDeg:(double * _Nullable)outAlpha
            orbitNumber:(double * _Nullable)outOrbit;
 
-// t = seconds since the track epoch.
-- (void)subpointForOffset:(double)offsetSeconds
-              latitudeDeg:(double * _Nullable)outLat
-             longitudeDeg:(double * _Nullable)outLon
-           alongOrbitDeg:(double * _Nullable)outAlpha
-            orbitNumber:(double * _Nullable)outOrbit;
-
 - (double)periodSeconds;
 
 @end

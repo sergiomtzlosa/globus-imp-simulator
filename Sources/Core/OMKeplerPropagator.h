@@ -32,8 +32,6 @@ NS_ASSUME_NONNULL_BEGIN
 + (OMVec3)eciPositionKmForElements:(OMOrbitalElements *)elements
           timeIntervalSince1970:(double)t;
 
-+ (NSArray<NSValue *> *)eciOrbitPathKmForElements:(OMOrbitalElements *)elements sampleCount:(NSInteger)count;
-
 @end
 
 NS_ASSUME_NONNULL_END

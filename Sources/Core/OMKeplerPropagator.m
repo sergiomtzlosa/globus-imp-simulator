@@ -97,16 +97,4 @@ static double OMKeplerSolveE(double M, double e) {
     return p;
 }
 
-+ (NSArray<NSValue *> *)eciOrbitPathKmForElements:(OMOrbitalElements *)el sampleCount:(NSInteger)count {
-    NSMutableArray<NSValue *> *path = [NSMutableArray arrayWithCapacity:count];
-    if (count < 2) count = 2;
-    double period = el.periodSeconds;
-    for (NSInteger k = 0; k < count; k++) {
-        double t = el.epochIntervalSince1970 + period * (double)k / (double)(count - 1);
-        OMVec3 p = [self eciPositionKmForElements:el timeIntervalSince1970:t];
-        [path addObject:[NSValue valueWithBytes:&p objCType:@encode(OMVec3)]];
-    }
-    return path;
-}
-
 @end

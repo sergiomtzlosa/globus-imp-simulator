@@ -36,18 +36,7 @@
            longitudeDeg:(double *)outLon
           alongOrbitDeg:(double *)outAlpha
            orbitNumber:(double *)outOrbit {
-    [self subpointForOffset:(t - _epoch)
-                latitudeDeg:outLat
-               longitudeDeg:outLon
-              alongOrbitDeg:outAlpha
-               orbitNumber:outOrbit];
-}
-
-- (void)subpointForOffset:(double)offsetSeconds
-              latitudeDeg:(double *)outLat
-             longitudeDeg:(double *)outLon
-           alongOrbitDeg:(double *)outAlpha
-            orbitNumber:(double *)outOrbit {
+    double offsetSeconds = t - _epoch;
     double Ts = [self periodSeconds];
     double theta = _alpha0Deg + 360.0 * offsetSeconds / Ts;   // continuous along-orbit angle
     if (outAlpha) *outAlpha = theta;

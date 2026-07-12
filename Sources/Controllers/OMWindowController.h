@@ -21,7 +21,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setConfigurationPanelVisible:(BOOL)visible animated:(BOOL)animated;
 - (void)toggleConfigurationPanel:(nullable id)sender;
 - (void)setGlobus3DPipVisible:(BOOL)visible;
-- (void)startAutoTour;
 - (void)stopAutoTour;
 - (void)togglePlay:(nullable id)sender;
 - (void)advanceAutoTourWithElapsedWallTime:(NSTimeInterval)elapsed;
