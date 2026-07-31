@@ -107,12 +107,21 @@ open GlobusIMPSimulator.xcodeproj
   height; the stacked Missions actions use the same defaults. The styling
   survives play, route and EN / РУ language changes.
 - **Radio communications window** — Help > Radio Communications… (⇧⌘R) opens
-  a separate resizable window with the complete Vostok-1 air-to-ground record
-  from the source video, paired with the 1991 Izvestiya TsK KPSS transcript.
-  All 211 transmissions show the speaker's portrait, Moscow mission time,
-  VHF/HF channel, the Russian original and the English translation. Switching
-  EN / РУ relabels the speaker roles and window chrome without losing the
-  transcript.
+  a separate resizable window with the complete Vostok-1 air-to-ground record,
+  paired with the 1991 Izvestiya TsK KPSS transcript and grouped into the four
+  Spacelog phases: Preparation, Launch, Earth orbit, and Reentry and landing.
+  All 214 entries show the speaker's full name and callsign or ground station,
+  portrait, Moscow mission time, VHF/HF channel, the Russian original and the
+  English translation; three notes close the record with the 10:35 re-entry,
+  10:55 ejection and 11:05 landing. The bundled 82-second pre-flight recording
+  from Roscosmos (public domain) plays in the window with seek and time
+  controls. Switching EN / РУ relabels the phases, speaker roles and window
+  chrome without losing the transcript.
+- **Identified voices** — Yuri Gagarin (“Kedr”); Sergei Korolev, Nikolai
+  Kamanin, Pavel Popovich, Konstantin Rudnev and Mark Gallay (“Zarya-1”);
+  Yu. S. Bykov (“Zarya-1” bunker); Seleznev and Titarev (“Zarya-2”,
+  Kolpashevo); Karpenko (“Zarya-3”, Yelizovo); Kadushkin (“Vesna”,
+  Khabarovsk) and Khoroshilov (“Vesna”, Moscow).
 - **In-app Help** — the Help menu opens a scrollable bilingual window with a
   quick start, a view guide covering per-mode wheel/pinch zoom and Reset
   controls, step-by-step configuration instructions, radio-window notes and
@@ -170,12 +179,17 @@ ascent/re-entry legs.
 - Slava Gerovitch, [*Computing in the Soviet Space Program*](https://web.mit.edu/slava/space/introduction.htm)
 - [Vostok 1 — Wikipedia](https://en.wikipedia.org/wiki/Vostok_1), [ESA: The flight of Vostok 1](https://www.esa.int/About_Us/50_years_of_ESA/50_years_of_humans_in_space/The_flight_of_Vostok_1)
 - [Yuri Gagarin Radio Communications](https://www.youtube.com/watch?v=Lr60VlOAlZE) (Technic Recordings) — English subtitles and speaker portraits
-- [«Известия ЦК КПСС», 1991, Nº5](https://fantlab.org/edition310671) — Russian transcript of the Vostok-1 radio recoding
+- [Spacelog: Vostok 1 transcripts](https://vostok1.spacelog.org/) — Preparation, Launch, Earth orbit, and Reentry and landing phase transcripts
+- [Spacelog: Vostok 1 people](https://web.archive.org/web/20260117140113/https://vostok1.spacelog.org/people/) — Gagarin, Kamanin and Korolyov biographies
+- [Radio communications between Yuri Gagarin, Sergei Korolev and Ground Control](https://archive.org/details/RadioCommunicationsBetweenYuriGagarinSergeiKorolevAndGroundControl) — Roscosmos pre-flight recording, Public Domain Mark 1.0
+- [First Orbit](https://www.newphilosopher.com/videos/first-orbit/) — documentary using Gagarin's archive mission audio
+- [«Известия ЦК КПСС», 1991, Nº5](https://fantlab.org/edition310671) — Russian transcript of the Vostok-1 radio recording
 - [Gunter's Space Page — Vostok-3K](https://space.skyrocket.de/doc_sdat/vostok-3k.htm) (spacecraft modules, TDU and RCS details)
 - [Записи переговоров между Ю. Гагариным и пунктами управления полетами](http://www.coldwar.ru/arms_race/iniciativa/zapisi-peregovorov-s-gagarinom.php)
 
 ## Credits & licenses
 
 - Earth day texture: NASA Blue Marble (public domain).
+- Radio recording: Roscosmos, [archive.org](https://archive.org/details/RadioCommunicationsBetweenYuriGagarinSergeiKorolevAndGroundControl), Public Domain Mark 1.0.
 - Night lights, clouds, normal and specular maps: NASA-derived textures distributed with the three.js examples; procedural fallbacks are included for bare checkouts.
 - Globus IMP photos referenced from Wikimedia Commons (CC BY-SA 3.0, François Guay).

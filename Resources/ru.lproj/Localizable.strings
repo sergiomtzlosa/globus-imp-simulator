@@ -138,12 +138,22 @@
 "radio.title" = "Радиопереговоры «Востока-1»";
 "radio.subtitle" = "12 апреля 1961 · Байконур и корабль «Восток-1»";
 "radio.timeNote" = "Московское время · UTC+3";
-"radio.source" = "Русский текст: «Известия ЦК КПСС», 1991, № 5 · Английский: субтитры видео, слегка отредактированы · передач: %lu";
+"radio.source" = "Русский текст: «Известия ЦК КПСС», 1991, № 5 · Транскрипты фаз: Spacelog · Английский: субтитры видео, слегка отредактированы · передач: %lu";
 "radio.unavailable" = "Не удалось загрузить запись радиопереговоров.";
 "radio.channel.vhf" = "УКВ";
 "radio.channel.hf" = "КВ";
+"radio.channel.note" = "ПРИМ.";
+"radio.phase.preparation" = "Подготовка";
+"radio.phase.launch" = "Старт";
+"radio.phase.orbit" = "Орбитальный полёт";
+"radio.phase.reentry" = "Спуск и посадка";
+"radio.audio.title" = "Предстартовая радиозапись";
+"radio.audio.source" = "archive.org";
+"radio.audio.play" = "Слушать";
+"radio.audio.pause" = "Пауза";
+"radio.audio.position" = "Позиция записи";
 "radio.speaker.gagarin" = "Юрий Гагарин";
-"radio.role.gagarin" = "«Кедр» · «Восток-1»";
+"radio.role.gagarin" = "«Кедр» · пилот «Востока-1»";
 "radio.speaker.korolev" = "Сергей Королёв";
 "radio.role.korolev" = "«Заря-1» · главный конструктор";
 "radio.speaker.kamanin" = "Николай Каманин";
@@ -154,7 +164,7 @@
 "radio.role.rudnev" = "«Заря-1» · Государственная комиссия";
 "radio.speaker.gallay" = "Марк Галлай";
 "radio.role.gallay" = "«Заря-1» · лётчик-испытатель";
-"radio.speaker.bikov" = "Быков";
+"radio.speaker.bikov" = "Ю. С. Быков";
 "radio.role.bikov" = "«Заря-1» · бункер";
 "radio.speaker.seleznev" = "Селезнёв";
 "radio.role.seleznev" = "«Заря-2» · Колпашево";
@@ -166,6 +176,8 @@
 "radio.role.kadushkin" = "«Весна» · Хабаровск";
 "radio.speaker.khoroshilov" = "Хорошилов";
 "radio.role.khoroshilov" = "«Весна» · Москва";
+"radio.speaker.note" = "Хроника полёта";
+"radio.role.note" = "Спуск и посадка";
 "help.title" = "«Глобус ИМП» — справка";
 "help.body" = "БЫСТРЫЙ СТАРТ
 • «Пуск / пауза» запускает или останавливает часы симуляции (пробел).

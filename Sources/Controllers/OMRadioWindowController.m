@@ -1,5 +1,9 @@
 #import "OMRadioWindowController.h"
 #import "OMLocalization.h"
+#import <AVFoundation/AVFoundation.h>
+#import <math.h>
+
+static NSString *OMRadioClockString(double seconds);
 
 #pragma mark - Wrapping label
 
@@ -56,6 +60,92 @@
 
 @implementation OMRadioStackView
 - (BOOL)isFlipped { return YES; }
+@end
+
+#pragma mark - Phase header
+
+@interface OMRadioPhaseView : NSView
+- (instancetype)initWithTitle:(NSString *)title sourceURL:(nullable NSString *)sourceURL;
+@end
+
+@implementation OMRadioPhaseView
+
+- (instancetype)initWithTitle:(NSString *)title sourceURL:(nullable NSString *)sourceURL {
+    self = [super initWithFrame:NSZeroRect];
+    if (!self) return nil;
+
+    self.translatesAutoresizingMaskIntoConstraints = NO;
+    self.wantsLayer = YES;
+    [self setAccessibilityElement:YES];
+    [self setAccessibilityRole:NSAccessibilityGroupRole];
+    [self setAccessibilityIdentifier:@"radioPhaseHeader"];
+    [self setAccessibilityLabel:title];
+    self.toolTip = sourceURL;
+
+    NSTextField *label = [NSTextField labelWithString:title];
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    label.font = [NSFont systemFontOfSize:12.0 weight:NSFontWeightSemibold];
+    label.textColor = [NSColor secondaryLabelColor];
+    label.lineBreakMode = NSLineBreakByTruncatingTail;
+    label.maximumNumberOfLines = 1;
+    [label setAccessibilityIdentifier:@"radioPhaseTitle"];
+    [self addSubview:label];
+
+    NSBox *separator = [[NSBox alloc] initWithFrame:NSZeroRect];
+    separator.boxType = NSBoxSeparator;
+    separator.translatesAutoresizingMaskIntoConstraints = NO;
+    [self addSubview:separator];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [label.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:20.0],
+        [label.trailingAnchor constraintLessThanOrEqualToAnchor:self.trailingAnchor constant:-20.0],
+        [label.topAnchor constraintEqualToAnchor:self.topAnchor constant:20.0],
+        [label.bottomAnchor constraintEqualToAnchor:self.bottomAnchor constant:-8.0],
+
+        [separator.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:20.0],
+        [separator.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-20.0],
+        [separator.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
+        [separator.heightAnchor constraintEqualToConstant:1.0],
+    ]];
+
+    return self;
+}
+
+- (BOOL)wantsUpdateLayer { return YES; }
+
+- (void)updateLayer {
+    self.layer.backgroundColor = [[NSColor controlBackgroundColor] colorWithAlphaComponent:0.35].CGColor;
+}
+
+@end
+
+#pragma mark - Audio panel
+
+@interface OMRadioAudioPanelView : NSView
+@end
+
+@implementation OMRadioAudioPanelView
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    self = [super initWithFrame:frameRect];
+    if (self) {
+        self.wantsLayer = YES;
+        self.layer.cornerRadius = 8.0;
+        self.layer.borderWidth = 1.0;
+        [self setAccessibilityElement:YES];
+        [self setAccessibilityRole:NSAccessibilityGroupRole];
+        [self setAccessibilityIdentifier:@"radioAudioPlayer"];
+    }
+    return self;
+}
+
+- (BOOL)wantsUpdateLayer { return YES; }
+
+- (void)updateLayer {
+    self.layer.backgroundColor = [[NSColor controlBackgroundColor] colorWithAlphaComponent:0.35].CGColor;
+    self.layer.borderColor = [[NSColor separatorColor] colorWithAlphaComponent:0.55].CGColor;
+}
+
 @end
 
 #pragma mark - Turn row
@@ -128,8 +218,10 @@
                                          forOrientation:NSLayoutConstraintOrientationHorizontal];
     [self addSubview:_roleLabel];
 
-    _channelLabel = [NSTextField labelWithString:[turn.channel isEqualToString:@"HF"]
-                                                 ? OMLoc(@"radio.channel.hf") : OMLoc(@"radio.channel.vhf")];
+    NSString *channelKey = [NSString stringWithFormat:@"radio.channel.%@", turn.channel.lowercaseString];
+    NSString *channelName = OMLoc(channelKey);
+    if ([channelName isEqualToString:channelKey]) channelName = turn.channel;
+    _channelLabel = [NSTextField labelWithString:channelName];
     _channelLabel.translatesAutoresizingMaskIntoConstraints = NO;
     _channelLabel.font = [NSFont systemFontOfSize:10.0 weight:NSFontWeightSemibold];
     _channelLabel.textColor = [turn.channel isEqualToString:@"HF"]
@@ -230,12 +322,22 @@
 @interface OMRadioWindowController ()
 @property (nonatomic, strong, readwrite, nullable) OMRadioTranscript *transcript;
 @property (nonatomic, strong, readwrite) NSScrollView *scrollView;
+@property (nonatomic, copy, readwrite) NSArray<NSView *> *phaseViews;
 @property (nonatomic, copy, readwrite) NSArray<NSView *> *turnViews;
 @property (nonatomic, strong) OMRadioStackView *stackView;
 @property (nonatomic, strong) NSTextField *titleLabel;
 @property (nonatomic, strong) NSTextField *subtitleLabel;
 @property (nonatomic, strong) NSTextField *timeNoteLabel;
 @property (nonatomic, strong) NSTextField *sourceLabel;
+@property (nonatomic, strong, nullable) AVPlayer *audioPlayer;
+@property (nonatomic, strong, nullable) id audioTimeObserver;
+@property (nonatomic, strong, nullable) OMRadioAudioPanelView *audioPanel;
+@property (nonatomic, strong) NSTextField *audioTitleLabel;
+@property (nonatomic, strong) NSTextField *audioCreditLabel;
+@property (nonatomic, strong) NSTextField *audioTimeLabel;
+@property (nonatomic, strong) NSButton *audioPlayButton;
+@property (nonatomic, strong) NSButton *audioSourceButton;
+@property (nonatomic, strong) NSSlider *audioScrubber;
 @property (nonatomic, strong) NSMutableDictionary<NSString *, NSImage *> *portraitCache;
 @end
 
@@ -266,12 +368,20 @@
                                                  selector:@selector(languageDidChange:)
                                                      name:OMLanguageDidChangeNotification
                                                    object:nil];
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(radioWindowWillClose:)
+                                                     name:NSWindowWillCloseNotification
+                                                   object:window];
         [self applyLocalization];
     }
     return self;
 }
 
 - (void)dealloc {
+    if (_audioTimeObserver) {
+        [_audioPlayer removeTimeObserver:_audioTimeObserver];
+        _audioTimeObserver = nil;
+    }
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
@@ -343,7 +453,9 @@
     [self.stackView setAccessibilityIdentifier:@"radioTranscript"];
     self.scrollView.documentView = self.stackView;
 
-    [NSLayoutConstraint activateConstraints:@[
+    OMRadioAudioPanelView *audioPanel = [self buildAudioPanel];
+
+    NSMutableArray<NSLayoutConstraint *> *constraints = [NSMutableArray arrayWithArray:@[
         [header.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:24.0],
         [header.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-24.0],
         [header.topAnchor constraintEqualToAnchor:content.topAnchor constant:20.0],
@@ -355,11 +467,129 @@
 
         [self.scrollView.leadingAnchor constraintEqualToAnchor:content.leadingAnchor],
         [self.scrollView.trailingAnchor constraintEqualToAnchor:content.trailingAnchor],
-        [self.scrollView.topAnchor constraintEqualToAnchor:headerSeparator.bottomAnchor],
         [self.scrollView.bottomAnchor constraintEqualToAnchor:content.bottomAnchor],
 
         [self.stackView.widthAnchor constraintEqualToAnchor:self.scrollView.contentView.widthAnchor],
     ]];
+
+    if (audioPanel) {
+        [content addSubview:audioPanel];
+        [constraints addObjectsFromArray:@[
+            [audioPanel.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:24.0],
+            [audioPanel.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-24.0],
+            [audioPanel.topAnchor constraintEqualToAnchor:headerSeparator.bottomAnchor constant:12.0],
+            [self.scrollView.topAnchor constraintEqualToAnchor:audioPanel.bottomAnchor constant:12.0],
+        ]];
+    } else {
+        [constraints addObject:[self.scrollView.topAnchor constraintEqualToAnchor:headerSeparator.bottomAnchor]];
+    }
+
+    [NSLayoutConstraint activateConstraints:constraints];
+}
+
+- (nullable OMRadioAudioPanelView *)buildAudioPanel {
+    NSURL *audioURL = self.transcript.audioURL;
+    if (!audioURL) return nil;
+
+    AVPlayerItem *item = [AVPlayerItem playerItemWithURL:audioURL];
+    self.audioPlayer = [AVPlayer playerWithPlayerItem:item];
+    self.audioPlayer.actionAtItemEnd = AVPlayerActionAtItemEndPause;
+
+    __weak typeof(self) weakSelf = self;
+    self.audioTimeObserver = [self.audioPlayer addPeriodicTimeObserverForInterval:CMTimeMakeWithSeconds(0.25, NSEC_PER_SEC)
+                                                                           queue:dispatch_get_main_queue()
+                                                                      usingBlock:^(CMTime time) {
+        [weakSelf updateAudioProgress];
+    }];
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(audioDidFinish:)
+                                                 name:AVPlayerItemDidPlayToEndTimeNotification
+                                               object:item];
+
+    OMRadioAudioPanelView *panel = [[OMRadioAudioPanelView alloc] initWithFrame:NSZeroRect];
+    panel.translatesAutoresizingMaskIntoConstraints = NO;
+
+    self.audioTitleLabel = [NSTextField labelWithString:@""];
+    self.audioTitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    self.audioTitleLabel.font = [NSFont systemFontOfSize:12.0 weight:NSFontWeightSemibold];
+    self.audioTitleLabel.textColor = [NSColor labelColor];
+    [self.audioTitleLabel setAccessibilityIdentifier:@"radioAudioTitle"];
+    [self.audioTitleLabel setContentHuggingPriority:NSLayoutPriorityDefaultHigh
+                                     forOrientation:NSLayoutConstraintOrientationHorizontal];
+
+    self.audioCreditLabel = [NSTextField labelWithString:@""];
+    self.audioCreditLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    self.audioCreditLabel.font = [NSFont systemFontOfSize:11.0];
+    self.audioCreditLabel.textColor = [NSColor secondaryLabelColor];
+    self.audioCreditLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    self.audioCreditLabel.maximumNumberOfLines = 1;
+    [self.audioCreditLabel setAccessibilityIdentifier:@"radioAudioCredit"];
+    [self.audioCreditLabel setContentCompressionResistancePriority:NSLayoutPriorityDefaultLow
+                                                    forOrientation:NSLayoutConstraintOrientationHorizontal];
+
+    self.audioSourceButton = [NSButton buttonWithTitle:@"" target:self action:@selector(openAudioSource:)];
+    self.audioSourceButton.translatesAutoresizingMaskIntoConstraints = NO;
+    self.audioSourceButton.bezelStyle = NSBezelStyleInline;
+    self.audioSourceButton.bordered = NO;
+    self.audioSourceButton.contentTintColor = [NSColor controlAccentColor];
+    self.audioSourceButton.font = [NSFont systemFontOfSize:11.0];
+    [self.audioSourceButton setAccessibilityIdentifier:@"radioAudioSource"];
+
+    NSStackView *metaRow = [NSStackView stackViewWithViews:@[
+        self.audioTitleLabel, self.audioCreditLabel, self.audioSourceButton
+    ]];
+    metaRow.translatesAutoresizingMaskIntoConstraints = NO;
+    metaRow.orientation = NSUserInterfaceLayoutOrientationHorizontal;
+    metaRow.alignment = NSLayoutAttributeCenterY;
+    metaRow.spacing = 8.0;
+    [panel addSubview:metaRow];
+
+    self.audioPlayButton = [NSButton buttonWithTitle:@"" target:self action:@selector(toggleAudioPlayback:)];
+    self.audioPlayButton.translatesAutoresizingMaskIntoConstraints = NO;
+    self.audioPlayButton.bezelStyle = NSBezelStyleRounded;
+    [self.audioPlayButton setAccessibilityIdentifier:@"radioAudioPlayButton"];
+    [self.audioPlayButton.widthAnchor constraintGreaterThanOrEqualToConstant:68.0].active = YES;
+
+    self.audioScrubber = [NSSlider sliderWithValue:0.0
+                                          minValue:0.0
+                                          maxValue:1.0
+                                            target:self
+                                            action:@selector(audioScrubberChanged:)];
+    self.audioScrubber.translatesAutoresizingMaskIntoConstraints = NO;
+    self.audioScrubber.continuous = YES;
+    [self.audioScrubber setAccessibilityIdentifier:@"radioAudioScrubber"];
+    [self.audioScrubber.widthAnchor constraintGreaterThanOrEqualToConstant:160.0].active = YES;
+
+    self.audioTimeLabel = [NSTextField labelWithString:@""];
+    self.audioTimeLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    self.audioTimeLabel.font = [NSFont monospacedDigitSystemFontOfSize:11.0 weight:NSFontWeightRegular];
+    self.audioTimeLabel.textColor = [NSColor secondaryLabelColor];
+    self.audioTimeLabel.alignment = NSTextAlignmentRight;
+    [self.audioTimeLabel setAccessibilityIdentifier:@"radioAudioTime"];
+    [self.audioTimeLabel.widthAnchor constraintEqualToConstant:88.0].active = YES;
+
+    NSStackView *controlRow = [NSStackView stackViewWithViews:@[
+        self.audioPlayButton, self.audioScrubber, self.audioTimeLabel
+    ]];
+    controlRow.translatesAutoresizingMaskIntoConstraints = NO;
+    controlRow.orientation = NSUserInterfaceLayoutOrientationHorizontal;
+    controlRow.alignment = NSLayoutAttributeCenterY;
+    controlRow.spacing = 10.0;
+    [panel addSubview:controlRow];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [metaRow.leadingAnchor constraintEqualToAnchor:panel.leadingAnchor constant:14.0],
+        [metaRow.trailingAnchor constraintLessThanOrEqualToAnchor:panel.trailingAnchor constant:-14.0],
+        [metaRow.topAnchor constraintEqualToAnchor:panel.topAnchor constant:10.0],
+
+        [controlRow.leadingAnchor constraintEqualToAnchor:panel.leadingAnchor constant:14.0],
+        [controlRow.trailingAnchor constraintEqualToAnchor:panel.trailingAnchor constant:-14.0],
+        [controlRow.topAnchor constraintEqualToAnchor:metaRow.bottomAnchor constant:8.0],
+        [controlRow.bottomAnchor constraintEqualToAnchor:panel.bottomAnchor constant:-12.0],
+    ]];
+
+    self.audioPanel = panel;
+    return panel;
 }
 
 #pragma mark - Content
@@ -372,7 +602,110 @@
     self.sourceLabel.stringValue = self.transcript
         ? OMLocFormat(@"radio.source", (unsigned long)self.transcript.turns.count)
         : OMLoc(@"radio.unavailable");
+
+    if (self.audioPanel) {
+        self.audioTitleLabel.stringValue = OMLoc(@"radio.audio.title");
+        self.audioCreditLabel.stringValue = self.transcript.audioCredit;
+        [self.audioSourceButton setTitle:OMLoc(@"radio.audio.source")];
+        self.audioSourceButton.toolTip = self.transcript.audioSourceURL;
+        [self.audioPanel setAccessibilityLabel:OMLoc(@"radio.audio.title")];
+        [self.audioScrubber setAccessibilityLabel:OMLoc(@"radio.audio.position")];
+        [self updateAudioPlayButton];
+        [self updateAudioTimeLabel];
+    }
+
     [self rebuildTurns];
+}
+
+#pragma mark - Audio playback
+
+- (void)toggleAudioPlayback:(nullable id)sender {
+    if (!self.audioPlayer) return;
+
+    if (self.audioPlayer.timeControlStatus == AVPlayerTimeControlStatusPlaying) {
+        [self.audioPlayer pause];
+    } else {
+        CMTime current = self.audioPlayer.currentTime;
+        CMTime duration = self.audioPlayer.currentItem.duration;
+        if (CMTIME_IS_VALID(duration) && CMTIME_IS_NUMERIC(duration)) {
+            double remaining = CMTimeGetSeconds(duration) - CMTimeGetSeconds(current);
+            if (remaining <= 0.05) {
+                [self.audioPlayer seekToTime:kCMTimeZero];
+            }
+        }
+        [self.audioPlayer play];
+    }
+    [self updateAudioPlayButton];
+}
+
+- (void)audioScrubberChanged:(nullable id)sender {
+    CMTime duration = self.audioPlayer.currentItem.duration;
+    double seconds = CMTIME_IS_NUMERIC(duration) ? CMTimeGetSeconds(duration) : 0.0;
+    if (seconds <= 0.0) return;
+
+    double target = self.audioScrubber.doubleValue * seconds;
+    [self.audioPlayer seekToTime:CMTimeMakeWithSeconds(target, NSEC_PER_SEC)
+                toleranceBefore:kCMTimeZero
+                 toleranceAfter:kCMTimeZero];
+    [self updateAudioTimeLabel];
+}
+
+- (void)audioDidFinish:(NSNotification *)notification {
+    [self.audioPlayer pause];
+    [self.audioPlayer seekToTime:kCMTimeZero];
+    [self updateAudioProgress];
+    [self updateAudioPlayButton];
+}
+
+- (void)radioWindowWillClose:(NSNotification *)notification {
+    [self.audioPlayer pause];
+    [self updateAudioPlayButton];
+}
+
+- (void)openAudioSource:(nullable id)sender {
+    NSURL *url = [NSURL URLWithString:self.transcript.audioSourceURL];
+    if (url) [[NSWorkspace sharedWorkspace] openURL:url];
+}
+
+- (void)updateAudioPlayButton {
+    BOOL playing = self.audioPlayer.timeControlStatus == AVPlayerTimeControlStatusPlaying;
+    NSString *title = OMLoc(playing ? @"radio.audio.pause" : @"radio.audio.play");
+    if (![self.audioPlayButton.title isEqualToString:title]) {
+        self.audioPlayButton.title = title;
+        [self.audioPlayButton setAccessibilityLabel:title];
+    }
+}
+
+- (void)updateAudioProgress {
+    if (!self.audioPlayer) return;
+
+    double duration = CMTIME_IS_NUMERIC(self.audioPlayer.currentItem.duration)
+        ? CMTimeGetSeconds(self.audioPlayer.currentItem.duration) : 0.0;
+    double current = CMTIME_IS_NUMERIC(self.audioPlayer.currentTime)
+        ? CMTimeGetSeconds(self.audioPlayer.currentTime) : 0.0;
+    if (!isfinite(duration) || duration < 0.0) duration = 0.0;
+    if (!isfinite(current) || current < 0.0) current = 0.0;
+
+    if (!self.audioScrubber.cell.isHighlighted) {
+        self.audioScrubber.doubleValue = duration > 0.0 ? MIN(current / duration, 1.0) : 0.0;
+    }
+    [self updateAudioTimeLabel];
+    [self updateAudioPlayButton];
+}
+
+- (void)updateAudioTimeLabel {
+    double duration = CMTIME_IS_NUMERIC(self.audioPlayer.currentItem.duration)
+        ? CMTimeGetSeconds(self.audioPlayer.currentItem.duration) : 0.0;
+    double current = CMTIME_IS_NUMERIC(self.audioPlayer.currentTime)
+        ? CMTimeGetSeconds(self.audioPlayer.currentTime) : 0.0;
+    self.audioTimeLabel.stringValue = [NSString stringWithFormat:@"%@ / %@",
+                                       OMRadioClockString(current), OMRadioClockString(duration)];
+}
+
+static NSString *OMRadioClockString(double seconds) {
+    if (!isfinite(seconds) || seconds < 0.0) seconds = 0.0;
+    NSInteger total = (NSInteger)floor(seconds);
+    return [NSString stringWithFormat:@"%ld:%02ld", (long)(total / 60), (long)(total % 60)];
 }
 
 - (void)rebuildTurns {
@@ -382,6 +715,7 @@
     }
 
     NSMutableArray<NSView *> *views = [NSMutableArray array];
+    NSMutableArray<NSView *> *phaseViews = [NSMutableArray array];
     if (!self.transcript) {
         NSView *container = [[NSView alloc] initWithFrame:NSZeroRect];
         container.translatesAutoresizingMaskIntoConstraints = NO;
@@ -402,7 +736,20 @@
         ]];
         [views addObject:container];
     } else {
+        NSString *lastPhase = nil;
         for (OMRadioTurn *turn in self.transcript.turns) {
+            if (turn.phase.length > 0 && (lastPhase == nil || ![turn.phase isEqualToString:lastPhase])) {
+                OMRadioPhase *phase = [self phaseForIdentifier:turn.phase];
+                NSString *title = phase ? [self localizedTitleForPhase:phase]
+                                        : turn.phase.capitalizedString;
+                OMRadioPhaseView *header = [[OMRadioPhaseView alloc] initWithTitle:title
+                                                                         sourceURL:phase.sourceURL];
+                [self.stackView addArrangedSubview:header];
+                [header.widthAnchor constraintEqualToAnchor:self.stackView.widthAnchor].active = YES;
+                [phaseViews addObject:header];
+                lastPhase = turn.phase;
+            }
+
             OMRadioTurnView *row = [[OMRadioTurnView alloc] initWithTurn:turn
                                                                portrait:[self portraitForSpeaker:turn.speaker]];
             [self.stackView addArrangedSubview:row];
@@ -411,10 +758,24 @@
         }
     }
 
+    self.phaseViews = phaseViews;
     self.turnViews = views;
     [self.window.contentView layoutSubtreeIfNeeded];
     [self.scrollView.contentView scrollToPoint:NSZeroPoint];
     [self.scrollView reflectScrolledClipView:self.scrollView.contentView];
+}
+
+- (nullable OMRadioPhase *)phaseForIdentifier:(NSString *)identifier {
+    for (OMRadioPhase *phase in self.transcript.phases) {
+        if ([phase.identifier isEqualToString:identifier]) return phase;
+    }
+    return nil;
+}
+
+- (NSString *)localizedTitleForPhase:(OMRadioPhase *)phase {
+    NSString *key = [NSString stringWithFormat:@"radio.phase.%@", phase.identifier];
+    NSString *title = OMLoc(key);
+    return [title isEqualToString:key] ? phase.identifier.capitalizedString : title;
 }
 
 - (NSImage *)portraitForSpeaker:(NSString *)speaker {

@@ -138,12 +138,22 @@
 "radio.title" = "Vostok-1 Radio Communications";
 "radio.subtitle" = "12 April 1961 · Baikonur and the Vostok-1 spacecraft";
 "radio.timeNote" = "Moscow time · UTC+3";
-"radio.source" = "Russian: Izvestiya TsK KPSS, 1991, No. 5 · English: the video's subtitles, lightly edited · %lu transmissions";
+"radio.source" = "Russian: Izvestiya TsK KPSS, 1991, No. 5 · Phase transcripts: Spacelog · English: the video's subtitles, lightly edited · %lu transmissions";
 "radio.unavailable" = "The radio transcript could not be loaded.";
 "radio.channel.vhf" = "VHF";
 "radio.channel.hf" = "HF";
+"radio.channel.note" = "NOTE";
+"radio.phase.preparation" = "Preparation";
+"radio.phase.launch" = "Launch";
+"radio.phase.orbit" = "Earth orbit";
+"radio.phase.reentry" = "Reentry and landing";
+"radio.audio.title" = "Pre-flight radio recording";
+"radio.audio.source" = "archive.org";
+"radio.audio.play" = "Play";
+"radio.audio.pause" = "Pause";
+"radio.audio.position" = "Recording position";
 "radio.speaker.gagarin" = "Yuri Gagarin";
-"radio.role.gagarin" = "“Kedr” · Vostok-1";
+"radio.role.gagarin" = "“Kedr” · Vostok-1 pilot";
 "radio.speaker.korolev" = "Sergei Korolev";
 "radio.role.korolev" = "“Zarya-1” · Chief Designer";
 "radio.speaker.kamanin" = "Nikolai Kamanin";
@@ -154,7 +164,7 @@
 "radio.role.rudnev" = "“Zarya-1” · State Commission";
 "radio.speaker.gallay" = "Mark Gallay";
 "radio.role.gallay" = "“Zarya-1” · test pilot";
-"radio.speaker.bikov" = "Bykov";
+"radio.speaker.bikov" = "Yu. S. Bykov";
 "radio.role.bikov" = "“Zarya-1” · bunker";
 "radio.speaker.seleznev" = "Seleznev";
 "radio.role.seleznev" = "“Zarya-2” · Kolpashevo";
@@ -166,6 +176,8 @@
 "radio.role.kadushkin" = "“Vesna” · Khabarovsk";
 "radio.speaker.khoroshilov" = "Khoroshilov";
 "radio.role.khoroshilov" = "“Vesna” · Moscow";
+"radio.speaker.note" = "Mission note";
+"radio.role.note" = "Reentry timeline";
 "help.title" = "Globus IMP Simulator — Help";
 "help.body" = "QUICK START
 • Play / Pause starts or stops the simulation clock (Space).

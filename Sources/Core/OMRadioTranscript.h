@@ -9,6 +9,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy, readonly) NSString *missionTime; // "07:44", Moscow time
 @property (nonatomic, copy, readonly) NSString *speaker;     // "gagarin", "korolev", ...
+@property (nonatomic, copy, readonly) NSString *phase;       // "preparation", "launch", ...
 @property (nonatomic, copy, readonly) NSString *channel;     // "VHF" or "HF"
 @property (nonatomic, copy, readonly) NSString *russianText;
 @property (nonatomic, copy, readonly) NSString *englishText;
@@ -17,10 +18,29 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-/// Bundled, bilingual Vostok-1 radio transcript.
+/// One phase of the Vostok-1 timeline (preparation, launch, orbit, reentry).
+@interface OMRadioPhase : NSObject
+
+@property (nonatomic, copy, readonly) NSString *identifier;
+@property (nonatomic, copy, readonly) NSString *startTime; // "09:07", Moscow time
+@property (nonatomic, copy, readonly) NSString *sourceURL;
+
+- (instancetype)initWithDictionary:(NSDictionary<NSString *, id> *)dictionary;
+
+@end
+
+/// Bundled, bilingual Vostok-1 radio transcript, grouped by mission phase.
 @interface OMRadioTranscript : NSObject
 
+@property (nonatomic, copy, readonly) NSArray<OMRadioPhase *> *phases;
 @property (nonatomic, copy, readonly) NSArray<OMRadioTurn *> *turns;
+
+/// Bundled pre-flight recording. Nil when the audio resource is unavailable.
+@property (nonatomic, copy, readonly, nullable) NSURL *audioURL;
+@property (nonatomic, copy, readonly) NSString *audioSourceURL;
+@property (nonatomic, copy, readonly) NSString *audioCredit;
+@property (nonatomic, copy, readonly) NSString *audioLicenseURL;
+
 @property (nonatomic, copy, readonly) NSString *title;
 @property (nonatomic, copy, readonly) NSString *subtitle;
 @property (nonatomic, copy, readonly) NSString *russianSource;

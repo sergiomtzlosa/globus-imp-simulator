@@ -917,10 +917,18 @@ static simd_float3 OMGlobusCameraPosition(float yaw, float pitch, float distance
     double i = OMDegToRad(gm.configuration.inclinationDeg);
     _axisRodNode.eulerAngles = SCNVector3Make(0, 0, -(M_PI / 2.0 - i));
 
-    // Working knobs.
-    double outerAngle = OMDegToRad((gm.configuration.periodCorrectionMinutes / 5.0) * 120.0);
+    // Working knobs. Both pointers stay on the lower semicircle, matching the
+    // 2D КОРРЕКЦИЯ scale: -90° at the left end, 0° at the bottom, +90° at the
+    // right end. Mapping λ across a full turn made the inner needle spin all
+    // the way around instead of traversing the engraved scale once.
+    double periodFraction = (gm.configuration.periodCorrectionMinutes + 5.0) / 10.0;
+    periodFraction = MIN(1.0, MAX(0.0, periodFraction));
+    double outerAngle = OMDegToRad(-90.0 + 180.0 * periodFraction);
     _knobOuterNode.eulerAngles = SCNVector3Make(0, outerAngle, 0);
-    double innerAngle = OMDegToRad(fmod(gm.configuration.lambda0Deg + 360.0, 360.0));
+
+    double lambdaFraction = (gm.configuration.lambda0Deg + 180.0) / 360.0;
+    lambdaFraction = MIN(1.0, MAX(0.0, lambdaFraction));
+    double innerAngle = OMDegToRad(-90.0 + 180.0 * lambdaFraction);
     _knobInnerNode.eulerAngles = SCNVector3Make(0, innerAngle, 0);
 
     // Odometer digits.

@@ -28,7 +28,8 @@ targets:
         PRODUCT_NAME: GlobusIMPSimulator
         INFOPLIST_FILE: Support/Info.plist
         GCC_PRECOMPILE_PREFIX_HEADER: NO
-    dependencies: []
+    dependencies:
+      - sdk: AVFoundation.framework
   GlobusIMPSimulatorTests:
     type: bundle.unit-test
     platform: macOS

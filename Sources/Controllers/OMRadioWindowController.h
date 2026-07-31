@@ -10,6 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong, readonly, nullable) OMRadioTranscript *transcript;
 @property (nonatomic, strong, readonly) NSScrollView *scrollView;
+@property (nonatomic, copy, readonly) NSArray<NSView *> *phaseViews;
 @property (nonatomic, copy, readonly) NSArray<NSView *> *turnViews;
 
 - (instancetype)init;

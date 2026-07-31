@@ -1080,6 +1080,32 @@ static void OMAssertCenteredTransportButtons(NSView *root, NSArray<NSString *> *
     XCTAssertEqualWithAccuracy(simd_length(offset), 4.2f, 1e-3);
     XCTAssertEqualWithAccuracy(offset.x, 0.0f, 1e-6);
     XCTAssertEqualWithAccuracy(offset.y, 0.0f, 1e-6);
+
+    // The 3D КОРРЕКЦИЯ pointers must traverse the lower semicircle once, like
+    // the 2D engraved scale, instead of spinning a full 360° turn.
+    OMGlobusConfiguration *knobConfig = engine.globusModel.configuration;
+    SCNNode *outerKnob = OMFindNodeNamed(view.scene.rootNode, @"knobOuter");
+    SCNNode *innerKnob = OMFindNodeNamed(view.scene.rootNode, @"knobInner");
+    XCTAssertNotNil(outerKnob);
+    XCTAssertNotNil(innerKnob);
+
+    knobConfig.periodCorrectionMinutes = -5.0;
+    knobConfig.lambda0Deg = -180.0;
+    [controller stepSceneAtTime:0.0];
+    XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, -M_PI_2, 1e-5);
+    XCTAssertEqualWithAccuracy(innerKnob.eulerAngles.y, -M_PI_2, 1e-5);
+
+    knobConfig.periodCorrectionMinutes = 0.0;
+    knobConfig.lambda0Deg = 0.0;
+    [controller stepSceneAtTime:0.0];
+    XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, 0.0, 1e-5);
+    XCTAssertEqualWithAccuracy(innerKnob.eulerAngles.y, 0.0, 1e-5);
+
+    knobConfig.periodCorrectionMinutes = 5.0;
+    knobConfig.lambda0Deg = 180.0;
+    [controller stepSceneAtTime:0.0];
+    XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, M_PI_2, 1e-5);
+    XCTAssertEqualWithAccuracy(innerKnob.eulerAngles.y, M_PI_2, 1e-5);
 }
 
 - (void)testLookAtMatrixFacesTarget {
@@ -2231,40 +2257,75 @@ static void OMActivateControl(NSControl *control) {
 - (void)testRadioTranscriptLoadsFullBilingualRecord {
     OMRadioTranscript *transcript = [OMRadioTranscript transcriptFromBundle:[NSBundle mainBundle]];
     XCTAssertNotNil(transcript, @"bundled radio transcript");
-    XCTAssertEqual(transcript.turns.count, 211);
+    XCTAssertEqual(transcript.turns.count, 214);
     XCTAssertEqualObjects(transcript.subtitle, @"12 April 1961");
     XCTAssertTrue([transcript.videoURL containsString:@"Lr60VlOAlZE"]);
     XCTAssertTrue([transcript.russianSource containsString:@"Izvestiya"]);
+    XCTAssertTrue([transcript.russianSource containsString:@"Spacelog"]);
     XCTAssertTrue([transcript.englishSource containsString:@"subtitles"]);
+
+    XCTAssertEqual(transcript.phases.count, 4);
+    NSArray<NSString *> *phaseIDs = @[@"preparation", @"launch", @"orbit", @"reentry"];
+    NSArray<NSString *> *phaseStarts = @[@"07:44", @"09:07", @"09:18", @"10:26"];
+    for (NSUInteger i = 0; i < transcript.phases.count; i++) {
+        OMRadioPhase *phase = transcript.phases[i];
+        XCTAssertEqualObjects(phase.identifier, phaseIDs[i]);
+        XCTAssertEqualObjects(phase.startTime, phaseStarts[i]);
+        XCTAssertTrue([phase.sourceURL containsString:@"spacelog.org"]);
+    }
 
     OMRadioTurn *first = transcript.turns.firstObject;
     XCTAssertEqualObjects(first.missionTime, @"07:44");
     XCTAssertEqualObjects(first.speaker, @"korolev");
+    XCTAssertEqualObjects(first.phase, @"preparation");
     XCTAssertEqualObjects(first.channel, @"VHF");
     XCTAssertTrue([first.russianText containsString:@"Как чувствуете"]);
     XCTAssertEqualObjects(first.englishText,
                           @"Everything is going well for us. How do you feel?");
 
     OMRadioTurn *last = transcript.turns.lastObject;
-    XCTAssertEqualObjects(last.missionTime, @"10:18");
-    XCTAssertEqualObjects(last.speaker, @"khoroshilov");
-    XCTAssertEqualObjects(last.channel, @"HF");
-    XCTAssertEqualObjects(last.russianText, @"Майор ГАГАРИН, Ваш полет идет нормально.");
-    XCTAssertFalse([last.russianText containsString:@"*"], @"no editorial tail artifacts");
+    XCTAssertEqualObjects(last.missionTime, @"11:05");
+    XCTAssertEqualObjects(last.speaker, @"note");
+    XCTAssertEqualObjects(last.phase, @"reentry");
+    XCTAssertEqualObjects(last.channel, @"NOTE");
+    XCTAssertEqualObjects(last.russianText, @"Гагарин приземляется.");
+    XCTAssertEqualObjects(last.englishText, @"Gagarin lands.");
+
+    NSArray<OMRadioTurn *> *reentryNotes = [transcript.turns subarrayWithRange:NSMakeRange(211, 3)];
+    NSArray<NSString *> *noteTimes = @[@"10:35", @"10:55", @"11:05"];
+    for (NSUInteger i = 0; i < reentryNotes.count; i++) {
+        OMRadioTurn *note = reentryNotes[i];
+        XCTAssertEqualObjects(note.missionTime, noteTimes[i]);
+        XCTAssertEqualObjects(note.speaker, @"note");
+        XCTAssertEqualObjects(note.channel, @"NOTE");
+        XCTAssertEqualObjects(note.phase, @"reentry");
+    }
 
     NSUInteger hfCount = 0;
     NSMutableSet<NSString *> *speakers = [NSMutableSet set];
+    NSMutableSet<NSString *> *phases = [NSMutableSet set];
     for (OMRadioTurn *turn in transcript.turns) {
         XCTAssertGreaterThan(turn.missionTime.length, 0);
         XCTAssertGreaterThan(turn.russianText.length, 0);
         XCTAssertGreaterThan(turn.englishText.length, 0);
+        XCTAssertGreaterThan(turn.phase.length, 0);
         [speakers addObject:turn.speaker];
+        [phases addObject:turn.phase];
         if ([turn.channel isEqualToString:@"HF"]) hfCount++;
     }
     XCTAssertEqual(hfCount, 15);
-    XCTAssertEqual(speakers.count, 12);
+    XCTAssertEqual(speakers.count, 13);
+    XCTAssertEqualObjects(phases, [NSSet setWithArray:phaseIDs]);
     XCTAssertTrue([speakers containsObject:@"gagarin"]);
     XCTAssertTrue([speakers containsObject:@"korolev"]);
+    XCTAssertTrue([speakers containsObject:@"note"]);
+
+    XCTAssertNotNil(transcript.audioURL, @"bundled public-domain recording");
+    XCTAssertTrue([transcript.audioURL.lastPathComponent isEqualToString:@"radio-vostok1-comms.mp3"]);
+    XCTAssertGreaterThan([NSData dataWithContentsOfURL:transcript.audioURL].length, 0);
+    XCTAssertTrue([transcript.audioSourceURL containsString:@"archive.org"]);
+    XCTAssertTrue([transcript.audioCredit containsString:@"Roscosmos"]);
+    XCTAssertTrue([transcript.audioLicenseURL containsString:@"publicdomain"]);
 }
 
 - (void)testRadioWindowShowsPortraitsBothLanguagesAndRebuildsOnLanguageChange {
@@ -2279,6 +2340,42 @@ static void OMActivateControl(NSControl *control) {
     XCTAssertEqualObjects([radio.window accessibilityIdentifier], @"radioWindow");
     XCTAssertEqualObjects([radio.scrollView accessibilityIdentifier], @"radioScrollView");
     XCTAssertEqual(radio.turnViews.count, transcript.turns.count);
+    XCTAssertEqual(radio.turnViews.count, 214);
+    XCTAssertEqual(radio.phaseViews.count, 4);
+
+    NSArray<NSString *> *phaseTitles = @[@"Preparation", @"Launch", @"Earth orbit", @"Reentry and landing"];
+    for (NSUInteger i = 0; i < radio.phaseViews.count; i++) {
+        NSTextField *phaseTitle = (NSTextField *)OMFindViewWithIdentifier(radio.phaseViews[i], @"radioPhaseTitle");
+        XCTAssertNotNil(phaseTitle);
+        XCTAssertEqualObjects(phaseTitle.stringValue, phaseTitles[i]);
+    }
+
+    NSView *audioPanel = OMFindViewWithIdentifier(radio.window.contentView, @"radioAudioPlayer");
+    NSButton *audioPlay = (NSButton *)OMFindViewWithIdentifier(audioPanel, @"radioAudioPlayButton");
+    NSSlider *audioScrubber = (NSSlider *)OMFindViewWithIdentifier(audioPanel, @"radioAudioScrubber");
+    NSTextField *audioTime = (NSTextField *)OMFindViewWithIdentifier(audioPanel, @"radioAudioTime");
+    NSButton *audioSource = (NSButton *)OMFindViewWithIdentifier(audioPanel, @"radioAudioSource");
+    XCTAssertNotNil(audioPanel, @"real recording player");
+    XCTAssertNotNil(audioPlay);
+    XCTAssertNotNil(audioScrubber);
+    XCTAssertNotNil(audioTime);
+    XCTAssertNotNil(audioSource);
+    XCTAssertGreaterThan(audioPanel.frame.size.height, 0.0);
+    XCTAssertGreaterThan(audioPlay.frame.size.width, 0.0);
+    XCTAssertGreaterThan(radio.phaseViews.firstObject.frame.size.height, 0.0);
+    XCTAssertEqualObjects(audioPlay.title, @"Play");
+    XCTAssertEqualObjects(audioSource.title, @"archive.org");
+    XCTAssertTrue([audioTime.stringValue containsString:@"/"]);
+
+    NSView *lastRow = radio.turnViews.lastObject;
+    NSTextField *lastSpeaker = (NSTextField *)OMFindViewWithIdentifier(lastRow, @"radioSpeaker");
+    NSTextField *lastRole = (NSTextField *)OMFindViewWithIdentifier(lastRow, @"radioRole");
+    NSTextField *lastTime = (NSTextField *)OMFindViewWithIdentifier(lastRow, @"radioTime");
+    NSTextField *lastChannel = (NSTextField *)OMFindViewWithIdentifier(lastRow, @"radioChannel");
+    XCTAssertEqualObjects(lastSpeaker.stringValue, @"Mission note");
+    XCTAssertEqualObjects(lastRole.stringValue, @"Reentry timeline");
+    XCTAssertEqualObjects(lastTime.stringValue, @"11:05");
+    XCTAssertEqualObjects(lastChannel.stringValue, @"NOTE");
 
     NSView *first = radio.turnViews.firstObject;
     NSTextField *speaker = (NSTextField *)OMFindViewWithIdentifier(first, @"radioSpeaker");
@@ -2322,6 +2419,15 @@ static void OMActivateControl(NSControl *control) {
     XCTAssertEqualObjects(radio.window.title, @"Радиопереговоры «Востока-1»");
     NSTextField *title = (NSTextField *)OMFindViewWithIdentifier(radio.window.contentView, @"radioTitle");
     XCTAssertEqualObjects(title.stringValue, @"Радиопереговоры «Востока-1»");
+    XCTAssertEqual(radio.phaseViews.count, 4);
+    NSArray<NSString *> *russianPhaseTitles = @[@"Подготовка", @"Старт", @"Орбитальный полёт", @"Спуск и посадка"];
+    for (NSUInteger i = 0; i < radio.phaseViews.count; i++) {
+        NSTextField *phaseTitle = (NSTextField *)OMFindViewWithIdentifier(radio.phaseViews[i], @"radioPhaseTitle");
+        XCTAssertEqualObjects(phaseTitle.stringValue, russianPhaseTitles[i]);
+    }
+    NSTextField *audioTitle = (NSTextField *)OMFindViewWithIdentifier(audioPanel, @"radioAudioTitle");
+    XCTAssertEqualObjects(audioTitle.stringValue, @"Предстартовая радиозапись");
+    XCTAssertEqualObjects(audioPlay.title, @"Слушать");
 
     NSView *firstRussian = radio.turnViews.firstObject;
     speaker = (NSTextField *)OMFindViewWithIdentifier(firstRussian, @"radioSpeaker");
@@ -2332,6 +2438,16 @@ static void OMActivateControl(NSControl *control) {
     XCTAssertEqualObjects(role.stringValue, @"«Заря-1» · главный конструктор");
     XCTAssertEqualObjects(channel.stringValue, @"УКВ");
     XCTAssertEqualObjects(russian.stringValue, transcript.turns.firstObject.russianText);
+
+    NSView *lastRussian = radio.turnViews.lastObject;
+    lastSpeaker = (NSTextField *)OMFindViewWithIdentifier(lastRussian, @"radioSpeaker");
+    lastRole = (NSTextField *)OMFindViewWithIdentifier(lastRussian, @"radioRole");
+    lastChannel = (NSTextField *)OMFindViewWithIdentifier(lastRussian, @"radioChannel");
+    XCTAssertEqualObjects(lastSpeaker.stringValue, @"Хроника полёта");
+    XCTAssertEqualObjects(lastRole.stringValue, @"Спуск и посадка");
+    XCTAssertEqualObjects(lastChannel.stringValue, @"ПРИМ.");
+
+    OMLocalization.shared.language = OMLanguageEnglish;
     [radio close];
 }
 
