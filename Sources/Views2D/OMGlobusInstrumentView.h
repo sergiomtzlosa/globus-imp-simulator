@@ -23,6 +23,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)applyGlobeZoomScrollDelta:(CGFloat)delta;
 - (void)resetGlobeZoom:(nullable id)sender;
 
+// Route printing hooks. The 2D globe strokes the same OMRouteTrack samples as
+// the 3D inset; these report how much of that route reached the last draw.
+@property (nonatomic, readonly) NSUInteger routeOverlaySampleCount;
+@property (nonatomic, readonly) NSUInteger routeOverlayPointCount;
+@property (nonatomic, readonly) NSRect routeOverlayBounds;
+
 // Correction dial hooks. The pointer maps the lower 180° scale to the full
 // range of the selected parameter (T, λ or α); the fraction drives the needle.
 @property (nonatomic, readonly) NSRect correctionDialBoundingFrame;

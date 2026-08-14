@@ -1,0 +1,2572 @@
+{
+  "name": "Sample - South to North (two turns)",
+  "summary": "Polar sample route: 90 S to 90 N while making two full 360-degree turns around Earth.",
+  "startDateIntervalSince1970": 1767225600,
+  "elements": {
+    "perigeeAltKm": 200.0,
+    "apogeeAltKm": 200.0,
+    "inclinationDeg": 90.0,
+    "raanDeg": 0.0,
+    "argPerigeeDeg": 0.0,
+    "meanAnomalyAtEpochDeg": -90.0,
+    "epochIntervalSince1970": 1767225600
+  },
+  "trackInclinationDeg": 90.0,
+  "trackPeriodMinutes": 90.0,
+  "trackLambda0Deg": 0.0,
+  "trackAlpha0Deg": -90.0,
+  "trackEpochOffsetSeconds": 0.0,
+  "launchSiteLatitudeDeg": -90.0,
+  "launchSiteLongitudeDeg": 0.0,
+  "landingSiteLatitudeDeg": 90.0,
+  "landingSiteLongitudeDeg": 0.0,
+  "groundTrackWaypoints": [
+    {
+      "metSeconds": 0.0,
+      "latitude": -90.0,
+      "longitude": 0.0,
+      "lonUnwrapped": 0.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 30.0,
+      "latitude": -89.5,
+      "longitude": 2.0,
+      "lonUnwrapped": 2.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 60.0,
+      "latitude": -89.0,
+      "longitude": 4.0,
+      "lonUnwrapped": 4.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 90.0,
+      "latitude": -88.5,
+      "longitude": 6.0,
+      "lonUnwrapped": 6.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 120.0,
+      "latitude": -88.0,
+      "longitude": 8.0,
+      "lonUnwrapped": 8.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 150.0,
+      "latitude": -87.5,
+      "longitude": 10.0,
+      "lonUnwrapped": 10.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 180.0,
+      "latitude": -87.0,
+      "longitude": 12.0,
+      "lonUnwrapped": 12.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 210.0,
+      "latitude": -86.5,
+      "longitude": 14.0,
+      "lonUnwrapped": 14.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 240.0,
+      "latitude": -86.0,
+      "longitude": 16.0,
+      "lonUnwrapped": 16.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 270.0,
+      "latitude": -85.5,
+      "longitude": 18.0,
+      "lonUnwrapped": 18.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 300.0,
+      "latitude": -85.0,
+      "longitude": 20.0,
+      "lonUnwrapped": 20.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 330.0,
+      "latitude": -84.5,
+      "longitude": 22.0,
+      "lonUnwrapped": 22.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 360.0,
+      "latitude": -84.0,
+      "longitude": 24.0,
+      "lonUnwrapped": 24.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 390.0,
+      "latitude": -83.5,
+      "longitude": 26.0,
+      "lonUnwrapped": 26.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 420.0,
+      "latitude": -83.0,
+      "longitude": 28.0,
+      "lonUnwrapped": 28.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 450.0,
+      "latitude": -82.5,
+      "longitude": 30.0,
+      "lonUnwrapped": 30.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 480.0,
+      "latitude": -82.0,
+      "longitude": 32.0,
+      "lonUnwrapped": 32.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 510.0,
+      "latitude": -81.5,
+      "longitude": 34.0,
+      "lonUnwrapped": 34.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 540.0,
+      "latitude": -81.0,
+      "longitude": 36.0,
+      "lonUnwrapped": 36.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 570.0,
+      "latitude": -80.5,
+      "longitude": 38.0,
+      "lonUnwrapped": 38.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 600.0,
+      "latitude": -80.0,
+      "longitude": 40.0,
+      "lonUnwrapped": 40.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 630.0,
+      "latitude": -79.5,
+      "longitude": 42.0,
+      "lonUnwrapped": 42.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 660.0,
+      "latitude": -79.0,
+      "longitude": 44.0,
+      "lonUnwrapped": 44.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 690.0,
+      "latitude": -78.5,
+      "longitude": 46.0,
+      "lonUnwrapped": 46.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 720.0,
+      "latitude": -78.0,
+      "longitude": 48.0,
+      "lonUnwrapped": 48.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 750.0,
+      "latitude": -77.5,
+      "longitude": 50.0,
+      "lonUnwrapped": 50.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 780.0,
+      "latitude": -77.0,
+      "longitude": 52.0,
+      "lonUnwrapped": 52.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 810.0,
+      "latitude": -76.5,
+      "longitude": 54.0,
+      "lonUnwrapped": 54.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 840.0,
+      "latitude": -76.0,
+      "longitude": 56.0,
+      "lonUnwrapped": 56.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 870.0,
+      "latitude": -75.5,
+      "longitude": 58.0,
+      "lonUnwrapped": 58.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 900.0,
+      "latitude": -75.0,
+      "longitude": 60.0,
+      "lonUnwrapped": 60.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 930.0,
+      "latitude": -74.5,
+      "longitude": 62.0,
+      "lonUnwrapped": 62.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 960.0,
+      "latitude": -74.0,
+      "longitude": 64.0,
+      "lonUnwrapped": 64.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 990.0,
+      "latitude": -73.5,
+      "longitude": 66.0,
+      "lonUnwrapped": 66.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1020.0,
+      "latitude": -73.0,
+      "longitude": 68.0,
+      "lonUnwrapped": 68.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1050.0,
+      "latitude": -72.5,
+      "longitude": 70.0,
+      "lonUnwrapped": 70.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1080.0,
+      "latitude": -72.0,
+      "longitude": 72.0,
+      "lonUnwrapped": 72.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1110.0,
+      "latitude": -71.5,
+      "longitude": 74.0,
+      "lonUnwrapped": 74.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1140.0,
+      "latitude": -71.0,
+      "longitude": 76.0,
+      "lonUnwrapped": 76.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1170.0,
+      "latitude": -70.5,
+      "longitude": 78.0,
+      "lonUnwrapped": 78.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1200.0,
+      "latitude": -70.0,
+      "longitude": 80.0,
+      "lonUnwrapped": 80.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1230.0,
+      "latitude": -69.5,
+      "longitude": 82.0,
+      "lonUnwrapped": 82.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1260.0,
+      "latitude": -69.0,
+      "longitude": 84.0,
+      "lonUnwrapped": 84.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1290.0,
+      "latitude": -68.5,
+      "longitude": 86.0,
+      "lonUnwrapped": 86.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1320.0,
+      "latitude": -68.0,
+      "longitude": 88.0,
+      "lonUnwrapped": 88.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1350.0,
+      "latitude": -67.5,
+      "longitude": 90.0,
+      "lonUnwrapped": 90.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1380.0,
+      "latitude": -67.0,
+      "longitude": 92.0,
+      "lonUnwrapped": 92.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1410.0,
+      "latitude": -66.5,
+      "longitude": 94.0,
+      "lonUnwrapped": 94.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1440.0,
+      "latitude": -66.0,
+      "longitude": 96.0,
+      "lonUnwrapped": 96.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1470.0,
+      "latitude": -65.5,
+      "longitude": 98.0,
+      "lonUnwrapped": 98.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1500.0,
+      "latitude": -65.0,
+      "longitude": 100.0,
+      "lonUnwrapped": 100.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1530.0,
+      "latitude": -64.5,
+      "longitude": 102.0,
+      "lonUnwrapped": 102.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1560.0,
+      "latitude": -64.0,
+      "longitude": 104.0,
+      "lonUnwrapped": 104.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1590.0,
+      "latitude": -63.5,
+      "longitude": 106.0,
+      "lonUnwrapped": 106.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1620.0,
+      "latitude": -63.0,
+      "longitude": 108.0,
+      "lonUnwrapped": 108.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1650.0,
+      "latitude": -62.5,
+      "longitude": 110.0,
+      "lonUnwrapped": 110.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1680.0,
+      "latitude": -62.0,
+      "longitude": 112.0,
+      "lonUnwrapped": 112.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1710.0,
+      "latitude": -61.5,
+      "longitude": 114.0,
+      "lonUnwrapped": 114.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1740.0,
+      "latitude": -61.0,
+      "longitude": 116.0,
+      "lonUnwrapped": 116.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1770.0,
+      "latitude": -60.5,
+      "longitude": 118.0,
+      "lonUnwrapped": 118.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1800.0,
+      "latitude": -60.0,
+      "longitude": 120.0,
+      "lonUnwrapped": 120.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1830.0,
+      "latitude": -59.5,
+      "longitude": 122.0,
+      "lonUnwrapped": 122.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1860.0,
+      "latitude": -59.0,
+      "longitude": 124.0,
+      "lonUnwrapped": 124.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1890.0,
+      "latitude": -58.5,
+      "longitude": 126.0,
+      "lonUnwrapped": 126.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1920.0,
+      "latitude": -58.0,
+      "longitude": 128.0,
+      "lonUnwrapped": 128.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1950.0,
+      "latitude": -57.5,
+      "longitude": 130.0,
+      "lonUnwrapped": 130.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 1980.0,
+      "latitude": -57.0,
+      "longitude": 132.0,
+      "lonUnwrapped": 132.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2010.0,
+      "latitude": -56.5,
+      "longitude": 134.0,
+      "lonUnwrapped": 134.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2040.0,
+      "latitude": -56.0,
+      "longitude": 136.0,
+      "lonUnwrapped": 136.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2070.0,
+      "latitude": -55.5,
+      "longitude": 138.0,
+      "lonUnwrapped": 138.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2100.0,
+      "latitude": -55.0,
+      "longitude": 140.0,
+      "lonUnwrapped": 140.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2130.0,
+      "latitude": -54.5,
+      "longitude": 142.0,
+      "lonUnwrapped": 142.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2160.0,
+      "latitude": -54.0,
+      "longitude": 144.0,
+      "lonUnwrapped": 144.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2190.0,
+      "latitude": -53.5,
+      "longitude": 146.0,
+      "lonUnwrapped": 146.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2220.0,
+      "latitude": -53.0,
+      "longitude": 148.0,
+      "lonUnwrapped": 148.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2250.0,
+      "latitude": -52.5,
+      "longitude": 150.0,
+      "lonUnwrapped": 150.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2280.0,
+      "latitude": -52.0,
+      "longitude": 152.0,
+      "lonUnwrapped": 152.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2310.0,
+      "latitude": -51.5,
+      "longitude": 154.0,
+      "lonUnwrapped": 154.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2340.0,
+      "latitude": -51.0,
+      "longitude": 156.0,
+      "lonUnwrapped": 156.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2370.0,
+      "latitude": -50.5,
+      "longitude": 158.0,
+      "lonUnwrapped": 158.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2400.0,
+      "latitude": -50.0,
+      "longitude": 160.0,
+      "lonUnwrapped": 160.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2430.0,
+      "latitude": -49.5,
+      "longitude": 162.0,
+      "lonUnwrapped": 162.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2460.0,
+      "latitude": -49.0,
+      "longitude": 164.0,
+      "lonUnwrapped": 164.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2490.0,
+      "latitude": -48.5,
+      "longitude": 166.0,
+      "lonUnwrapped": 166.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2520.0,
+      "latitude": -48.0,
+      "longitude": 168.0,
+      "lonUnwrapped": 168.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2550.0,
+      "latitude": -47.5,
+      "longitude": 170.0,
+      "lonUnwrapped": 170.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2580.0,
+      "latitude": -47.0,
+      "longitude": 172.0,
+      "lonUnwrapped": 172.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2610.0,
+      "latitude": -46.5,
+      "longitude": 174.0,
+      "lonUnwrapped": 174.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2640.0,
+      "latitude": -46.0,
+      "longitude": 176.0,
+      "lonUnwrapped": 176.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2670.0,
+      "latitude": -45.5,
+      "longitude": 178.0,
+      "lonUnwrapped": 178.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2700.0,
+      "latitude": -45.0,
+      "longitude": -180.0,
+      "lonUnwrapped": 180.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2730.0,
+      "latitude": -44.5,
+      "longitude": -178.0,
+      "lonUnwrapped": 182.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2760.0,
+      "latitude": -44.0,
+      "longitude": -176.0,
+      "lonUnwrapped": 184.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2790.0,
+      "latitude": -43.5,
+      "longitude": -174.0,
+      "lonUnwrapped": 186.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2820.0,
+      "latitude": -43.0,
+      "longitude": -172.0,
+      "lonUnwrapped": 188.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2850.0,
+      "latitude": -42.5,
+      "longitude": -170.0,
+      "lonUnwrapped": 190.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2880.0,
+      "latitude": -42.0,
+      "longitude": -168.0,
+      "lonUnwrapped": 192.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2910.0,
+      "latitude": -41.5,
+      "longitude": -166.0,
+      "lonUnwrapped": 194.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2940.0,
+      "latitude": -41.0,
+      "longitude": -164.0,
+      "lonUnwrapped": 196.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 2970.0,
+      "latitude": -40.5,
+      "longitude": -162.0,
+      "lonUnwrapped": 198.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3000.0,
+      "latitude": -40.0,
+      "longitude": -160.0,
+      "lonUnwrapped": 200.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3030.0,
+      "latitude": -39.5,
+      "longitude": -158.0,
+      "lonUnwrapped": 202.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3060.0,
+      "latitude": -39.0,
+      "longitude": -156.0,
+      "lonUnwrapped": 204.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3090.0,
+      "latitude": -38.5,
+      "longitude": -154.0,
+      "lonUnwrapped": 206.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3120.0,
+      "latitude": -38.0,
+      "longitude": -152.0,
+      "lonUnwrapped": 208.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3150.0,
+      "latitude": -37.5,
+      "longitude": -150.0,
+      "lonUnwrapped": 210.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3180.0,
+      "latitude": -37.0,
+      "longitude": -148.0,
+      "lonUnwrapped": 212.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3210.0,
+      "latitude": -36.5,
+      "longitude": -146.0,
+      "lonUnwrapped": 214.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3240.0,
+      "latitude": -36.0,
+      "longitude": -144.0,
+      "lonUnwrapped": 216.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3270.0,
+      "latitude": -35.5,
+      "longitude": -142.0,
+      "lonUnwrapped": 218.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3300.0,
+      "latitude": -35.0,
+      "longitude": -140.0,
+      "lonUnwrapped": 220.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3330.0,
+      "latitude": -34.5,
+      "longitude": -138.0,
+      "lonUnwrapped": 222.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3360.0,
+      "latitude": -34.0,
+      "longitude": -136.0,
+      "lonUnwrapped": 224.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3390.0,
+      "latitude": -33.5,
+      "longitude": -134.0,
+      "lonUnwrapped": 226.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3420.0,
+      "latitude": -33.0,
+      "longitude": -132.0,
+      "lonUnwrapped": 228.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3450.0,
+      "latitude": -32.5,
+      "longitude": -130.0,
+      "lonUnwrapped": 230.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3480.0,
+      "latitude": -32.0,
+      "longitude": -128.0,
+      "lonUnwrapped": 232.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3510.0,
+      "latitude": -31.5,
+      "longitude": -126.0,
+      "lonUnwrapped": 234.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3540.0,
+      "latitude": -31.0,
+      "longitude": -124.0,
+      "lonUnwrapped": 236.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3570.0,
+      "latitude": -30.5,
+      "longitude": -122.0,
+      "lonUnwrapped": 238.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3600.0,
+      "latitude": -30.0,
+      "longitude": -120.0,
+      "lonUnwrapped": 240.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3630.0,
+      "latitude": -29.5,
+      "longitude": -118.0,
+      "lonUnwrapped": 242.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3660.0,
+      "latitude": -29.0,
+      "longitude": -116.0,
+      "lonUnwrapped": 244.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3690.0,
+      "latitude": -28.5,
+      "longitude": -114.0,
+      "lonUnwrapped": 246.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3720.0,
+      "latitude": -28.0,
+      "longitude": -112.0,
+      "lonUnwrapped": 248.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3750.0,
+      "latitude": -27.5,
+      "longitude": -110.0,
+      "lonUnwrapped": 250.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3780.0,
+      "latitude": -27.0,
+      "longitude": -108.0,
+      "lonUnwrapped": 252.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3810.0,
+      "latitude": -26.5,
+      "longitude": -106.0,
+      "lonUnwrapped": 254.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3840.0,
+      "latitude": -26.0,
+      "longitude": -104.0,
+      "lonUnwrapped": 256.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3870.0,
+      "latitude": -25.5,
+      "longitude": -102.0,
+      "lonUnwrapped": 258.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3900.0,
+      "latitude": -25.0,
+      "longitude": -100.0,
+      "lonUnwrapped": 260.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3930.0,
+      "latitude": -24.5,
+      "longitude": -98.0,
+      "lonUnwrapped": 262.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3960.0,
+      "latitude": -24.0,
+      "longitude": -96.0,
+      "lonUnwrapped": 264.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 3990.0,
+      "latitude": -23.5,
+      "longitude": -94.0,
+      "lonUnwrapped": 266.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4020.0,
+      "latitude": -23.0,
+      "longitude": -92.0,
+      "lonUnwrapped": 268.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4050.0,
+      "latitude": -22.5,
+      "longitude": -90.0,
+      "lonUnwrapped": 270.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4080.0,
+      "latitude": -22.0,
+      "longitude": -88.0,
+      "lonUnwrapped": 272.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4110.0,
+      "latitude": -21.5,
+      "longitude": -86.0,
+      "lonUnwrapped": 274.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4140.0,
+      "latitude": -21.0,
+      "longitude": -84.0,
+      "lonUnwrapped": 276.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4170.0,
+      "latitude": -20.5,
+      "longitude": -82.0,
+      "lonUnwrapped": 278.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4200.0,
+      "latitude": -20.0,
+      "longitude": -80.0,
+      "lonUnwrapped": 280.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4230.0,
+      "latitude": -19.5,
+      "longitude": -78.0,
+      "lonUnwrapped": 282.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4260.0,
+      "latitude": -19.0,
+      "longitude": -76.0,
+      "lonUnwrapped": 284.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4290.0,
+      "latitude": -18.5,
+      "longitude": -74.0,
+      "lonUnwrapped": 286.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4320.0,
+      "latitude": -18.0,
+      "longitude": -72.0,
+      "lonUnwrapped": 288.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4350.0,
+      "latitude": -17.5,
+      "longitude": -70.0,
+      "lonUnwrapped": 290.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4380.0,
+      "latitude": -17.0,
+      "longitude": -68.0,
+      "lonUnwrapped": 292.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4410.0,
+      "latitude": -16.5,
+      "longitude": -66.0,
+      "lonUnwrapped": 294.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4440.0,
+      "latitude": -16.0,
+      "longitude": -64.0,
+      "lonUnwrapped": 296.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4470.0,
+      "latitude": -15.5,
+      "longitude": -62.0,
+      "lonUnwrapped": 298.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4500.0,
+      "latitude": -15.0,
+      "longitude": -60.0,
+      "lonUnwrapped": 300.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4530.0,
+      "latitude": -14.5,
+      "longitude": -58.0,
+      "lonUnwrapped": 302.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4560.0,
+      "latitude": -14.0,
+      "longitude": -56.0,
+      "lonUnwrapped": 304.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4590.0,
+      "latitude": -13.5,
+      "longitude": -54.0,
+      "lonUnwrapped": 306.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4620.0,
+      "latitude": -13.0,
+      "longitude": -52.0,
+      "lonUnwrapped": 308.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4650.0,
+      "latitude": -12.5,
+      "longitude": -50.0,
+      "lonUnwrapped": 310.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4680.0,
+      "latitude": -12.0,
+      "longitude": -48.0,
+      "lonUnwrapped": 312.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4710.0,
+      "latitude": -11.5,
+      "longitude": -46.0,
+      "lonUnwrapped": 314.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4740.0,
+      "latitude": -11.0,
+      "longitude": -44.0,
+      "lonUnwrapped": 316.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4770.0,
+      "latitude": -10.5,
+      "longitude": -42.0,
+      "lonUnwrapped": 318.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4800.0,
+      "latitude": -10.0,
+      "longitude": -40.0,
+      "lonUnwrapped": 320.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4830.0,
+      "latitude": -9.5,
+      "longitude": -38.0,
+      "lonUnwrapped": 322.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4860.0,
+      "latitude": -9.0,
+      "longitude": -36.0,
+      "lonUnwrapped": 324.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4890.0,
+      "latitude": -8.5,
+      "longitude": -34.0,
+      "lonUnwrapped": 326.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4920.0,
+      "latitude": -8.0,
+      "longitude": -32.0,
+      "lonUnwrapped": 328.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4950.0,
+      "latitude": -7.5,
+      "longitude": -30.0,
+      "lonUnwrapped": 330.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 4980.0,
+      "latitude": -7.0,
+      "longitude": -28.0,
+      "lonUnwrapped": 332.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5010.0,
+      "latitude": -6.5,
+      "longitude": -26.0,
+      "lonUnwrapped": 334.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5040.0,
+      "latitude": -6.0,
+      "longitude": -24.0,
+      "lonUnwrapped": 336.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5070.0,
+      "latitude": -5.5,
+      "longitude": -22.0,
+      "lonUnwrapped": 338.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5100.0,
+      "latitude": -5.0,
+      "longitude": -20.0,
+      "lonUnwrapped": 340.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5130.0,
+      "latitude": -4.5,
+      "longitude": -18.0,
+      "lonUnwrapped": 342.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5160.0,
+      "latitude": -4.0,
+      "longitude": -16.0,
+      "lonUnwrapped": 344.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5190.0,
+      "latitude": -3.5,
+      "longitude": -14.0,
+      "lonUnwrapped": 346.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5220.0,
+      "latitude": -3.0,
+      "longitude": -12.0,
+      "lonUnwrapped": 348.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5250.0,
+      "latitude": -2.5,
+      "longitude": -10.0,
+      "lonUnwrapped": 350.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5280.0,
+      "latitude": -2.0,
+      "longitude": -8.0,
+      "lonUnwrapped": 352.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5310.0,
+      "latitude": -1.5,
+      "longitude": -6.0,
+      "lonUnwrapped": 354.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5340.0,
+      "latitude": -1.0,
+      "longitude": -4.0,
+      "lonUnwrapped": 356.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5370.0,
+      "latitude": -0.5,
+      "longitude": -2.0,
+      "lonUnwrapped": 358.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5400.0,
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "lonUnwrapped": 360.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5430.0,
+      "latitude": 0.5,
+      "longitude": 2.0,
+      "lonUnwrapped": 362.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5460.0,
+      "latitude": 1.0,
+      "longitude": 4.0,
+      "lonUnwrapped": 364.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5490.0,
+      "latitude": 1.5,
+      "longitude": 6.0,
+      "lonUnwrapped": 366.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5520.0,
+      "latitude": 2.0,
+      "longitude": 8.0,
+      "lonUnwrapped": 368.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5550.0,
+      "latitude": 2.5,
+      "longitude": 10.0,
+      "lonUnwrapped": 370.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5580.0,
+      "latitude": 3.0,
+      "longitude": 12.0,
+      "lonUnwrapped": 372.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5610.0,
+      "latitude": 3.5,
+      "longitude": 14.0,
+      "lonUnwrapped": 374.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5640.0,
+      "latitude": 4.0,
+      "longitude": 16.0,
+      "lonUnwrapped": 376.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5670.0,
+      "latitude": 4.5,
+      "longitude": 18.0,
+      "lonUnwrapped": 378.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5700.0,
+      "latitude": 5.0,
+      "longitude": 20.0,
+      "lonUnwrapped": 380.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5730.0,
+      "latitude": 5.5,
+      "longitude": 22.0,
+      "lonUnwrapped": 382.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5760.0,
+      "latitude": 6.0,
+      "longitude": 24.0,
+      "lonUnwrapped": 384.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5790.0,
+      "latitude": 6.5,
+      "longitude": 26.0,
+      "lonUnwrapped": 386.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5820.0,
+      "latitude": 7.0,
+      "longitude": 28.0,
+      "lonUnwrapped": 388.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5850.0,
+      "latitude": 7.5,
+      "longitude": 30.0,
+      "lonUnwrapped": 390.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5880.0,
+      "latitude": 8.0,
+      "longitude": 32.0,
+      "lonUnwrapped": 392.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5910.0,
+      "latitude": 8.5,
+      "longitude": 34.0,
+      "lonUnwrapped": 394.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5940.0,
+      "latitude": 9.0,
+      "longitude": 36.0,
+      "lonUnwrapped": 396.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 5970.0,
+      "latitude": 9.5,
+      "longitude": 38.0,
+      "lonUnwrapped": 398.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6000.0,
+      "latitude": 10.0,
+      "longitude": 40.0,
+      "lonUnwrapped": 400.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6030.0,
+      "latitude": 10.5,
+      "longitude": 42.0,
+      "lonUnwrapped": 402.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6060.0,
+      "latitude": 11.0,
+      "longitude": 44.0,
+      "lonUnwrapped": 404.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6090.0,
+      "latitude": 11.5,
+      "longitude": 46.0,
+      "lonUnwrapped": 406.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6120.0,
+      "latitude": 12.0,
+      "longitude": 48.0,
+      "lonUnwrapped": 408.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6150.0,
+      "latitude": 12.5,
+      "longitude": 50.0,
+      "lonUnwrapped": 410.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6180.0,
+      "latitude": 13.0,
+      "longitude": 52.0,
+      "lonUnwrapped": 412.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6210.0,
+      "latitude": 13.5,
+      "longitude": 54.0,
+      "lonUnwrapped": 414.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6240.0,
+      "latitude": 14.0,
+      "longitude": 56.0,
+      "lonUnwrapped": 416.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6270.0,
+      "latitude": 14.5,
+      "longitude": 58.0,
+      "lonUnwrapped": 418.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6300.0,
+      "latitude": 15.0,
+      "longitude": 60.0,
+      "lonUnwrapped": 420.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6330.0,
+      "latitude": 15.5,
+      "longitude": 62.0,
+      "lonUnwrapped": 422.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6360.0,
+      "latitude": 16.0,
+      "longitude": 64.0,
+      "lonUnwrapped": 424.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6390.0,
+      "latitude": 16.5,
+      "longitude": 66.0,
+      "lonUnwrapped": 426.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6420.0,
+      "latitude": 17.0,
+      "longitude": 68.0,
+      "lonUnwrapped": 428.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6450.0,
+      "latitude": 17.5,
+      "longitude": 70.0,
+      "lonUnwrapped": 430.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6480.0,
+      "latitude": 18.0,
+      "longitude": 72.0,
+      "lonUnwrapped": 432.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6510.0,
+      "latitude": 18.5,
+      "longitude": 74.0,
+      "lonUnwrapped": 434.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6540.0,
+      "latitude": 19.0,
+      "longitude": 76.0,
+      "lonUnwrapped": 436.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6570.0,
+      "latitude": 19.5,
+      "longitude": 78.0,
+      "lonUnwrapped": 438.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6600.0,
+      "latitude": 20.0,
+      "longitude": 80.0,
+      "lonUnwrapped": 440.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6630.0,
+      "latitude": 20.5,
+      "longitude": 82.0,
+      "lonUnwrapped": 442.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6660.0,
+      "latitude": 21.0,
+      "longitude": 84.0,
+      "lonUnwrapped": 444.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6690.0,
+      "latitude": 21.5,
+      "longitude": 86.0,
+      "lonUnwrapped": 446.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6720.0,
+      "latitude": 22.0,
+      "longitude": 88.0,
+      "lonUnwrapped": 448.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6750.0,
+      "latitude": 22.5,
+      "longitude": 90.0,
+      "lonUnwrapped": 450.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6780.0,
+      "latitude": 23.0,
+      "longitude": 92.0,
+      "lonUnwrapped": 452.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6810.0,
+      "latitude": 23.5,
+      "longitude": 94.0,
+      "lonUnwrapped": 454.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6840.0,
+      "latitude": 24.0,
+      "longitude": 96.0,
+      "lonUnwrapped": 456.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6870.0,
+      "latitude": 24.5,
+      "longitude": 98.0,
+      "lonUnwrapped": 458.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6900.0,
+      "latitude": 25.0,
+      "longitude": 100.0,
+      "lonUnwrapped": 460.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6930.0,
+      "latitude": 25.5,
+      "longitude": 102.0,
+      "lonUnwrapped": 462.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6960.0,
+      "latitude": 26.0,
+      "longitude": 104.0,
+      "lonUnwrapped": 464.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 6990.0,
+      "latitude": 26.5,
+      "longitude": 106.0,
+      "lonUnwrapped": 466.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7020.0,
+      "latitude": 27.0,
+      "longitude": 108.0,
+      "lonUnwrapped": 468.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7050.0,
+      "latitude": 27.5,
+      "longitude": 110.0,
+      "lonUnwrapped": 470.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7080.0,
+      "latitude": 28.0,
+      "longitude": 112.0,
+      "lonUnwrapped": 472.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7110.0,
+      "latitude": 28.5,
+      "longitude": 114.0,
+      "lonUnwrapped": 474.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7140.0,
+      "latitude": 29.0,
+      "longitude": 116.0,
+      "lonUnwrapped": 476.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7170.0,
+      "latitude": 29.5,
+      "longitude": 118.0,
+      "lonUnwrapped": 478.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7200.0,
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "lonUnwrapped": 480.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7230.0,
+      "latitude": 30.5,
+      "longitude": 122.0,
+      "lonUnwrapped": 482.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7260.0,
+      "latitude": 31.0,
+      "longitude": 124.0,
+      "lonUnwrapped": 484.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7290.0,
+      "latitude": 31.5,
+      "longitude": 126.0,
+      "lonUnwrapped": 486.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7320.0,
+      "latitude": 32.0,
+      "longitude": 128.0,
+      "lonUnwrapped": 488.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7350.0,
+      "latitude": 32.5,
+      "longitude": 130.0,
+      "lonUnwrapped": 490.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7380.0,
+      "latitude": 33.0,
+      "longitude": 132.0,
+      "lonUnwrapped": 492.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7410.0,
+      "latitude": 33.5,
+      "longitude": 134.0,
+      "lonUnwrapped": 494.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7440.0,
+      "latitude": 34.0,
+      "longitude": 136.0,
+      "lonUnwrapped": 496.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7470.0,
+      "latitude": 34.5,
+      "longitude": 138.0,
+      "lonUnwrapped": 498.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7500.0,
+      "latitude": 35.0,
+      "longitude": 140.0,
+      "lonUnwrapped": 500.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7530.0,
+      "latitude": 35.5,
+      "longitude": 142.0,
+      "lonUnwrapped": 502.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7560.0,
+      "latitude": 36.0,
+      "longitude": 144.0,
+      "lonUnwrapped": 504.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7590.0,
+      "latitude": 36.5,
+      "longitude": 146.0,
+      "lonUnwrapped": 506.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7620.0,
+      "latitude": 37.0,
+      "longitude": 148.0,
+      "lonUnwrapped": 508.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7650.0,
+      "latitude": 37.5,
+      "longitude": 150.0,
+      "lonUnwrapped": 510.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7680.0,
+      "latitude": 38.0,
+      "longitude": 152.0,
+      "lonUnwrapped": 512.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7710.0,
+      "latitude": 38.5,
+      "longitude": 154.0,
+      "lonUnwrapped": 514.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7740.0,
+      "latitude": 39.0,
+      "longitude": 156.0,
+      "lonUnwrapped": 516.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7770.0,
+      "latitude": 39.5,
+      "longitude": 158.0,
+      "lonUnwrapped": 518.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7800.0,
+      "latitude": 40.0,
+      "longitude": 160.0,
+      "lonUnwrapped": 520.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7830.0,
+      "latitude": 40.5,
+      "longitude": 162.0,
+      "lonUnwrapped": 522.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7860.0,
+      "latitude": 41.0,
+      "longitude": 164.0,
+      "lonUnwrapped": 524.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7890.0,
+      "latitude": 41.5,
+      "longitude": 166.0,
+      "lonUnwrapped": 526.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7920.0,
+      "latitude": 42.0,
+      "longitude": 168.0,
+      "lonUnwrapped": 528.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7950.0,
+      "latitude": 42.5,
+      "longitude": 170.0,
+      "lonUnwrapped": 530.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 7980.0,
+      "latitude": 43.0,
+      "longitude": 172.0,
+      "lonUnwrapped": 532.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8010.0,
+      "latitude": 43.5,
+      "longitude": 174.0,
+      "lonUnwrapped": 534.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8040.0,
+      "latitude": 44.0,
+      "longitude": 176.0,
+      "lonUnwrapped": 536.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8070.0,
+      "latitude": 44.5,
+      "longitude": 178.0,
+      "lonUnwrapped": 538.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8100.0,
+      "latitude": 45.0,
+      "longitude": -180.0,
+      "lonUnwrapped": 540.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8130.0,
+      "latitude": 45.5,
+      "longitude": -178.0,
+      "lonUnwrapped": 542.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8160.0,
+      "latitude": 46.0,
+      "longitude": -176.0,
+      "lonUnwrapped": 544.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8190.0,
+      "latitude": 46.5,
+      "longitude": -174.0,
+      "lonUnwrapped": 546.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8220.0,
+      "latitude": 47.0,
+      "longitude": -172.0,
+      "lonUnwrapped": 548.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8250.0,
+      "latitude": 47.5,
+      "longitude": -170.0,
+      "lonUnwrapped": 550.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8280.0,
+      "latitude": 48.0,
+      "longitude": -168.0,
+      "lonUnwrapped": 552.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8310.0,
+      "latitude": 48.5,
+      "longitude": -166.0,
+      "lonUnwrapped": 554.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8340.0,
+      "latitude": 49.0,
+      "longitude": -164.0,
+      "lonUnwrapped": 556.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8370.0,
+      "latitude": 49.5,
+      "longitude": -162.0,
+      "lonUnwrapped": 558.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8400.0,
+      "latitude": 50.0,
+      "longitude": -160.0,
+      "lonUnwrapped": 560.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8430.0,
+      "latitude": 50.5,
+      "longitude": -158.0,
+      "lonUnwrapped": 562.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8460.0,
+      "latitude": 51.0,
+      "longitude": -156.0,
+      "lonUnwrapped": 564.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8490.0,
+      "latitude": 51.5,
+      "longitude": -154.0,
+      "lonUnwrapped": 566.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8520.0,
+      "latitude": 52.0,
+      "longitude": -152.0,
+      "lonUnwrapped": 568.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8550.0,
+      "latitude": 52.5,
+      "longitude": -150.0,
+      "lonUnwrapped": 570.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8580.0,
+      "latitude": 53.0,
+      "longitude": -148.0,
+      "lonUnwrapped": 572.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8610.0,
+      "latitude": 53.5,
+      "longitude": -146.0,
+      "lonUnwrapped": 574.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8640.0,
+      "latitude": 54.0,
+      "longitude": -144.0,
+      "lonUnwrapped": 576.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8670.0,
+      "latitude": 54.5,
+      "longitude": -142.0,
+      "lonUnwrapped": 578.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8700.0,
+      "latitude": 55.0,
+      "longitude": -140.0,
+      "lonUnwrapped": 580.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8730.0,
+      "latitude": 55.5,
+      "longitude": -138.0,
+      "lonUnwrapped": 582.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8760.0,
+      "latitude": 56.0,
+      "longitude": -136.0,
+      "lonUnwrapped": 584.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8790.0,
+      "latitude": 56.5,
+      "longitude": -134.0,
+      "lonUnwrapped": 586.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8820.0,
+      "latitude": 57.0,
+      "longitude": -132.0,
+      "lonUnwrapped": 588.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8850.0,
+      "latitude": 57.5,
+      "longitude": -130.0,
+      "lonUnwrapped": 590.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8880.0,
+      "latitude": 58.0,
+      "longitude": -128.0,
+      "lonUnwrapped": 592.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8910.0,
+      "latitude": 58.5,
+      "longitude": -126.0,
+      "lonUnwrapped": 594.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8940.0,
+      "latitude": 59.0,
+      "longitude": -124.0,
+      "lonUnwrapped": 596.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 8970.0,
+      "latitude": 59.5,
+      "longitude": -122.0,
+      "lonUnwrapped": 598.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9000.0,
+      "latitude": 60.0,
+      "longitude": -120.0,
+      "lonUnwrapped": 600.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9030.0,
+      "latitude": 60.5,
+      "longitude": -118.0,
+      "lonUnwrapped": 602.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9060.0,
+      "latitude": 61.0,
+      "longitude": -116.0,
+      "lonUnwrapped": 604.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9090.0,
+      "latitude": 61.5,
+      "longitude": -114.0,
+      "lonUnwrapped": 606.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9120.0,
+      "latitude": 62.0,
+      "longitude": -112.0,
+      "lonUnwrapped": 608.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9150.0,
+      "latitude": 62.5,
+      "longitude": -110.0,
+      "lonUnwrapped": 610.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9180.0,
+      "latitude": 63.0,
+      "longitude": -108.0,
+      "lonUnwrapped": 612.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9210.0,
+      "latitude": 63.5,
+      "longitude": -106.0,
+      "lonUnwrapped": 614.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9240.0,
+      "latitude": 64.0,
+      "longitude": -104.0,
+      "lonUnwrapped": 616.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9270.0,
+      "latitude": 64.5,
+      "longitude": -102.0,
+      "lonUnwrapped": 618.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9300.0,
+      "latitude": 65.0,
+      "longitude": -100.0,
+      "lonUnwrapped": 620.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9330.0,
+      "latitude": 65.5,
+      "longitude": -98.0,
+      "lonUnwrapped": 622.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9360.0,
+      "latitude": 66.0,
+      "longitude": -96.0,
+      "lonUnwrapped": 624.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9390.0,
+      "latitude": 66.5,
+      "longitude": -94.0,
+      "lonUnwrapped": 626.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9420.0,
+      "latitude": 67.0,
+      "longitude": -92.0,
+      "lonUnwrapped": 628.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9450.0,
+      "latitude": 67.5,
+      "longitude": -90.0,
+      "lonUnwrapped": 630.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9480.0,
+      "latitude": 68.0,
+      "longitude": -88.0,
+      "lonUnwrapped": 632.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9510.0,
+      "latitude": 68.5,
+      "longitude": -86.0,
+      "lonUnwrapped": 634.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9540.0,
+      "latitude": 69.0,
+      "longitude": -84.0,
+      "lonUnwrapped": 636.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9570.0,
+      "latitude": 69.5,
+      "longitude": -82.0,
+      "lonUnwrapped": 638.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9600.0,
+      "latitude": 70.0,
+      "longitude": -80.0,
+      "lonUnwrapped": 640.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9630.0,
+      "latitude": 70.5,
+      "longitude": -78.0,
+      "lonUnwrapped": 642.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9660.0,
+      "latitude": 71.0,
+      "longitude": -76.0,
+      "lonUnwrapped": 644.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9690.0,
+      "latitude": 71.5,
+      "longitude": -74.0,
+      "lonUnwrapped": 646.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9720.0,
+      "latitude": 72.0,
+      "longitude": -72.0,
+      "lonUnwrapped": 648.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9750.0,
+      "latitude": 72.5,
+      "longitude": -70.0,
+      "lonUnwrapped": 650.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9780.0,
+      "latitude": 73.0,
+      "longitude": -68.0,
+      "lonUnwrapped": 652.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9810.0,
+      "latitude": 73.5,
+      "longitude": -66.0,
+      "lonUnwrapped": 654.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9840.0,
+      "latitude": 74.0,
+      "longitude": -64.0,
+      "lonUnwrapped": 656.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9870.0,
+      "latitude": 74.5,
+      "longitude": -62.0,
+      "lonUnwrapped": 658.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9900.0,
+      "latitude": 75.0,
+      "longitude": -60.0,
+      "lonUnwrapped": 660.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9930.0,
+      "latitude": 75.5,
+      "longitude": -58.0,
+      "lonUnwrapped": 662.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9960.0,
+      "latitude": 76.0,
+      "longitude": -56.0,
+      "lonUnwrapped": 664.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 9990.0,
+      "latitude": 76.5,
+      "longitude": -54.0,
+      "lonUnwrapped": 666.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10020.0,
+      "latitude": 77.0,
+      "longitude": -52.0,
+      "lonUnwrapped": 668.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10050.0,
+      "latitude": 77.5,
+      "longitude": -50.0,
+      "lonUnwrapped": 670.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10080.0,
+      "latitude": 78.0,
+      "longitude": -48.0,
+      "lonUnwrapped": 672.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10110.0,
+      "latitude": 78.5,
+      "longitude": -46.0,
+      "lonUnwrapped": 674.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10140.0,
+      "latitude": 79.0,
+      "longitude": -44.0,
+      "lonUnwrapped": 676.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10170.0,
+      "latitude": 79.5,
+      "longitude": -42.0,
+      "lonUnwrapped": 678.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10200.0,
+      "latitude": 80.0,
+      "longitude": -40.0,
+      "lonUnwrapped": 680.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10230.0,
+      "latitude": 80.5,
+      "longitude": -38.0,
+      "lonUnwrapped": 682.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10260.0,
+      "latitude": 81.0,
+      "longitude": -36.0,
+      "lonUnwrapped": 684.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10290.0,
+      "latitude": 81.5,
+      "longitude": -34.0,
+      "lonUnwrapped": 686.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10320.0,
+      "latitude": 82.0,
+      "longitude": -32.0,
+      "lonUnwrapped": 688.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10350.0,
+      "latitude": 82.5,
+      "longitude": -30.0,
+      "lonUnwrapped": 690.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10380.0,
+      "latitude": 83.0,
+      "longitude": -28.0,
+      "lonUnwrapped": 692.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10410.0,
+      "latitude": 83.5,
+      "longitude": -26.0,
+      "lonUnwrapped": 694.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10440.0,
+      "latitude": 84.0,
+      "longitude": -24.0,
+      "lonUnwrapped": 696.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10470.0,
+      "latitude": 84.5,
+      "longitude": -22.0,
+      "lonUnwrapped": 698.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10500.0,
+      "latitude": 85.0,
+      "longitude": -20.0,
+      "lonUnwrapped": 700.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10530.0,
+      "latitude": 85.5,
+      "longitude": -18.0,
+      "lonUnwrapped": 702.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10560.0,
+      "latitude": 86.0,
+      "longitude": -16.0,
+      "lonUnwrapped": 704.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10590.0,
+      "latitude": 86.5,
+      "longitude": -14.0,
+      "lonUnwrapped": 706.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10620.0,
+      "latitude": 87.0,
+      "longitude": -12.0,
+      "lonUnwrapped": 708.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10650.0,
+      "latitude": 87.5,
+      "longitude": -10.0,
+      "lonUnwrapped": 710.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10680.0,
+      "latitude": 88.0,
+      "longitude": -8.0,
+      "lonUnwrapped": 712.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10710.0,
+      "latitude": 88.5,
+      "longitude": -6.0,
+      "lonUnwrapped": 714.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10740.0,
+      "latitude": 89.0,
+      "longitude": -4.0,
+      "lonUnwrapped": 716.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10770.0,
+      "latitude": 89.5,
+      "longitude": -2.0,
+      "lonUnwrapped": 718.0,
+      "altKm": 200.0
+    },
+    {
+      "metSeconds": 10800.0,
+      "latitude": 90.0,
+      "longitude": 0.0,
+      "lonUnwrapped": 720.0,
+      "altKm": 200.0
+    }
+  ],
+  "events": [
+    {
+      "name": "South Pole departure",
+      "detail": "Sample route begins at 90 S and spirals north.",
+      "timeFromStart": 0.0,
+      "kind": "launch"
+    },
+    {
+      "name": "First turn complete",
+      "detail": "One full 360-degree turn around Earth at the equator.",
+      "timeFromStart": 5400.0,
+      "kind": "telemetry"
+    },
+    {
+      "name": "North Pole arrival",
+      "detail": "Two full turns complete at 90 N.",
+      "timeFromStart": 10800.0,
+      "kind": "landing"
+    }
+  ]
+}

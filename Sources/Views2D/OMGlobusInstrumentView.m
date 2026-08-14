@@ -36,6 +36,9 @@ static void OMDrawCenteredString(NSString *string, NSPoint center, NSDictionary 
 @property (nonatomic, assign) NSPoint globeCenterOffset;
 @property (nonatomic, assign) CGFloat topRightOverlayInset;
 @property (nonatomic, strong) NSButton *resetViewButton;
+@property (nonatomic, assign) NSUInteger routeOverlaySampleCount;
+@property (nonatomic, assign) NSUInteger routeOverlayPointCount;
+@property (nonatomic, assign) NSRect routeOverlayBounds;
 
 // Map texture (RGBA byte buffer for the fast sampler)
 @property (nonatomic, assign) uint8_t *texBuf;
@@ -605,6 +608,7 @@ static inline double OMRand01(void) {
     OMVec3 M0 = gm.orientationRow0, M1 = gm.orientationRow1, M2 = gm.orientationRow2;
     NSBezierPath *path = [NSBezierPath bezierPath];
     BOOL first = YES;
+    NSUInteger overlayPoints = 0;
     for (NSValue *v in samples) {
         OMRoutePoint p;
         [v getValue:&p];
@@ -616,7 +620,11 @@ static inline double OMRand01(void) {
         NSPoint pt = NSMakePoint(c.x + ddx * R, c.y + ddy * R);
         if (first) { [path moveToPoint:pt]; first = NO; }
         else [path lineToPoint:pt];
+        overlayPoints++;
     }
+    _routeOverlaySampleCount = samples.count;
+    _routeOverlayPointCount = overlayPoints;
+    _routeOverlayBounds = overlayPoints > 0 ? path.bounds : NSZeroRect;
     [path setLineWidth:5.0 * u];
     [[NSColor colorWithCalibratedRed:0.2 green:1.0 blue:0.4 alpha:0.20] setStroke];
     [path stroke];

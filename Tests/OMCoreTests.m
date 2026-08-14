@@ -508,4 +508,41 @@
     }
 }
 
+// Polar routes and a tilted axis facing the viewer make the usual tangent
+// bases degenerate. The fallback must still produce a proper rotation that
+// puts the subpoint under the crosshair.
+- (void)testOrientationMatrixAtPolesAndAxisSingularities {
+    struct { double lat, lon, alpha, incl; } cases[] = {
+        {-90.0, 0.0, -90.0, 90.0},   // South Pole, polar axis away from viewer
+        {90.0, 0.0, 270.0, 90.0},    // North Pole, polar axis away from viewer
+        {0.0, 0.0, 90.0, 90.0},      // equator, polar axis toward viewer
+        {0.0, 0.0, 270.0, 90.0},     // equator, polar axis away from viewer
+    };
+    for (size_t c = 0; c < sizeof(cases) / sizeof(cases[0]); c++) {
+        OMVec3 rows[3];
+        [OMGlobusModel orientationRowsForSubpointLat:cases[c].lat
+                                                 lon:cases[c].lon
+                                       alongOrbitDeg:cases[c].alpha
+                                       inclinationDeg:cases[c].incl
+                                                rows:rows];
+        for (int i = 0; i < 3; i++) {
+            double n = sqrt(rows[i].x * rows[i].x + rows[i].y * rows[i].y + rows[i].z * rows[i].z);
+            XCTAssertEqualWithAccuracy(n, 1.0, 1e-9, @"row %d case %zu", i, c);
+        }
+        for (int i = 0; i < 3; i++) {
+            for (int j = i + 1; j < 3; j++) {
+                double dot = rows[i].x * rows[j].x + rows[i].y * rows[j].y + rows[i].z * rows[j].z;
+                XCTAssertEqualWithAccuracy(dot, 0.0, 1e-9, @"rows %d.%d case %zu", i, j, c);
+            }
+        }
+        OMVec3 s = OMDirectionForLatLonDeg(cases[c].lat, cases[c].lon);
+        double sx = rows[0].x * s.x + rows[0].y * s.y + rows[0].z * s.z;
+        double sy = rows[1].x * s.x + rows[1].y * s.y + rows[1].z * s.z;
+        double sz = rows[2].x * s.x + rows[2].y * s.y + rows[2].z * s.z;
+        XCTAssertEqualWithAccuracy(sx, 0.0, 1e-9, @"case %zu subpoint X", c);
+        XCTAssertEqualWithAccuracy(sy, 0.0, 1e-9, @"case %zu subpoint Y", c);
+        XCTAssertEqualWithAccuracy(sz, 1.0, 1e-9, @"case %zu subpoint Z", c);
+    }
+}
+
 @end

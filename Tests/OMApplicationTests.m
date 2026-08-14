@@ -2252,6 +2252,105 @@ static void OMActivateControl(NSControl *control) {
     }
 }
 
+- (void)testSamplePolarSpiralRouteLoadsIntoBothGlobes {
+    NSBundle *bundle = [NSBundle mainBundle];
+    NSURL *url = [bundle URLForResource:@"South-Pole-to-North-Pole-2-Turns"
+                          withExtension:@"globusroute"];
+    if (!url) {
+        url = [bundle URLForResource:@"South-Pole-to-North-Pole-2-Turns"
+                       withExtension:@"globusroute"
+                        subdirectory:@"Samples"];
+    }
+    XCTAssertNotNil(url, @"the bundled sample route is on disk");
+
+    NSError *error = nil;
+    OMMission *route = url ? [OMRouteStore routeFromURL:url error:&error] : nil;
+    XCTAssertNotNil(route, @"sample route loads through the import path: %@", error);
+    if (!route) return;
+
+    XCTAssertEqualObjects(route.name, @"Sample - South to North (two turns)");
+    XCTAssertNotNil(route.elements, @"the Load action requires orbital elements");
+    XCTAssertEqual(route.groundTrackWaypoints.count, 361);
+    OMRouteWaypoint *start = route.groundTrackWaypoints.firstObject;
+    OMRouteWaypoint *end = route.groundTrackWaypoints.lastObject;
+    XCTAssertEqualWithAccuracy(start.latitudeDeg, -90.0, 1e-6, @"starts at the South Pole");
+    XCTAssertEqualWithAccuracy(end.latitudeDeg, 90.0, 1e-6, @"ends at the North Pole");
+    XCTAssertEqualWithAccuracy(end.unwrappedLongitudeDeg - start.unwrappedLongitudeDeg,
+                               720.0, 1e-6, @"two full turns around Earth");
+
+    OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:[OMMission vostok1Preset]];
+    [engine update];
+
+    // Build both views against Vostok 1 first, then load the sample into the
+    // live engine. The already-open 2D and 3D globes must switch to it.
+    OMGlobusInstrumentView *instrument = [[OMGlobusInstrumentView alloc] initWithEngine:engine];
+    instrument.frame = NSMakeRect(0, 0, 1080, 720);
+    OMGlobusSceneController *inset = [[OMGlobusSceneController alloc] initWithEngine:engine];
+    XCTAssertNotNil(inset.view);
+
+    [engine loadMission:route];
+    engine.clock.live = NO;
+    engine.clock.playing = NO;
+    engine.clock.timeIntervalSince1970 = route.startDateIntervalSince1970;
+    [engine update];
+    [inset stepSceneAtTime:0.0];
+
+    XCTAssertEqual(engine.routeTrack.waypoints.count, 361);
+    XCTAssertEqualObjects(engine.mission.name, route.name);
+    XCTAssertEqualWithAccuracy(engine.globusModel.displayLatitudeDeg, -90.0, 1e-6);
+    double midLat = 0.0, midLon = 0.0, midUnwrapped = 0.0;
+    [engine.routeTrack subpointAtMET:5400.0
+                         latitudeDeg:&midLat
+                         longitudeDeg:&midLon
+               unwrappedLongitudeDeg:&midUnwrapped
+                         altitudeKm:NULL];
+    XCTAssertEqualWithAccuracy(midLat, 0.0, 1e-6, @"equator at the halfway point");
+    XCTAssertEqualWithAccuracy(midLon, 0.0, 1e-6);
+    XCTAssertEqualWithAccuracy(midUnwrapped, 360.0, 1e-6, @"one full turn at the equator");
+
+    // 2D Globus: the faceplate must consume the loaded route and print it.
+    NSBitmapImageRep *rep = [instrument bitmapImageRepForCachingDisplayInRect:instrument.bounds];
+    XCTAssertNotNil(rep);
+    [instrument cacheDisplayInRect:instrument.bounds toBitmapImageRep:rep];
+    XCTAssertEqual(instrument.routeOverlaySampleCount, 361,
+                   @"2D samples the loaded route at 30-second intervals");
+    XCTAssertGreaterThan(instrument.routeOverlayPointCount, 0,
+                         @"the south-to-north spiral is printed on the 2D globe");
+    XCTAssertFalse(NSIsEmptyRect(instrument.routeOverlayBounds),
+                   @"2D route bounds %@ from %lu visible points",
+                   NSStringFromRect(instrument.routeOverlayBounds),
+                   (unsigned long)instrument.routeOverlayPointCount);
+
+    // 3D Globus: the inset prints the same route, pole to pole.
+    SCNNode *routeNode = OMFindNodeNamed(inset.sceneView.scene.rootNode, @"routeTrack");
+    XCTAssertNotNil(routeNode);
+    SCNGeometrySource *positions = OMGeometrySource(routeNode.geometry,
+                                                    SCNGeometrySourceSemanticVertex);
+    XCTAssertNotNil(positions);
+    XCTAssertEqual(positions.vectorCount, 361,
+                   @"3D consumes every 30-second route sample");
+    const vector_float3 *vertices = (const vector_float3 *)positions.data.bytes;
+    float firstLength = sqrtf(vertices[0].x * vertices[0].x + vertices[0].y * vertices[0].y
+                              + vertices[0].z * vertices[0].z);
+    float middleLength = sqrtf(vertices[positions.vectorCount / 2].x * vertices[positions.vectorCount / 2].x
+                               + vertices[positions.vectorCount / 2].y * vertices[positions.vectorCount / 2].y
+                               + vertices[positions.vectorCount / 2].z * vertices[positions.vectorCount / 2].z);
+    float lastLength = sqrtf(vertices[positions.vectorCount - 1].x * vertices[positions.vectorCount - 1].x
+                             + vertices[positions.vectorCount - 1].y * vertices[positions.vectorCount - 1].y
+                             + vertices[positions.vectorCount - 1].z * vertices[positions.vectorCount - 1].z);
+    XCTAssertGreaterThan(firstLength, 0.0f);
+    XCTAssertGreaterThan(middleLength, 0.0f);
+    XCTAssertGreaterThan(lastLength, 0.0f);
+    XCTAssertEqualWithAccuracy(vertices[0].y / firstLength, -1.0, 1e-4,
+                               @"3D route starts at the South Pole");
+    XCTAssertEqualWithAccuracy(vertices[positions.vectorCount / 2].x / middleLength, 1.0, 1e-4,
+                               @"3D route crosses the equator at 0 longitude");
+    XCTAssertEqualWithAccuracy(vertices[positions.vectorCount - 1].y / lastLength, 1.0, 1e-4,
+                               @"3D route ends at the North Pole");
+    XCTAssertEqualWithAccuracy(firstLength, lastLength, 1e-4f,
+                               @"both poles are printed on the same globe radius");
+}
+
 #pragma mark - Radio communications
 
 - (void)testRadioTranscriptLoadsFullBilingualRecord {

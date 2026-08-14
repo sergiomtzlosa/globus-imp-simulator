@@ -60,11 +60,20 @@
     OMVec3 p = OMVec3Make(cos(i), sin(i) * cos(a), sin(i) * sin(a));
 
     OMVec3 a1 = s;
-    OMVec3 a2 = OMVec3Normalize(OMVec3Sub(n, OMVec3Scale(s, OMVec3Dot(n, s))));
+    OMVec3 a2raw = OMVec3Sub(n, OMVec3Scale(s, OMVec3Dot(n, s)));
+    // At either pole the north direction is parallel to the subpoint, so the
+    // usual tangent is undefined. Pick the meridian toward the equator; any
+    // tangent gives a valid rotation and this one keeps longitudes readable.
+    if (OMVec3Length(a2raw) < 1e-9) a2raw = OMDirectionForLatLonDeg(0.0, lonDeg);
+    OMVec3 a2 = OMVec3Normalize(a2raw);
     OMVec3 a3 = OMVec3Cross(a1, a2);
 
     OMVec3 b1 = OMVec3Make(0, 0, 1);
     OMVec3 pPerp = OMVec3Sub(p, OMVec3Scale(b1, OMVec3Dot(p, b1)));
+    // When the tilted polar axis points straight at (or away from) the
+    // viewer, its in-plane bearing is undefined. The device X axis is always
+    // perpendicular to the crosshair, so it is a stable fallback roll.
+    if (OMVec3Length(pPerp) < 1e-9) pPerp = OMVec3Make(1, 0, 0);
     OMVec3 b2 = OMVec3Normalize(pPerp);
     OMVec3 b3 = OMVec3Cross(b1, b2);
 
