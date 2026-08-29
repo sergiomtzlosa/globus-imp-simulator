@@ -148,7 +148,7 @@ open GlobusIMPSimulator.xcodeproj
   file from disk, and Delete Configuration… removes a saved entry after
   confirmation. Reset to Vostok 1 restores the historical settings and live
   readout values (MET 00:00:00, revolution `00.0`).
-- **Sample polar route** — `Resources/Samples/South-Pole-to-North-Pole-2-Turns.globusroute`
+- **Sample polar route** — `Resources/South-Pole-to-North-Pole-2-Turns.globusroute`
   is a 180-minute route from 90° S to 90° N while making two full 360° turns
   around Earth. Missions > Import loads the file from disk; the same JSON in
   the route library appears in the route list and can be opened with Load.

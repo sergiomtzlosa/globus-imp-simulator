@@ -2256,11 +2256,6 @@ static void OMActivateControl(NSControl *control) {
     NSBundle *bundle = [NSBundle mainBundle];
     NSURL *url = [bundle URLForResource:@"South-Pole-to-North-Pole-2-Turns"
                           withExtension:@"globusroute"];
-    if (!url) {
-        url = [bundle URLForResource:@"South-Pole-to-North-Pole-2-Turns"
-                       withExtension:@"globusroute"
-                        subdirectory:@"Samples"];
-    }
     XCTAssertNotNil(url, @"the bundled sample route is on disk");
 
     NSError *error = nil;
