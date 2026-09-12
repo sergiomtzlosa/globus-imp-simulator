@@ -926,10 +926,10 @@ static simd_float3 OMGlobusCameraPosition(float yaw, float pitch, float distance
     double outerAngle = OMDegToRad(-90.0 + 180.0 * periodFraction);
     _knobOuterNode.eulerAngles = SCNVector3Make(0, outerAngle, 0);
 
-    double lambdaFraction = (gm.configuration.lambda0Deg + 180.0) / 360.0;
-    lambdaFraction = MIN(1.0, MAX(0.0, lambdaFraction));
-    double innerAngle = OMDegToRad(-90.0 + 180.0 * lambdaFraction);
-    _knobInnerNode.eulerAngles = SCNVector3Make(0, innerAngle, 0);
+    // The inner knob is the С/П/Л parameter selector, not a λ read-out. Park
+    // it at С (top) so its red pointer never reads as a compass needle; the
+    // outer knob still shows the correction value on the lower semicircle.
+    _knobInnerNode.eulerAngles = SCNVector3Make(0, M_PI, 0);
 
     // Odometer digits.
     NSString *lonStr = [NSString stringWithFormat:@"%+06.1f", gm.longitudeDialDeg];

@@ -24,6 +24,7 @@
 @interface OMGlobusInstrumentView (OMTesting)
 - (void)ensureTextures;
 - (void)rebuildGlobeIfNeeded;
+- (double)correctionSelectorAngleRadians;
 @end
 
 static NSView *OMFindViewWithIdentifier(NSView *root, NSString *identifier) {
@@ -826,6 +827,28 @@ static void OMAssertCenteredTransportButtons(NSView *root, NSArray<NSString *> *
     }
 }
 
+- (void)testCorrectionSelectorMatchesVoskhodPanel {
+    OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:[OMMission vostok1Preset]];
+    [engine update];
+    OMGlobusInstrumentView *instrument = [[OMGlobusInstrumentView alloc] initWithEngine:engine];
+
+    // The real faceplate puts С at the top, П to the left and Л on the
+    // lower-left. The default С selection therefore points north (up); the
+    // yellow value needle is separate and rests at the bottom for T = 0.
+    [instrument selectCorrectionParameter:0];
+    XCTAssertEqualWithAccuracy([instrument correctionSelectorAngleRadians], M_PI_2, 1e-9,
+                               @"С points up/north");
+    [instrument selectCorrectionParameter:1];
+    XCTAssertEqualWithAccuracy([instrument correctionSelectorAngleRadians], M_PI, 1e-9,
+                               @"П points left");
+    [instrument selectCorrectionParameter:2];
+    XCTAssertEqualWithAccuracy([instrument correctionSelectorAngleRadians], 5.0 * M_PI / 4.0, 1e-9,
+                               @"Л points to the lower-left");
+
+    [instrument selectCorrectionParameter:0];
+    XCTAssertEqual(instrument.selectedCorrectionParameter, 0);
+}
+
 - (void)testGlobus3DHasNoXRayControls {
     OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:[OMMission vostok1Preset]];
     [engine update];
@@ -1081,31 +1104,36 @@ static void OMAssertCenteredTransportButtons(NSView *root, NSArray<NSString *> *
     XCTAssertEqualWithAccuracy(offset.x, 0.0f, 1e-6);
     XCTAssertEqualWithAccuracy(offset.y, 0.0f, 1e-6);
 
-    // The 3D КОРРЕКЦИЯ pointers must traverse the lower semicircle once, like
-    // the 2D engraved scale, instead of spinning a full 360° turn.
+    // The 3D outer pointer must traverse the lower semicircle once, like the
+    // 2D engraved scale, instead of spinning a full 360° turn. The inner knob
+    // is the С/П/Л selector, so it stays parked at С (top) while λ changes.
     OMGlobusConfiguration *knobConfig = engine.globusModel.configuration;
     SCNNode *outerKnob = OMFindNodeNamed(view.scene.rootNode, @"knobOuter");
     SCNNode *innerKnob = OMFindNodeNamed(view.scene.rootNode, @"knobInner");
     XCTAssertNotNil(outerKnob);
     XCTAssertNotNil(innerKnob);
+    SCNNode *innerPointer = OMFindNodeNamed(innerKnob, @"pointer");
+    XCTAssertNotNil(innerPointer);
 
     knobConfig.periodCorrectionMinutes = -5.0;
     knobConfig.lambda0Deg = -180.0;
     [controller stepSceneAtTime:0.0];
     XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, -M_PI_2, 1e-5);
-    XCTAssertEqualWithAccuracy(innerKnob.eulerAngles.y, -M_PI_2, 1e-5);
+    XCTAssertEqualWithAccuracy(fabs(innerKnob.eulerAngles.y), M_PI, 1e-5);
+    XCTAssertGreaterThan(innerPointer.simdWorldPosition.y - innerKnob.simdWorldPosition.y, 0.01f,
+                         @"the inner pointer parks at С, pointing up not down");
 
     knobConfig.periodCorrectionMinutes = 0.0;
     knobConfig.lambda0Deg = 0.0;
     [controller stepSceneAtTime:0.0];
     XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, 0.0, 1e-5);
-    XCTAssertEqualWithAccuracy(innerKnob.eulerAngles.y, 0.0, 1e-5);
+    XCTAssertEqualWithAccuracy(fabs(innerKnob.eulerAngles.y), M_PI, 1e-5);
 
     knobConfig.periodCorrectionMinutes = 5.0;
     knobConfig.lambda0Deg = 180.0;
     [controller stepSceneAtTime:0.0];
     XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, M_PI_2, 1e-5);
-    XCTAssertEqualWithAccuracy(innerKnob.eulerAngles.y, M_PI_2, 1e-5);
+    XCTAssertEqualWithAccuracy(fabs(innerKnob.eulerAngles.y), M_PI, 1e-5);
 }
 
 - (void)testLookAtMatrixFacesTarget {

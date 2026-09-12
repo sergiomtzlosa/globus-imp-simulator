@@ -29,8 +29,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSUInteger routeOverlayPointCount;
 @property (nonatomic, readonly) NSRect routeOverlayBounds;
 
-// Correction dial hooks. The pointer maps the lower 180° scale to the full
-// range of the selected parameter (T, λ or α); the fraction drives the needle.
+// Correction dial hooks. The outer pointer maps the lower 180° scale to the
+// full range of the selected parameter (T, λ or α); the fraction drives the
+// needle. The inner С/П/Л selector points up/left/lower-left and selects a
+// parameter, so the dial is not a compass.
 @property (nonatomic, readonly) NSRect correctionDialBoundingFrame;
 @property (nonatomic, readonly) NSRect correctionKnobFrame;
 @property (nonatomic, readonly) NSInteger selectedCorrectionParameter; // 0=T, 1=λ, 2=α

@@ -23,6 +23,15 @@ static const CGFloat OMKnobReadoutHeight = 24.0;
 static const double OMKnobArcStart = M_PI;
 static const double OMKnobArcSweep = M_PI;
 
+// Inner С/П/Л selector detents, matching the Voskhod front panel. С sits at
+// the top so the default selector points north (up); П is to the left and Л
+// on the lower-left, clear of the lower-semicircle correction needle.
+static const double OMKnobSelectorAngles[3] = {
+    M_PI / 2.0,
+    M_PI,
+    5.0 * M_PI / 4.0,
+};
+
 static void OMDrawCenteredString(NSString *string, NSPoint center, NSDictionary *attributes) {
     NSSize size = [string sizeWithAttributes:attributes];
     [string drawAtPoint:NSMakePoint(center.x - size.width / 2.0,
@@ -902,6 +911,10 @@ static inline double OMRand01(void) {
     return _knobSelection;
 }
 
+- (double)correctionSelectorAngleRadians {
+    return OMKnobSelectorAngles[(NSUInteger)_knobSelection];
+}
+
 - (void)selectCorrectionParameter:(NSInteger)index {
     _knobSelection = MIN(2, MAX(0, index));
     self.needsDisplay = YES;
@@ -1015,12 +1028,13 @@ static inline double OMRand01(void) {
     NSPoint ic = NSMakePoint(NSMidX(innerRect), NSMidY(innerRect));
     CGFloat innerR = innerRect.size.width / 2.0;
 
-    // The outer needle now follows the selected parameter, not just T.
+    // The outer needle follows the selected parameter, not just T. It is a
+    // value indicator on the lower semicircle, not a compass: T = 0 sits at
+    // the middle of the scale, straight down.
     double outerAngle = OMKnobArcStart + OMKnobArcSweep * [self correctionFraction];
     [self drawPointerFrom:oc radius:outerR - 6 * u angle:outerAngle
                     color:[NSColor colorWithCalibratedRed:1.0 green:0.82 blue:0.25 alpha:1] width:3.0 * u];
-    NSArray<NSNumber *> *selectionAngles = @[@(M_PI), @(M_PI / 2.0), @0.0]; // С left, П up, Л right
-    double innerAngle = selectionAngles[(NSUInteger)_knobSelection].doubleValue;
+    double innerAngle = [self correctionSelectorAngleRadians];
     [self drawPointerFrom:ic radius:innerR - 4 * u angle:innerAngle
                     color:[NSColor colorWithCalibratedRed:0.95 green:0.2 blue:0.15 alpha:1] width:2.6 * u];
 
@@ -1034,12 +1048,14 @@ static inline double OMRand01(void) {
     [cap setLineWidth:1 * u];
     [cap stroke];
 
-    // Labels С П Л around inner knob
+    // Labels С П Л around inner knob, matching the real faceplate: С at the
+    // top, П to the left, Л on the lower-left. None of them sits in the
+    // lower-semicircle path of the correction needle.
     NSDictionary *sPl = @{NSFontAttributeName: [NSFont systemFontOfSize:11 * u weight:NSFontWeightBold],
                           NSForegroundColorAttributeName: [NSColor colorWithWhite:0.9 alpha:0.95]};
-    OMDrawCenteredString(@"С", NSMakePoint(ic.x - innerR - 12 * u, ic.y), sPl);
-    OMDrawCenteredString(@"П", NSMakePoint(ic.x, ic.y + innerR + 10 * u), sPl);
-    OMDrawCenteredString(@"Л", NSMakePoint(ic.x + innerR + 12 * u, ic.y), sPl);
+    OMDrawCenteredString(@"С", NSMakePoint(ic.x, ic.y + innerR + 10 * u), sPl);
+    OMDrawCenteredString(@"П", NSMakePoint(ic.x - innerR - 12 * u, ic.y), sPl);
+    OMDrawCenteredString(@"Л", NSMakePoint(ic.x - innerR - 9 * u, ic.y - innerR - 8 * u), sPl);
 
     // Outer labels stay above the readout and below the tick scale.
     NSDictionary *outerLab = @{NSFontAttributeName: [NSFont systemFontOfSize:8.5 * u weight:NSFontWeightSemibold],

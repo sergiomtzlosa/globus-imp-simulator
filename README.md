@@ -30,7 +30,11 @@ open GlobusIMPSimulator.xcodeproj
   day/night terminator shading, the green printed Vostok 1 route under the
   crosshair, and **working КОРРЕКЦИЯ knobs** (click the
   inner knob to select С/П/Л, drag the outer knob or its engraved scale along
-  the lower arc to cover the full T / λ / α range smoothly). The dial, ticks,
+  the lower arc to cover the full T / λ / α range smoothly). The dial is a
+  correction-parameter indicator, not a compass: for T its lower semicircle
+  runs −5 … 0 … +5, so the default T = 0 parks the yellow value needle at the
+  bottom, while the red inner pointer rests at the top (north) for the default
+  С selection, matching the Voskhod faceplate. The dial, ticks,
   labels and readout fit inside the recessed panel seam. Scroll the mouse wheel
   over the instrument to zoom the
   globe; the default-style Reset view button at the top right restores zoom and
