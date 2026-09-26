@@ -7,30 +7,17 @@ static const CGFloat OMInstrumentOverlayInset = 16.0;
 static const CGFloat OMInstrumentOverlayButtonMinWidth = 56.0;
 static const CGFloat OMInstrumentOverlayButtonMinHeight = 26.0;
 
-// КОРРЕКЦИЯ dial layout in 1080 × 720 design units. Every mark, label and
-// readout is inside the recessed panel seam (22 units) at this size.
-static const CGFloat OMKnobDesignX = 76.0;
-static const CGFloat OMKnobDesignY = 82.0;
-static const CGFloat OMKnobDesignDiameter = 152.0;
-static const CGFloat OMKnobTickReach = 17.0;
-static const CGFloat OMKnobReadoutY = 28.0;
-static const CGFloat OMKnobReadoutWidth = 136.0;
-static const CGFloat OMKnobReadoutHeight = 24.0;
-
-// The visible correction scale is the lower semicircle: fraction 0 at π and
-// fraction 1 at 2π. All selectable parameters span their full range over that
-// 180° arc so the needle and the value read-out always agree.
-static const double OMKnobArcStart = M_PI;
-static const double OMKnobArcSweep = M_PI;
-
-// Inner С/П/Л selector detents, matching the Voskhod front panel. С sits at
-// the top so the default selector points north (up); П is to the left and Л
-// on the lower-left, clear of the lower-semicircle correction needle.
-static const double OMKnobSelectorAngles[3] = {
-    M_PI / 2.0,
-    M_PI,
-    5.0 * M_PI / 4.0,
-};
+// Three-scale design. Both calibration knobs live in the lower-left field,
+// clear of the latitude/longitude counters above and the bottom panel seam.
+// At the default 1080 × 720 size every mark, label and readout fits inside
+// the recessed seam (22 units).
+static const CGFloat OMTrimKnobDiameter = 112.0;
+static const CGFloat OMTrimKnobY = 286.0;
+static const CGFloat OMTrimKnobEquatorX = 102.0;
+static const CGFloat OMTrimKnobOrbitX = 236.0;
+static const CGFloat OMTrimReadoutY = 190.0;
+static const CGFloat OMTrimReadoutWidth = 112.0;
+static const CGFloat OMTrimReadoutHeight = 24.0;
 
 static void OMDrawCenteredString(NSString *string, NSPoint center, NSDictionary *attributes) {
     NSSize size = [string sizeWithAttributes:attributes];
@@ -65,18 +52,19 @@ static void OMDrawCenteredString(NSString *string, NSPoint center, NSDictionary 
 @property (nonatomic, assign) double cachedAlpha;
 @property (nonatomic, assign) double cachedSunLat;
 @property (nonatomic, assign) double cachedSunLon;
+@property (nonatomic, assign) double cachedDisplayLat;
+@property (nonatomic, assign) double cachedDisplayLon;
 @property (nonatomic, assign) BOOL cachedDayNight;
 @property (nonatomic, assign) BOOL cachedLanding;
 @property (nonatomic, assign) NSUInteger cachedTextureGeneration;
 @property (nonatomic, copy) NSString *cachedGlobeConfigSignature;
 @property (nonatomic, assign) NSUInteger globeImageGeneration;
 
-// КОРРЕКЦИЯ knobs
-@property (nonatomic, assign) NSInteger knobSelection; // 0=С(period) 1=П(lambda0) 2=Л(alpha0)
-@property (nonatomic, assign) BOOL draggingOuter;
-@property (nonatomic, assign) double lastDragAngle;
-@property (nonatomic, assign) double accumulatedDragAngle;
-@property (nonatomic, assign) double dragStartFraction;
+// Э / О calibration knobs
+@property (nonatomic, assign) BOOL draggingTrim;
+@property (nonatomic, assign) OMGlobusTrimAxis draggingTrimAxis;
+@property (nonatomic, assign) double lastTrimDragAngle;
+@property (nonatomic, assign) double trimDragTravelRadians;
 
 // Redraw throttle
 @property (nonatomic, assign) double lastDisplayLon;
@@ -103,7 +91,6 @@ static NSString *OMDisplayConfigSignature(OMGlobusConfiguration *cfg) {
     self = [super initWithFrame:NSMakeRect(0, 0, 1080, 720)];
     if (self) {
         _engine = engine;
-        _knobSelection = 0;
         _globeSize = 680;
         _globeZoomScale = 1.0;
         _globeCenterOffset = NSZeroPoint;
@@ -114,6 +101,7 @@ static NSString *OMDisplayConfigSignature(OMGlobusConfiguration *cfg) {
         [self setAccessibilityElement:YES];
         [self setAccessibilityIdentifier:@"globus2DInstrument"];
         [self setAccessibilityLabel:OMLoc(@"instrument.accessibility")];
+        [self setAccessibilityHelp:OMLoc(@"instrument.trim.help")];
         [self setAccessibilityRole:NSAccessibilityGroupRole];
 
         // The 2D instrument keeps the standard AppKit control; the Earth 3D
@@ -171,6 +159,7 @@ static NSString *OMDisplayConfigSignature(OMGlobusConfiguration *cfg) {
 
 - (void)applyLocalization {
     [self setAccessibilityLabel:OMLoc(@"instrument.accessibility")];
+    [self setAccessibilityHelp:OMLoc(@"instrument.trim.help")];
     _resetViewButton.title = OMLoc(@"instrument.resetZoom");
     [_resetViewButton setAccessibilityLabel:OMLoc(@"instrument.resetZoom")];
     _resetViewButton.toolTip = OMLoc(@"instrument.resetZoom.tooltip");
@@ -234,34 +223,40 @@ static NSString *OMDisplayConfigSignature(OMGlobusConfiguration *cfg) {
     return NSMakeRect(28 * u, bounds.size.height - 190 * u, 254 * u, 58 * u);
 }
 
-- (NSRect)knobRect:(NSRect)bounds {
-    CGFloat u = [self unit:bounds];
-    return NSMakeRect(OMKnobDesignX * u, OMKnobDesignY * u,
-                      OMKnobDesignDiameter * u, OMKnobDesignDiameter * u);
+- (CGFloat)trimKnobCenterXForAxis:(OMGlobusTrimAxis)axis {
+    return axis == OMGlobusTrimAxisEquator ? OMTrimKnobEquatorX : OMTrimKnobOrbitX;
 }
 
-- (NSRect)correctionReadoutRectForBounds:(NSRect)bounds {
-    CGFloat u = [self unit:bounds];
-    NSRect knob = [self knobRect:bounds];
-    return NSMakeRect(NSMidX(knob) - OMKnobReadoutWidth * u / 2.0,
-                      OMKnobReadoutY * u,
-                      OMKnobReadoutWidth * u,
-                      OMKnobReadoutHeight * u);
+- (NSRect)trimKnobFrameForAxis:(OMGlobusTrimAxis)axis {
+    CGFloat u = [self unit:self.bounds];
+    CGFloat cx = [self trimKnobCenterXForAxis:axis] * u;
+    return NSMakeRect(cx - OMTrimKnobDiameter * u / 2.0,
+                      OMTrimKnobY * u - OMTrimKnobDiameter * u / 2.0,
+                      OMTrimKnobDiameter * u,
+                      OMTrimKnobDiameter * u);
 }
 
-- (NSRect)correctionKnobFrame {
-    return [self knobRect:self.bounds];
+- (NSRect)trimReadoutFrameForAxis:(OMGlobusTrimAxis)axis {
+    CGFloat u = [self unit:self.bounds];
+    CGFloat cx = [self trimKnobCenterXForAxis:axis] * u;
+    return NSMakeRect(cx - OMTrimReadoutWidth * u / 2.0,
+                      OMTrimReadoutY * u,
+                      OMTrimReadoutWidth * u,
+                      OMTrimReadoutHeight * u);
 }
 
-// Union of the knob, ticks, labels and readout, used by layout tests.
-- (NSRect)correctionDialBoundingFrame {
-    NSRect bounds = self.bounds;
-    CGFloat u = [self unit:bounds];
-    NSRect knob = [self knobRect:bounds];
-    return NSMakeRect(NSMinX(knob) - 52.0 * u,
-                      OMKnobReadoutY * u,
-                      NSWidth(knob) + 104.0 * u,
-                      NSMaxY(knob) + 28.0 * u - OMKnobReadoutY * u);
+// Union of both knobs, their labels and readouts, used by layout tests.
+- (NSRect)trimDialBoundingFrame {
+    CGFloat u = [self unit:self.bounds];
+    NSRect equator = [self trimKnobFrameForAxis:OMGlobusTrimAxisEquator];
+    NSRect orbit = [self trimKnobFrameForAxis:OMGlobusTrimAxisOrbit];
+    CGFloat minX = MIN(NSMinX(equator), NSMinX(orbit));
+    CGFloat maxX = MAX(NSMaxX(equator), NSMaxX(orbit));
+    CGFloat maxY = MAX(NSMaxY(equator), NSMaxY(orbit));
+    return NSMakeRect(minX - 16.0 * u,
+                      OMTrimReadoutY * u - 10.0 * u,
+                      maxX - minX + 32.0 * u,
+                      maxY - OMTrimReadoutY * u + 52.0 * u);
 }
 
 - (NSRect)orbitCounterRect:(NSRect)bounds {
@@ -280,7 +275,7 @@ static NSString *OMDisplayConfigSignature(OMGlobusConfiguration *cfg) {
     [self drawFaceplateInRect:bounds];
     [self drawGlobeInRect:bounds];
     [self drawCountersInRect:bounds];
-    [self drawKnobsInRect:bounds];
+    [self drawTrimKnobsInRect:bounds];
     [self drawScrewsInRect:bounds];
 }
 
@@ -407,6 +402,8 @@ static inline double OMRand01(void) {
              || configChanged
              || _textureGeneration != _cachedTextureGeneration
              || fabs(alpha - _cachedAlpha) > 0.05
+             || fabs(gm.displayLatitudeDeg - _cachedDisplayLat) > 0.01
+             || fabs(gm.displayLongitudeDeg - _cachedDisplayLon) > 0.01
              || fabs(sunLat - _cachedSunLat) > 0.05
              || fabs(sunLon - _cachedSunLon) > 0.05
              || dayNight != _cachedDayNight
@@ -501,6 +498,8 @@ static inline double OMRand01(void) {
     if (_globeImage) CGImageRelease(_globeImage);
     _globeImage = CGBitmapContextCreateImage(_globeCtx);
     _cachedAlpha = alpha;
+    _cachedDisplayLat = gm.displayLatitudeDeg;
+    _cachedDisplayLon = gm.displayLongitudeDeg;
     _cachedSunLat = gm.sunLatitudeDeg;
     _cachedSunLon = gm.sunLongitudeDeg;
     _cachedDayNight = dayNight;
@@ -905,184 +904,147 @@ static inline double OMRand01(void) {
     NSRectFill(mark);
 }
 
-#pragma mark - КОРРЕКЦИЯ knobs
+#pragma mark - Э / О calibration knobs
 
-- (NSInteger)selectedCorrectionParameter {
-    return _knobSelection;
+- (double)trimDegreesForAxis:(OMGlobusTrimAxis)axis {
+    return axis == OMGlobusTrimAxisEquator ? self.engine.equatorTrimDeg
+                                           : self.engine.orbitTrimDeg;
 }
 
-- (double)correctionSelectorAngleRadians {
-    return OMKnobSelectorAngles[(NSUInteger)_knobSelection];
-}
-
-- (void)selectCorrectionParameter:(NSInteger)index {
-    _knobSelection = MIN(2, MAX(0, index));
-    self.needsDisplay = YES;
-}
-
-- (double)correctionFraction {
-    OMGlobusConfiguration *cfg = self.engine.globusModel.configuration;
-    double value = 0.0;
-    if (_knobSelection == 0) value = (cfg.periodCorrectionMinutes + 5.0) / 10.0;
-    else if (_knobSelection == 1) value = (cfg.lambda0Deg + 180.0) / 360.0;
-    else value = cfg.alpha0Deg / 360.0;
-    return MIN(1.0, MAX(0.0, value));
-}
-
-- (double)correctionNeedleFraction {
-    return [self correctionFraction];
-}
-
-- (void)setCorrectionFraction:(double)fraction {
-    double clamped = MIN(1.0, MAX(0.0, fraction));
-    // Repeated identical updates rebuilt the circular track on every mouse
-    // move and made an already-clamped dial feel sticky.
-    if (fabs(clamped - [self correctionFraction]) < 1e-9) return;
-    OMGlobusConfiguration *cfg = self.engine.globusModel.configuration;
-    if (_knobSelection == 0) cfg.periodCorrectionMinutes = clamped * 10.0 - 5.0;
-    else if (_knobSelection == 1) cfg.lambda0Deg = clamped * 360.0 - 180.0;
-    else cfg.alpha0Deg = clamped * 360.0;
-    [self.engine applyConfiguration];
+- (void)setTrimDegrees:(double)degrees forAxis:(OMGlobusTrimAxis)axis {
+    if (isnan(degrees)) degrees = 0.0;
+    degrees = MAX(-180.0, MIN(180.0, degrees));
+    if (fabs(degrees - [self trimDegreesForAxis:axis]) < 1e-9) return;
+    if (axis == OMGlobusTrimAxisEquator) self.engine.equatorTrimDeg = degrees;
+    else self.engine.orbitTrimDeg = degrees;
     [self.engine update];
     self.needsDisplay = YES;
 }
 
-- (void)applyCorrectionDialDeltaDegrees:(CGFloat)delta {
+- (void)applyTrimDeltaDegrees:(CGFloat)delta forAxis:(OMGlobusTrimAxis)axis {
     if (delta == 0.0 || isnan(delta)) return;
-    [self setCorrectionFraction:[self correctionFraction] + OMDegToRad(delta) / OMKnobArcSweep];
+    [self setTrimDegrees:[self trimDegreesForAxis:axis] + delta forAxis:axis];
 }
 
-- (void)drawKnobsInRect:(NSRect)bounds {
+- (void)resetTrims {
+    self.engine.equatorTrimDeg = 0.0;
+    self.engine.orbitTrimDeg = 0.0;
+    [self.engine update];
+    self.needsDisplay = YES;
+}
+
+- (void)drawTrimKnobsInRect:(NSRect)bounds {
     CGFloat u = [self unit:bounds];
-    NSRect outer = [self knobRect:bounds];
-    OMGlobusConfiguration *cfg = self.engine.globusModel.configuration;
-    NSPoint oc = NSMakePoint(NSMidX(outer), NSMidY(outer));
-    CGFloat outerR = outer.size.width / 2.0;
-
-    NSDictionary *labAttrs = @{NSFontAttributeName: [NSFont systemFontOfSize:10.5 * u weight:NSFontWeightSemibold],
-                               NSForegroundColorAttributeName: [NSColor colorWithWhite:0.78 alpha:0.85],
-                               NSKernAttributeName: @(1.4 * u)};
+    NSDictionary *headingAttrs = @{NSFontAttributeName: [NSFont systemFontOfSize:10.5 * u weight:NSFontWeightSemibold],
+                                   NSForegroundColorAttributeName: [NSColor colorWithWhite:0.78 alpha:0.85],
+                                   NSKernAttributeName: @(1.4 * u)};
     OMDrawCenteredString(OMLoc(@"instrument.correction"),
-                         NSMakePoint(NSMidX(outer), NSMaxY(outer) + 12 * u), labAttrs);
+                         NSMakePoint((OMTrimKnobEquatorX + OMTrimKnobOrbitX) * 0.5 * u,
+                                     (OMTrimKnobY + OMTrimKnobDiameter * 0.5 + 30.0) * u),
+                         headingAttrs);
 
-    // Tick scale along the same lower semicircle used by the drag mapping.
-    for (NSInteger i = 0; i <= 20; i++) {
-        double a = OMKnobArcStart + OMKnobArcSweep * ((double)i / 20.0);
-        BOOL major = (i % 5 == 0);
-        CGFloat r0 = outerR + (major ? 10 : 7) * u;
-        CGFloat r1 = outerR + (major ? OMKnobTickReach : 12) * u;
-        NSBezierPath *tick = [NSBezierPath bezierPath];
-        [tick moveToPoint:NSMakePoint(oc.x + cos(a) * r0, oc.y + sin(a) * r0)];
-        [tick lineToPoint:NSMakePoint(oc.x + cos(a) * r1, oc.y + sin(a) * r1)];
-        [tick setLineWidth:(major ? 1.6 : 0.9) * u];
-        [[NSColor colorWithWhite:(major ? 0.85 : 0.55) alpha:0.75] setStroke];
-        [tick stroke];
+    NSDictionary *letterAttrs = @{NSFontAttributeName: [NSFont systemFontOfSize:13 * u weight:NSFontWeightBold],
+                                  NSForegroundColorAttributeName: [NSColor colorWithWhite:0.9 alpha:0.95]};
+    NSDictionary *readoutAttrs = @{NSFontAttributeName: [NSFont monospacedDigitSystemFontOfSize:10.5 * u weight:NSFontWeightMedium],
+                                   NSForegroundColorAttributeName: [NSColor colorWithCalibratedRed:1.0 green:0.78 blue:0.35 alpha:1]};
+
+    for (NSInteger i = 0; i < 2; i++) {
+        OMGlobusTrimAxis axis = (OMGlobusTrimAxis)i;
+        NSRect knob = [self trimKnobFrameForAxis:axis];
+        NSPoint c = NSMakePoint(NSMidX(knob), NSMidY(knob));
+        CGFloat R = knob.size.width / 2.0;
+        double trimDeg = [self trimDegreesForAxis:axis];
+        NSString *letter = axis == OMGlobusTrimAxisEquator
+            ? OMLoc(@"instrument.trim.equator") : OMLoc(@"instrument.trim.orbit");
+
+        // Tick ring: 12 detents, with a brighter index at the top (neutral).
+        for (NSInteger k = 0; k < 12; k++) {
+            double a = k * M_PI / 6.0;
+            BOOL major = (k % 3 == 0);
+            CGFloat r0 = R + 3 * u;
+            CGFloat r1 = R + (major ? 10 : 7) * u;
+            NSBezierPath *tick = [NSBezierPath bezierPath];
+            [tick moveToPoint:NSMakePoint(c.x + cos(a) * r0, c.y + sin(a) * r0)];
+            [tick lineToPoint:NSMakePoint(c.x + cos(a) * r1, c.y + sin(a) * r1)];
+            [tick setLineWidth:(major ? 1.5 : 0.9) * u];
+            [[NSColor colorWithWhite:(major ? 0.85 : 0.55) alpha:0.75] setStroke];
+            [tick stroke];
+        }
+        NSBezierPath *neutralTick = [NSBezierPath bezierPath];
+        [neutralTick moveToPoint:NSMakePoint(c.x, c.y + R + 8 * u)];
+        [neutralTick lineToPoint:NSMakePoint(c.x, c.y + R + 15 * u)];
+        [neutralTick setLineWidth:1.8 * u];
+        [[NSColor colorWithCalibratedRed:0.96 green:0.72 blue:0.28 alpha:0.95] setStroke];
+        [neutralTick stroke];
+
+        // Knurled metal knob.
+        NSBezierPath *ok = [NSBezierPath bezierPathWithOvalInRect:knob];
+        NSGradient *og = [[NSGradient alloc] initWithColorsAndLocations:
+                          [NSColor colorWithCalibratedWhite:0.62 alpha:1], 0.0,
+                          [NSColor colorWithCalibratedWhite:0.34 alpha:1], 0.35,
+                          [NSColor colorWithCalibratedWhite:0.16 alpha:1], 0.72,
+                          [NSColor colorWithCalibratedWhite:0.38 alpha:1], 1.0, nil];
+        [og drawInBezierPath:ok relativeCenterPosition:NSMakePoint(-0.35, 0.35)];
+
+        NSGraphicsContext *ctx = [NSGraphicsContext currentContext];
+        [ctx saveGraphicsState];
+        [ok addClip];
+        for (NSInteger k = 0; k < 72; k++) {
+            double a = k * 2.0 * M_PI / 72.0;
+            CGFloat rr0 = R * 0.84;
+            CGFloat rr1 = R;
+            NSBezierPath *ridge = [NSBezierPath bezierPath];
+            [ridge moveToPoint:NSMakePoint(c.x + cos(a) * rr0, c.y + sin(a) * rr0)];
+            [ridge lineToPoint:NSMakePoint(c.x + cos(a) * rr1, c.y + sin(a) * rr1)];
+            [ridge setLineWidth:1.2 * u];
+            [[NSColor colorWithWhite:(k % 2 ? 0.10 : 0.72) alpha:(k % 2 ? 0.4 : 0.16)] setStroke];
+            [ridge stroke];
+        }
+        [ctx restoreGraphicsState];
+
+        [[NSColor colorWithWhite:0.03 alpha:1] setStroke];
+        [ok setLineWidth:1.6 * u];
+        [ok stroke];
+
+        // Recessed face so the pointer reads against the metal.
+        NSRect faceRect = NSInsetRect(knob, R * 0.20, R * 0.20);
+        NSBezierPath *face = [NSBezierPath bezierPathWithOvalInRect:faceRect];
+        NSGradient *faceGrad = [[NSGradient alloc] initWithColorsAndLocations:
+                                [NSColor colorWithCalibratedWhite:0.14 alpha:1], 0.0,
+                                [NSColor colorWithCalibratedWhite:0.30 alpha:1], 1.0, nil];
+        [faceGrad drawInBezierPath:face relativeCenterPosition:NSMakePoint(-0.35, 0.4)];
+        [[NSColor colorWithWhite:0.04 alpha:1] setStroke];
+        [face setLineWidth:1.2 * u];
+        [face stroke];
+
+        // Neutral points up; positive trim turns clockwise, negative anticlockwise.
+        double pointerAngle = M_PI_2 - OMDegToRad(trimDeg);
+        [self drawPointerFrom:c radius:R - 7 * u angle:pointerAngle
+                        color:[NSColor colorWithCalibratedRed:1.0 green:0.82 blue:0.25 alpha:1]
+                        width:3.0 * u];
+        NSRect cap = NSMakeRect(c.x - 5 * u, c.y - 5 * u, 10 * u, 10 * u);
+        NSBezierPath *capPath = [NSBezierPath bezierPathWithOvalInRect:cap];
+        NSGradient *capGrad = [[NSGradient alloc] initWithColorsAndLocations:
+                               [NSColor colorWithCalibratedWhite:0.8 alpha:1], 0.0,
+                               [NSColor colorWithCalibratedWhite:0.25 alpha:1], 1.0, nil];
+        [capGrad drawInBezierPath:capPath angle:60];
+        [[NSColor colorWithWhite:0.05 alpha:1] setStroke];
+        [capPath setLineWidth:1 * u];
+        [capPath stroke];
+
+        OMDrawCenteredString(letter, NSMakePoint(c.x, NSMaxY(knob) + 12 * u), letterAttrs);
+
+        // Engraved readout window below each knob.
+        NSRect readoutRect = [self trimReadoutFrameForAxis:axis];
+        NSBezierPath *rb = [NSBezierPath bezierPathWithRoundedRect:readoutRect xRadius:4 * u yRadius:4 * u];
+        [[NSColor colorWithWhite:0.05 alpha:0.9] setFill];
+        [rb fill];
+        [[NSColor colorWithWhite:0.35 alpha:0.7] setStroke];
+        [rb setLineWidth:1 * u];
+        [rb stroke];
+        NSString *value = [NSString stringWithFormat:@"%@ %+.1f°", letter, trimDeg];
+        OMDrawCenteredString(value, NSMakePoint(NSMidX(readoutRect), NSMidY(readoutRect)), readoutAttrs);
     }
-    NSDictionary *scaleAttrs = @{NSFontAttributeName: [NSFont monospacedDigitSystemFontOfSize:8 * u weight:NSFontWeightMedium],
-                                 NSForegroundColorAttributeName: [NSColor colorWithWhite:0.7 alpha:0.8]};
-    OMDrawCenteredString(@"−5", NSMakePoint(oc.x - outerR - 18 * u, oc.y - 3 * u), scaleAttrs);
-    OMDrawCenteredString(@"+5", NSMakePoint(oc.x + outerR + 18 * u, oc.y - 3 * u), scaleAttrs);
-
-    // --- Outer knob: knurled edge ---
-    NSBezierPath *ok = [NSBezierPath bezierPathWithOvalInRect:outer];
-    NSGradient *og = [[NSGradient alloc] initWithColorsAndLocations:
-                      [NSColor colorWithCalibratedWhite:0.62 alpha:1], 0.0,
-                      [NSColor colorWithCalibratedWhite:0.34 alpha:1], 0.35,
-                      [NSColor colorWithCalibratedWhite:0.16 alpha:1], 0.72,
-                      [NSColor colorWithCalibratedWhite:0.38 alpha:1], 1.0, nil];
-    [og drawInBezierPath:ok relativeCenterPosition:NSMakePoint(-0.35, 0.35)];
-
-    // Knurling: radial ridges clipped to a ring
-    NSGraphicsContext *ctx = [NSGraphicsContext currentContext];
-    [ctx saveGraphicsState];
-    [ok addClip];
-    for (NSInteger i = 0; i < 96; i++) {
-        double a = i * 2.0 * M_PI / 96.0;
-        CGFloat rr0 = outerR * 0.86;
-        CGFloat rr1 = outerR;
-        NSBezierPath *ridge = [NSBezierPath bezierPath];
-        [ridge moveToPoint:NSMakePoint(oc.x + cos(a) * rr0, oc.y + sin(a) * rr0)];
-        [ridge lineToPoint:NSMakePoint(oc.x + cos(a) * rr1, oc.y + sin(a) * rr1)];
-        [ridge setLineWidth:1.4 * u];
-        [[NSColor colorWithWhite:(i % 2 ? 0.10 : 0.72) alpha:(i % 2 ? 0.4 : 0.16)] setStroke];
-        [ridge stroke];
-    }
-    [ctx restoreGraphicsState];
-
-    [[NSColor colorWithWhite:0.03 alpha:1] setStroke];
-    [ok setLineWidth:1.6 * u];
-    [ok stroke];
-
-    // --- Inner knob ---
-    NSRect innerRect = NSInsetRect(outer, outer.size.width * 0.27, outer.size.height * 0.27);
-    NSBezierPath *ik = [NSBezierPath bezierPathWithOvalInRect:innerRect];
-    NSGradient *ig = [[NSGradient alloc] initWithColorsAndLocations:
-                      [NSColor colorWithCalibratedWhite:0.78 alpha:1], 0.0,
-                      [NSColor colorWithCalibratedWhite:0.46 alpha:1], 0.45,
-                      [NSColor colorWithCalibratedWhite:0.25 alpha:1], 1.0, nil];
-    [ig drawInBezierPath:ik relativeCenterPosition:NSMakePoint(-0.4, 0.45)];
-    [[NSColor colorWithWhite:0.03 alpha:1] setStroke];
-    [ik setLineWidth:1.4 * u];
-    [ik stroke];
-
-    NSPoint ic = NSMakePoint(NSMidX(innerRect), NSMidY(innerRect));
-    CGFloat innerR = innerRect.size.width / 2.0;
-
-    // The outer needle follows the selected parameter, not just T. It is a
-    // value indicator on the lower semicircle, not a compass: T = 0 sits at
-    // the middle of the scale, straight down.
-    double outerAngle = OMKnobArcStart + OMKnobArcSweep * [self correctionFraction];
-    [self drawPointerFrom:oc radius:outerR - 6 * u angle:outerAngle
-                    color:[NSColor colorWithCalibratedRed:1.0 green:0.82 blue:0.25 alpha:1] width:3.0 * u];
-    double innerAngle = [self correctionSelectorAngleRadians];
-    [self drawPointerFrom:ic radius:innerR - 4 * u angle:innerAngle
-                    color:[NSColor colorWithCalibratedRed:0.95 green:0.2 blue:0.15 alpha:1] width:2.6 * u];
-
-    // Center cap
-    NSBezierPath *cap = [NSBezierPath bezierPathWithOvalInRect:NSMakeRect(ic.x - 5 * u, ic.y - 5 * u, 10 * u, 10 * u)];
-    NSGradient *capGrad = [[NSGradient alloc] initWithColorsAndLocations:
-                           [NSColor colorWithWhite:0.8 alpha:1], 0.0,
-                           [NSColor colorWithWhite:0.25 alpha:1], 1.0, nil];
-    [capGrad drawInBezierPath:cap angle:60];
-    [[NSColor colorWithWhite:0.05 alpha:1] setStroke];
-    [cap setLineWidth:1 * u];
-    [cap stroke];
-
-    // Labels С П Л around inner knob, matching the real faceplate: С at the
-    // top, П to the left, Л on the lower-left. None of them sits in the
-    // lower-semicircle path of the correction needle.
-    NSDictionary *sPl = @{NSFontAttributeName: [NSFont systemFontOfSize:11 * u weight:NSFontWeightBold],
-                          NSForegroundColorAttributeName: [NSColor colorWithWhite:0.9 alpha:0.95]};
-    OMDrawCenteredString(@"С", NSMakePoint(ic.x, ic.y + innerR + 10 * u), sPl);
-    OMDrawCenteredString(@"П", NSMakePoint(ic.x - innerR - 12 * u, ic.y), sPl);
-    OMDrawCenteredString(@"Л", NSMakePoint(ic.x - innerR - 9 * u, ic.y - innerR - 8 * u), sPl);
-
-    // Outer labels stay above the readout and below the tick scale.
-    NSDictionary *outerLab = @{NSFontAttributeName: [NSFont systemFontOfSize:8.5 * u weight:NSFontWeightSemibold],
-                               NSForegroundColorAttributeName: [NSColor colorWithWhite:0.72 alpha:0.9]};
-    OMDrawCenteredString(OMLoc(@"instrument.less"),
-                         NSMakePoint(oc.x - outerR - 30 * u, NSMinY(outer) - 22 * u), outerLab);
-    OMDrawCenteredString(OMLoc(@"instrument.more"),
-                         NSMakePoint(oc.x + outerR + 30 * u, NSMinY(outer) - 22 * u), outerLab);
-
-    // Engraved readout window
-    NSRect readoutRect = [self correctionReadoutRectForBounds:bounds];
-    NSBezierPath *rb = [NSBezierPath bezierPathWithRoundedRect:readoutRect xRadius:4 * u yRadius:4 * u];
-    [[NSColor colorWithWhite:0.05 alpha:0.9] setFill];
-    [rb fill];
-    [[NSColor colorWithWhite:0.35 alpha:0.7] setStroke];
-    [rb setLineWidth:1 * u];
-    [rb stroke];
-
-    NSDictionary *readout = @{NSFontAttributeName: [NSFont monospacedDigitSystemFontOfSize:10.5 * u weight:NSFontWeightMedium],
-                              NSForegroundColorAttributeName: [NSColor colorWithCalibratedRed:1.0 green:0.78 blue:0.35 alpha:1]};
-    NSString *sel = @[@"T", @"λ", @"α"][_knobSelection];
-    NSString *val = @"";
-    if (_knobSelection == 0) val = [NSString stringWithFormat:@"%+.2f min", cfg.periodCorrectionMinutes];
-    else if (_knobSelection == 1) val = [NSString stringWithFormat:@"%+.1f°", cfg.lambda0Deg];
-    else val = [NSString stringWithFormat:@"%+.1f°", cfg.alpha0Deg];
-    OMDrawCenteredString([NSString stringWithFormat:@"%@  %@", sel, val],
-                         NSMakePoint(NSMidX(readoutRect), NSMidY(readoutRect)), readout);
 }
 
 - (void)drawPointerFrom:(NSPoint)c radius:(double)r angle:(double)a color:(NSColor *)color width:(CGFloat)width {
@@ -1184,86 +1146,84 @@ static inline double OMRand01(void) {
 
 #pragma mark - Interaction
 
+- (NSInteger)trimAxisAtPoint:(NSPoint)p {
+    CGFloat u = [self unit:self.bounds];
+    for (NSInteger i = 0; i < 2; i++) {
+        NSRect knob = [self trimKnobFrameForAxis:(OMGlobusTrimAxis)i];
+        NSPoint c = NSMakePoint(NSMidX(knob), NSMidY(knob));
+        CGFloat reach = knob.size.width / 2.0 + 10.0 * u;
+        if (hypot(p.x - c.x, p.y - c.y) <= reach) return i;
+    }
+    return -1;
+}
+
 - (void)resetCursorRects {
     [super resetCursorRects];
-    NSRect bounds = self.bounds;
-    CGFloat u = [self unit:bounds];
-    NSRect knob = [self knobRect:bounds];
-    NSRect dragArea = NSInsetRect(knob, -24.0 * u, -24.0 * u);
-    [self addCursorRect:dragArea cursor:[NSCursor pointingHandCursor]];
+    CGFloat u = [self unit:self.bounds];
+    for (NSInteger i = 0; i < 2; i++) {
+        NSRect knob = [self trimKnobFrameForAxis:(OMGlobusTrimAxis)i];
+        NSRect dragArea = NSInsetRect(knob, -10.0 * u, -10.0 * u);
+        [self addCursorRect:dragArea cursor:[NSCursor pointingHandCursor]];
+    }
 }
 
-- (BOOL)beginCorrectionDialDragAtPoint:(NSPoint)p {
-    NSRect bounds = self.bounds;
-    CGFloat u = [self unit:bounds];
-    NSRect outer = [self knobRect:bounds];
-    NSRect innerRect = NSInsetRect(outer, outer.size.width * 0.27, outer.size.height * 0.27);
-    NSPoint oc = NSMakePoint(NSMidX(outer), NSMidY(outer));
-    NSPoint ic = NSMakePoint(NSMidX(innerRect), NSMidY(innerRect));
-
-    double dInner = hypot(p.x - ic.x, p.y - ic.y);
-    double dOuter = hypot(p.x - oc.x, p.y - oc.y);
-    if (dInner <= innerRect.size.width / 2.0) {
-        [self selectCorrectionParameter:(_knobSelection + 1) % 3]; // С / П / Л
-        return NO;
-    }
-    // Include the engraved tick ring: users naturally grab the scale itself,
-    // not only the metal knob. The lower arc is the one that moves the value.
-    double outerReach = outer.size.width / 2.0 + 24.0 * u;
-    if (dOuter <= outerReach && p.y <= oc.y + 8.0 * u) {
-        _draggingOuter = YES;
-        _lastDragAngle = atan2(p.y - oc.y, p.x - oc.x);
-        _accumulatedDragAngle = 0.0;
-        _dragStartFraction = [self correctionFraction];
-        return YES;
-    }
-    return NO;
+- (BOOL)beginTrimDragAtPoint:(NSPoint)p {
+    NSInteger axis = [self trimAxisAtPoint:p];
+    if (axis < 0) return NO;
+    NSRect knob = [self trimKnobFrameForAxis:(OMGlobusTrimAxis)axis];
+    NSPoint c = NSMakePoint(NSMidX(knob), NSMidY(knob));
+    _draggingTrim = YES;
+    _draggingTrimAxis = (OMGlobusTrimAxis)axis;
+    _lastTrimDragAngle = atan2(p.y - c.y, p.x - c.x);
+    _trimDragTravelRadians = 0.0;
+    return YES;
 }
 
-- (void)continueCorrectionDialDragToPoint:(NSPoint)p {
-    if (!_draggingOuter) return;
-    NSRect outer = [self knobRect:self.bounds];
-    NSPoint oc = NSMakePoint(NSMidX(outer), NSMidY(outer));
-    double a = atan2(p.y - oc.y, p.x - oc.x);
-    // The scale is defined in radians (OMKnobArcStart / OMKnobArcSweep), so
-    // accumulate the pointer's radians too. Mixing degrees into this value
-    // made a few pixels jump the whole parameter range.
-    double step = a - _lastDragAngle;
+- (void)continueTrimDragToPoint:(NSPoint)p {
+    if (!_draggingTrim) return;
+    NSRect knob = [self trimKnobFrameForAxis:_draggingTrimAxis];
+    NSPoint c = NSMakePoint(NSMidX(knob), NSMidY(knob));
+    double a = atan2(p.y - c.y, p.x - c.x);
+    double step = a - _lastTrimDragAngle;
     if (step > M_PI) step -= 2.0 * M_PI;
     if (step < -M_PI) step += 2.0 * M_PI;
-    // Keep the accumulated travel inside the range that can actually move the
-    // value from where the drag began. Without this, dragging past an end
-    // stores extra travel that must be unwound before the needle reverses.
-    double minTravel = -_dragStartFraction * OMKnobArcSweep;
-    double maxTravel = (1.0 - _dragStartFraction) * OMKnobArcSweep;
-    double candidate = _accumulatedDragAngle + step;
-    double clamped = MIN(maxTravel, MAX(minTravel, candidate));
-    if (clamped != candidate) {
-        // Leave the reference angle at the end stop rather than at the
-        // overshooting pointer, so the first move back moves the needle.
-        _lastDragAngle += clamped - _accumulatedDragAngle;
-    } else {
-        _lastDragAngle = a;
-    }
-    _accumulatedDragAngle = clamped;
-    [self setCorrectionFraction:_dragStartFraction
-                               + _accumulatedDragAngle / OMKnobArcSweep];
+    _lastTrimDragAngle = a;
+    _trimDragTravelRadians += fabs(step);
+    // One degree of knob rotation is one degree of trim; the pointer makes
+    // the same excursion, so the control never feels geared.
+    [self setTrimDegrees:[self trimDegreesForAxis:_draggingTrimAxis] + OMRadToDeg(step)
+                  forAxis:_draggingTrimAxis];
+}
+
+- (void)endTrimDrag {
+    if (!_draggingTrim) return;
+    BOOL tap = _trimDragTravelRadians < 0.025;
+    OMGlobusTrimAxis axis = _draggingTrimAxis;
+    _draggingTrim = NO;
+    if (tap) [self setTrimDegrees:0.0 forAxis:axis];
 }
 
 - (void)mouseDown:(NSEvent *)event {
     NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
-    if ([self beginCorrectionDialDragAtPoint:p]) return;
+    if ([self beginTrimDragAtPoint:p]) return;
     [super mouseDown:event];
 }
 
 - (void)mouseDragged:(NSEvent *)event {
-    NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
-    [self continueCorrectionDialDragToPoint:p];
+    if (_draggingTrim) {
+        NSPoint p = [self convertPoint:event.locationInWindow fromView:nil];
+        [self continueTrimDragToPoint:p];
+        return;
+    }
+    [super mouseDragged:event];
 }
 
 - (void)mouseUp:(NSEvent *)event {
-    (void)event;
-    _draggingOuter = NO;
+    if (_draggingTrim) {
+        [self endTrimDrag];
+        return;
+    }
+    [super mouseUp:event];
 }
 
 @end

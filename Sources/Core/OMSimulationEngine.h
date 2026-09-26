@@ -42,6 +42,12 @@ FOUNDATION_EXPORT NSString * const OMEngineDidResetNotification;
 @property (nonatomic, readonly) double sunLatitudeDeg;
 @property (nonatomic, readonly) double sunLongitudeDeg;
 
+// Manual globe trims set by the faceplate Э and О knobs. They move only the
+// dead-reckoning globus display; the 3D spacecraft and Earth scene remain on
+// the flown track.
+@property (nonatomic, assign) double equatorTrimDeg; // Э: -180 … +180
+@property (nonatomic, assign) double orbitTrimDeg;   // О: -180 … +180
+
 - (instancetype)initWithMission:(OMMission *)mission;
 
 // Rebuild the circular track from the mission and seed the instrument

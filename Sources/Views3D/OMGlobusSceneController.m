@@ -85,8 +85,8 @@ static simd_float3 OMGlobusCameraPosition(float yaw, float pitch, float distance
 @property (nonatomic, strong) SCNNode *domeNode;
 @property (nonatomic, strong) SCNNode *frameNode;          // rotates about housing axis X
 @property (nonatomic, strong) SCNNode *axisRodNode;        // polar axis rod, child of frame
-@property (nonatomic, strong) SCNNode *knobOuterNode;
-@property (nonatomic, strong) SCNNode *knobInnerNode;
+@property (nonatomic, strong) SCNNode *trimEquatorNode;
+@property (nonatomic, strong) SCNNode *trimOrbitNode;
 @property (nonatomic, strong) SCNText *longitudeText;
 @property (nonatomic, strong) SCNText *latitudeText;
 @property (nonatomic, strong) SCNText *orbitText;
@@ -603,37 +603,52 @@ static simd_float3 OMGlobusCameraPosition(float yaw, float pitch, float distance
                              initial:@"00.0" digitsSize:0.130
                                 color:[NSColor colorWithCalibratedWhite:0.97 alpha:1]];
 
-    // Concentric КОРРЕКЦИЯ knobs.
+    // Separate Э (equatorial longitude) and О (along-orbit) trim knobs,
+    // matching the two small knurled knobs under the globe on the real
+    // Voskhod panel.
     NSColor *knobColor = [NSColor colorWithCalibratedWhite:0.40 alpha:1];
-    SCNNode *outerMount = [SCNNode node];
-    outerMount.name = @"knobOuterMount";
-    outerMount.position = SCNVector3Make(-0.88, -0.59, 0.065);
-    outerMount.eulerAngles = SCNVector3Make(M_PI / 2.0, 0, 0);
-    _knobOuterNode = [OMSceneFactory knurledKnobWithRadius:0.155 height:0.085 color:knobColor];
-    _knobOuterNode.name = @"knobOuter";
-    [outerMount addChildNode:_knobOuterNode];
-    [_frontPanelNode addChildNode:outerMount];
+    SCNNode *equatorMount = [SCNNode node];
+    equatorMount.name = @"trimEquatorMount";
+    equatorMount.position = SCNVector3Make(-1.00, -0.60, 0.065);
+    equatorMount.eulerAngles = SCNVector3Make(M_PI / 2.0, 0, 0);
+    _trimEquatorNode = [OMSceneFactory knurledKnobWithRadius:0.105 height:0.075 color:knobColor];
+    _trimEquatorNode.name = @"trimEquatorKnob";
+    [equatorMount addChildNode:_trimEquatorNode];
+    [_frontPanelNode addChildNode:equatorMount];
 
-    SCNNode *innerMount = [SCNNode node];
-    innerMount.name = @"knobInnerMount";
-    innerMount.position = SCNVector3Make(-0.88, -0.59, 0.112);
-    innerMount.eulerAngles = SCNVector3Make(M_PI / 2.0, 0, 0);
-    _knobInnerNode = [OMSceneFactory knurledKnobWithRadius:0.083 height:0.095
-                                                     color:[NSColor colorWithCalibratedWhite:0.55 alpha:1]];
-    _knobInnerNode.name = @"knobInner";
-    [innerMount addChildNode:_knobInnerNode];
-    [_frontPanelNode addChildNode:innerMount];
+    SCNNode *orbitMount = [SCNNode node];
+    orbitMount.name = @"trimOrbitMount";
+    orbitMount.position = SCNVector3Make(-0.76, -0.60, 0.065);
+    orbitMount.eulerAngles = SCNVector3Make(M_PI / 2.0, 0, 0);
+    _trimOrbitNode = [OMSceneFactory knurledKnobWithRadius:0.105 height:0.075 color:knobColor];
+    _trimOrbitNode.name = @"trimOrbitKnob";
+    [orbitMount addChildNode:_trimOrbitNode];
+    [_frontPanelNode addChildNode:orbitMount];
 
     SCNNode *knobLabel = [OMSceneFactory textNodeWithString:OMLoc(@"globus3d.correction") size:0.042 color:labelColor];
     knobLabel.name = @"knobLabel";
-    knobLabel.position = SCNVector3Make(-0.88, -0.36, 0.035);
+    knobLabel.position = SCNVector3Make(-0.88, -0.40, 0.035);
     [_frontPanelNode addChildNode:knobLabel];
 
-    SCNNode *knobScale = [OMSceneFactory textNodeWithString:@"−5      С  П  Л      +5"
-                                                       size:0.026
+    SCNNode *equatorLabel = [OMSceneFactory textNodeWithString:OMLoc(@"instrument.trim.equator")
+                                                          size:0.052
+                                                         color:labelColor];
+    equatorLabel.name = @"trimEquatorLabel";
+    equatorLabel.position = SCNVector3Make(-1.00, -0.455, 0.035);
+    [_frontPanelNode addChildNode:equatorLabel];
+
+    SCNNode *orbitLabel = [OMSceneFactory textNodeWithString:OMLoc(@"instrument.trim.orbit")
+                                                       size:0.052
+                                                      color:labelColor];
+    orbitLabel.name = @"trimOrbitLabel";
+    orbitLabel.position = SCNVector3Make(-0.76, -0.455, 0.035);
+    [_frontPanelNode addChildNode:orbitLabel];
+
+    SCNNode *knobScale = [OMSceneFactory textNodeWithString:@"−180     0     +180"
+                                                       size:0.024
                                                       color:dimColor];
     knobScale.name = @"knobScale";
-    knobScale.position = SCNVector3Make(-0.88, -0.80, 0.035);
+    knobScale.position = SCNVector3Make(-0.88, -0.82, 0.035);
     [_frontPanelNode addChildNode:knobScale];
 
     // Corner screws.
@@ -704,6 +719,8 @@ static simd_float3 OMGlobusCameraPosition(float yaw, float pitch, float distance
     [self setTextNamed:@"latitudeLabel" string:OMLoc(@"globus3d.latitude")];
     [self setTextNamed:@"orbitsLabel" string:OMLoc(@"globus3d.orbits")];
     [self setTextNamed:@"knobLabel" string:OMLoc(@"globus3d.correction")];
+    [self setTextNamed:@"trimEquatorLabel" string:OMLoc(@"instrument.trim.equator")];
+    [self setTextNamed:@"trimOrbitLabel" string:OMLoc(@"instrument.trim.orbit")];
     [self setTextNamed:@"landingLabel" string:OMLoc(@"globus3d.landing")];
     [self setTextNamed:@"powerLabel" string:OMLoc(@"globus3d.power")];
     [self setTextNamed:@"makerText" string:OMLoc(@"globus3d.madein")];
@@ -917,19 +934,11 @@ static simd_float3 OMGlobusCameraPosition(float yaw, float pitch, float distance
     double i = OMDegToRad(gm.configuration.inclinationDeg);
     _axisRodNode.eulerAngles = SCNVector3Make(0, 0, -(M_PI / 2.0 - i));
 
-    // Working knobs. Both pointers stay on the lower semicircle, matching the
-    // 2D КОРРЕКЦИЯ scale: -90° at the left end, 0° at the bottom, +90° at the
-    // right end. Mapping λ across a full turn made the inner needle spin all
-    // the way around instead of traversing the engraved scale once.
-    double periodFraction = (gm.configuration.periodCorrectionMinutes + 5.0) / 10.0;
-    periodFraction = MIN(1.0, MAX(0.0, periodFraction));
-    double outerAngle = OMDegToRad(-90.0 + 180.0 * periodFraction);
-    _knobOuterNode.eulerAngles = SCNVector3Make(0, outerAngle, 0);
-
-    // The inner knob is the С/П/Л parameter selector, not a λ read-out. Park
-    // it at С (top) so its red pointer never reads as a compass needle; the
-    // outer knob still shows the correction value on the lower semicircle.
-    _knobInnerNode.eulerAngles = SCNVector3Make(0, M_PI, 0);
+    // Э and О trims: neutral points up, +90° right, −90° left, exactly like
+    // the separate calibration knobs on the faceplate. The 3D spacecraft and
+    // Earth scene stay on the untrimmed flown track.
+    _trimEquatorNode.eulerAngles = SCNVector3Make(0, M_PI - OMDegToRad(engine.equatorTrimDeg), 0);
+    _trimOrbitNode.eulerAngles = SCNVector3Make(0, M_PI - OMDegToRad(engine.orbitTrimDeg), 0);
 
     // Odometer digits.
     NSString *lonStr = [NSString stringWithFormat:@"%+06.1f", gm.longitudeDialDeg];

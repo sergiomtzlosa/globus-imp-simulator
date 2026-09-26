@@ -6,9 +6,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+typedef NS_ENUM(NSInteger, OMGlobusTrimAxis) {
+    OMGlobusTrimAxisEquator = 0, // Э: equatorial longitude trim
+    OMGlobusTrimAxisOrbit = 1,   // О: position along the orbit
+};
+
 // Faithful 2D rendering of the Globus IMP front face: rotating terrestrial
 // globe under a fixed crosshair, latitude/longitude drum counters, orbit
-// counter (ЧИСЛО ВИТКОВ), «место посадки» lamp, and working КОРРЕКЦИЯ knobs.
+// counter (ЧИСЛО ВИТКОВ), and the separate Э / О calibration knobs.
 @interface OMGlobusInstrumentView : NSView
 
 - (instancetype)initWithEngine:(OMSimulationEngine *)engine;
@@ -29,22 +34,23 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSUInteger routeOverlayPointCount;
 @property (nonatomic, readonly) NSRect routeOverlayBounds;
 
-// Correction dial hooks. The outer pointer maps the lower 180° scale to the
-// full range of the selected parameter (T, λ or α); the fraction drives the
-// needle. The inner С/П/Л selector points up/left/lower-left and selects a
-// parameter, so the dial is not a compass.
-@property (nonatomic, readonly) NSRect correctionDialBoundingFrame;
-@property (nonatomic, readonly) NSRect correctionKnobFrame;
-@property (nonatomic, readonly) NSInteger selectedCorrectionParameter; // 0=T, 1=λ, 2=α
-@property (nonatomic, readonly) double correctionNeedleFraction;        // 0…1
-- (void)selectCorrectionParameter:(NSInteger)index;
-- (void)applyCorrectionDialDeltaDegrees:(CGFloat)delta;
-// Point-based equivalents of mouseDown:/mouseDragged: so hit testing and
-// accumulated drag can be checked headlessly without a synthetic NSWindow.
-// Travel is clamped to the range remaining from the grab point, so reversing
-// direction after hitting either end moves the needle immediately.
-- (BOOL)beginCorrectionDialDragAtPoint:(NSPoint)point;
-- (void)continueCorrectionDialDragToPoint:(NSPoint)point;
+// Calibration-knob hooks. Each knob is a full-turn trim control mapped one-to-
+// one with the pointer angle: neutral (0°) points up, +90° right, −90° left.
+// Drag anywhere on the knob or its tick ring to turn it, or click without
+// dragging to return that trim to its detent. The trims move the mechanical
+// globe display only; the configuration sliders still own T / λ / α.
+@property (nonatomic, readonly) NSRect trimDialBoundingFrame;
+- (NSRect)trimKnobFrameForAxis:(OMGlobusTrimAxis)axis;
+- (NSRect)trimReadoutFrameForAxis:(OMGlobusTrimAxis)axis;
+- (double)trimDegreesForAxis:(OMGlobusTrimAxis)axis;
+- (void)setTrimDegrees:(double)degrees forAxis:(OMGlobusTrimAxis)axis;
+- (void)applyTrimDeltaDegrees:(CGFloat)delta forAxis:(OMGlobusTrimAxis)axis;
+// Point-based equivalents of mouseDown:/mouseDragged:/mouseUp: so hit testing
+// and drag/reset can be checked headlessly without a synthetic NSWindow.
+- (BOOL)beginTrimDragAtPoint:(NSPoint)point;
+- (void)continueTrimDragToPoint:(NSPoint)point;
+- (void)endTrimDrag;
+- (void)resetTrims;
 
 // Horizontal space reserved at the trailing edge by the 3D PiP and the
 // configuration aside. The reset control moves left so it stays clickable.

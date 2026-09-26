@@ -103,8 +103,9 @@
 "instrument.latitude" = "LATITUDE";
 "instrument.revolutions" = "REVOLUTIONS";
 "instrument.correction" = "CORRECTION";
-"instrument.less" = "LESS";
-"instrument.more" = "MORE";
+"instrument.trim.equator" = "Э";
+"instrument.trim.orbit" = "О";
+"instrument.trim.help" = "Э trims equatorial longitude; О trims position along the orbit. Drag a knob to turn it, or click it to reset that trim.";
 "instrument.resetZoom" = "Reset view";
 "instrument.resetZoom.tooltip" = "Reset the globe zoom and recenter the view (scroll to zoom)";
 "globus3d.accessibility" = "Globus IMP 3D device";
@@ -186,7 +187,7 @@
 • Gagarin route replays the whole Vostok 1 flight in about 26 seconds, switching chase, overview and nadir cameras. Any manual control stops it.
 
 VIEWS
-• Globus 2D is the historical faceplate. Scroll the mouse wheel over the globe to zoom; Reset view at the top right restores the default framing. The revolution drums read 00.0 at launch and only count from orbital insertion. The 3D button shows or hides the SceneKit model inset; drag its corner to resize, and use Reset inside it. The inset opens in a front-on orthographic view, so the green route projects to the same place as the flat 2D globe and both draw the identical measured route on the globe surface. Click the inner КОРРЕКЦИЯ knob to select T / λ / α, then drag the outer knob or its engraved scale along the lower arc for smooth full-range control. It is a correction indicator, not a compass: for T the scale runs −5 … 0 … +5, so T = 0 parks the yellow needle at the bottom, while the red С marker points up.
+• Globus 2D is the historical faceplate. Scroll the mouse wheel over the globe to zoom; Reset view at the top right restores the default framing. The revolution drums read 00.0 at launch and only count from orbital insertion. The 3D button shows or hides the SceneKit model inset; drag its corner to resize, and use Reset inside it. The inset opens in a front-on orthographic view, so the green route projects to the same place as the flat 2D globe and both draw the identical measured route on the globe surface. Turn the Э knob to trim equatorial longitude, or the О knob to move the dead-reckoning position along the orbit; the green route turns with the globe. A click without dragging returns that knob to its detent. T / λ / α remain in Configuration, where the period correction, node and starting angle are dialled in.
 • Vostok & Earth 3D shows the spacecraft over NASA Earth maps. Follow, Nadir and Overview form a camera tab on the left; Reset view sits on the right. Scroll or pinch to zoom, and drag to orbit: each mode keeps its own framing, wheel and pinch zoom work without a click, and Reset view restores only the active mode.
 • Missions holds the built-in preset and saved routes, with Load / Save As / Import / Export / Delete actions beneath the route list. Automated test-route artifacts are hidden from this sidebar.
 

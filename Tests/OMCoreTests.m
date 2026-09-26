@@ -138,6 +138,138 @@
                           @"launch legitimately fires again at MET 00:00:00");
 }
 
+#pragma mark - Э / О calibration trims
+
+- (void)testEquatorTrimRotatesDisplayLongitudeOnly {
+    OMMission *mission = [OMMission vostok1Preset];
+    OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:mission];
+    engine.clock.timeIntervalSince1970 = mission.startDateIntervalSince1970 + 1800.0;
+    [engine update];
+
+    OMGlobusModel *gm = engine.globusModel;
+    double baseLat = gm.displayLatitudeDeg;
+    double baseLon = gm.displayLongitudeDeg;
+    double baseFrame = gm.frameAngleDeg;
+    double baseKeplerLat = engine.keplerLatitudeDeg;
+    double baseKeplerLon = engine.keplerLongitudeDeg;
+
+    engine.equatorTrimDeg = 25.0;
+    [engine update];
+    XCTAssertEqualWithAccuracy(gm.displayLatitudeDeg, baseLat, 1e-9,
+                               @"Э does not change latitude");
+    XCTAssertEqualWithAccuracy(gm.displayLongitudeDeg, OMNorm180(baseLon + 25.0), 1e-9,
+                               @"Э shifts the displayed longitude east");
+    XCTAssertEqualWithAccuracy(gm.longitudeDialDeg, gm.displayLongitudeDeg, 1e-9,
+                               @"the longitude drum follows the trim");
+    XCTAssertEqualWithAccuracy(gm.frameAngleDeg, baseFrame, 1e-9,
+                               @"Э is a longitude rotation, not a frame rotation");
+    XCTAssertEqualWithAccuracy(engine.keplerLatitudeDeg, baseKeplerLat, 1e-9,
+                               @"the 3D spacecraft stays on the flown track");
+    XCTAssertEqualWithAccuracy(engine.keplerLongitudeDeg, baseKeplerLon, 1e-9);
+
+    OMVec3 sub = OMDirectionForLatLonDeg(gm.displayLatitudeDeg, gm.displayLongitudeDeg);
+    double z = gm.orientationRow2.x * sub.x + gm.orientationRow2.y * sub.y
+             + gm.orientationRow2.z * sub.z;
+    XCTAssertEqualWithAccuracy(z, 1.0, 1e-9, @"trimmed subpoint stays under the crosshair");
+
+    engine.equatorTrimDeg = 500.0;
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 180.0, 1e-9, @"Э upper stop");
+    engine.equatorTrimDeg = -500.0;
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, -180.0, 1e-9, @"Э lower stop");
+}
+
+- (void)testOrbitTrimMovesAlongTrackAndRevolutionCounter {
+    OMMission *mission = [OMMission vostok1Preset];
+    OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:mission];
+    double met = 3600.0;
+    engine.clock.timeIntervalSince1970 = mission.startDateIntervalSince1970 + met;
+    [engine update];
+
+    OMGlobusModel *gm = engine.globusModel;
+    double baseLat = gm.displayLatitudeDeg;
+    double baseLon = gm.displayLongitudeDeg;
+    double baseFrame = gm.frameAngleDeg;
+    double baseOrbit = (double)gm.orbitNumber + gm.orbitFraction;
+    double baseKeplerLat = engine.keplerLatitudeDeg;
+    double baseKeplerLon = engine.keplerLongitudeDeg;
+
+    double period = gm.configuration.effectivePeriodMinutes * 60.0;
+    double trimDeg = 36.0;                       // one tenth of a revolution
+    double trimSeconds = period * trimDeg / 360.0;
+    engine.orbitTrimDeg = trimDeg;
+    [engine update];
+
+    double expectedLat = 0.0, expectedLon = 0.0;
+    [engine.routeTrack subpointAtMET:met + trimSeconds
+                         latitudeDeg:&expectedLat
+                         longitudeDeg:&expectedLon
+               unwrappedLongitudeDeg:NULL
+                         altitudeKm:NULL];
+    XCTAssertEqualWithAccuracy(gm.displayLatitudeDeg, expectedLat, 1e-9,
+                               @"О samples the route later along the orbit");
+    XCTAssertEqualWithAccuracy(gm.displayLongitudeDeg, expectedLon, 1e-9);
+    XCTAssertGreaterThan(fabs(gm.displayLatitudeDeg - baseLat), 1e-6);
+    XCTAssertGreaterThan(fabs(gm.displayLongitudeDeg - baseLon), 1e-6);
+
+    double expectedOrbit = baseOrbit + trimDeg / 360.0;
+    XCTAssertEqual(gm.orbitNumber, (NSInteger)floor(expectedOrbit));
+    XCTAssertEqualWithAccuracy(gm.orbitFraction,
+                               expectedOrbit - floor(expectedOrbit), 1e-9,
+                               @"the revolution drum advances with О");
+    XCTAssertEqualWithAccuracy(OMNorm180(gm.frameAngleDeg - (baseFrame + trimDeg)),
+                               0.0, 1e-6,
+                               @"the mechanical frame rotates with О");
+
+    XCTAssertEqualWithAccuracy(engine.keplerLatitudeDeg, baseKeplerLat, 1e-9,
+                               @"the 3D spacecraft ignores О");
+    XCTAssertEqualWithAccuracy(engine.keplerLongitudeDeg, baseKeplerLon, 1e-9);
+
+    engine.orbitTrimDeg = 500.0;
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 180.0, 1e-9, @"О upper stop");
+    engine.orbitTrimDeg = -500.0;
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, -180.0, 1e-9, @"О lower stop");
+}
+
+- (void)testTrimmedLandingModeAndTrimResetOnLoad {
+    OMMission *mission = [OMMission vostok1Preset];
+    OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:mission];
+    engine.clock.timeIntervalSince1970 = mission.startDateIntervalSince1970 + 3000.0;
+    [engine setLandingMode:YES];
+    [engine update];
+
+    OMGlobusModel *gm = engine.globusModel;
+    double baseLandingLat = gm.landingLatitudeDeg;
+    double baseLandingLon = gm.landingLongitudeDeg;
+    engine.equatorTrimDeg = 30.0;
+    engine.orbitTrimDeg = 18.0;
+    [engine update];
+
+    XCTAssertEqualWithAccuracy(gm.displayLatitudeDeg, gm.landingLatitudeDeg, 1e-9);
+    XCTAssertEqualWithAccuracy(gm.displayLongitudeDeg, gm.landingLongitudeDeg, 1e-9);
+    XCTAssertGreaterThan(fabs(gm.landingLatitudeDeg - baseLandingLat), 1e-6,
+                         @"О moves the projected touchdown along the orbit");
+    XCTAssertGreaterThan(fabs(gm.landingLongitudeDeg - baseLandingLon), 1e-6);
+
+    OMVec3 land = OMDirectionForLatLonDeg(gm.landingLatitudeDeg, gm.landingLongitudeDeg);
+    double z = gm.orientationRow2.x * land.x + gm.orientationRow2.y * land.y
+             + gm.orientationRow2.z * land.z;
+    XCTAssertEqualWithAccuracy(z, 1.0, 1e-9,
+                               @"the trimmed landing point stays under the crosshair");
+
+    [engine loadMission:[OMMission vostok1Preset]];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 0.0, 1e-9,
+                               @"loading a mission resets Э");
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 0.0, 1e-9,
+                               @"loading a mission resets О");
+
+    engine.equatorTrimDeg = 12.0;
+    engine.orbitTrimDeg = -34.0;
+    [engine resetMissionToLaunch];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 0.0, 1e-9,
+                               @"reset to launch returns both knobs to detent");
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 0.0, 1e-9);
+}
+
 #pragma mark - Bundled Vostok 1 route
 
 // The bundled GeoJSON resources are the single source of truth for launch,

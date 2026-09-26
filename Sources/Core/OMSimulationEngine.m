@@ -162,6 +162,9 @@ static OMVec3 OMRoutePosition(OMMission *mission, OMRouteTrack *track, double t,
 
 - (void)loadMission:(OMMission *)mission {
     self.mission = mission;
+    // A new route starts with the calibration knobs at their detents.
+    self.equatorTrimDeg = 0.0;
+    self.orbitTrimDeg = 0.0;
     self.routeTrack = mission.groundTrackWaypoints.count
         ? [[OMRouteTrack alloc] initWithWaypoints:mission.groundTrackWaypoints] : nil;
     OMGlobusConfiguration *cfg = self.globusModel.configuration;
@@ -182,6 +185,8 @@ static OMVec3 OMRoutePosition(OMMission *mission, OMRouteTrack *track, double t,
     _firedEventCount = 0;
     _lastEventKind = nil;
     _retrofireActive = NO;
+    self.equatorTrimDeg = 0.0;
+    self.orbitTrimDeg = 0.0;
     [self setLandingMode:NO];
     [self update];
     [[NSNotificationCenter defaultCenter] postNotificationName:OMEngineDidResetNotification
@@ -236,7 +241,13 @@ static OMVec3 OMRoutePosition(OMMission *mission, OMRouteTrack *track, double t,
     // used by every mechanical readout, not just the circular-track fit.
     // The 3D spacecraft below stays on the smooth flown route.
     double instrumentMET = cfg.solenoidStepping ? floor(met) : met;
-    double trackT = self.mission.startDateIntervalSince1970 + instrumentMET;
+
+    // The О knob advances or retards the mechanical dead-reckoning position
+    // along the orbit. One full turn of the knob equals one orbital period.
+    // The 3D spacecraft below keeps the untrimmed MET and flown route.
+    double orbitTrimSeconds = self.orbitTrimDeg / 360.0 * [self.track periodSeconds];
+    double trimmedMET = instrumentMET + orbitTrimSeconds;
+    double trackT = self.mission.startDateIntervalSince1970 + trimmedMET;
 
     // --- Circular ground track (the mechanical device) ---
     double lat = 0, lon = 0, alpha = 0, orbit = 0;
@@ -309,7 +320,7 @@ static OMVec3 OMRoutePosition(OMMission *mission, OMRouteTrack *track, double t,
     OMGlobusConfiguration *gcfg = gm.configuration;
     double displayLat = lat, displayLon = lon;
     if (self.routeTrack) {
-        [self.routeTrack subpointAtMET:instrumentMET
+        [self.routeTrack subpointAtMET:trimmedMET
                            latitudeDeg:&displayLat
                            longitudeDeg:&displayLon
                  unwrappedLongitudeDeg:NULL
@@ -324,6 +335,12 @@ static OMVec3 OMRoutePosition(OMMission *mission, OMRouteTrack *track, double t,
         displayLat = lat + (self.mission.landingSiteLatitudeDeg - lat) * u;
         displayLon = OMLerpDegrees(lon, self.mission.landingSiteLongitudeDeg, u);
     }
+
+    // The Э knob offsets the dead-reckoning longitude: the whole globe turns
+    // under the fixed crosshair. It is applied to the landing projection too,
+    // so landing mode keeps the trimmed touchdown point centred.
+    displayLon = OMNorm180(displayLon + self.equatorTrimDeg);
+    landLon = OMNorm180(landLon + self.equatorTrimDeg);
 
     gm.landingLatitudeDeg = landLat;
     gm.landingLongitudeDeg = landLon;
@@ -361,6 +378,16 @@ static OMVec3 OMRoutePosition(OMMission *mission, OMRouteTrack *track, double t,
         [d engineDidUpdate:self];
     }
     [[NSNotificationCenter defaultCenter] postNotificationName:OMEngineDidUpdateNotification object:self];
+}
+
+- (void)setEquatorTrimDeg:(double)equatorTrimDeg {
+    if (isnan(equatorTrimDeg)) equatorTrimDeg = 0.0;
+    _equatorTrimDeg = MAX(-180.0, MIN(180.0, equatorTrimDeg));
+}
+
+- (void)setOrbitTrimDeg:(double)orbitTrimDeg {
+    if (isnan(orbitTrimDeg)) orbitTrimDeg = 0.0;
+    _orbitTrimDeg = MAX(-180.0, MIN(180.0, orbitTrimDeg));
 }
 
 - (void)setLandingMode:(BOOL)on {

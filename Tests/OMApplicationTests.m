@@ -24,7 +24,6 @@
 @interface OMGlobusInstrumentView (OMTesting)
 - (void)ensureTextures;
 - (void)rebuildGlobeIfNeeded;
-- (double)correctionSelectorAngleRadians;
 @end
 
 static NSView *OMFindViewWithIdentifier(NSView *root, NSString *identifier) {
@@ -513,7 +512,7 @@ static void OMAssertCenteredTransportButtons(NSView *root, NSArray<NSString *> *
     XCTAssertTrue(OMViewIsDescendant(globusView, instrument));
     XCTAssertNotNil(globusView.scene);
     for (NSString *name in @[@"housing", @"frontPanel", @"globe", @"routeTrack", @"dome", @"crosshair",
-                             @"frame", @"axisRod", @"knobOuter", @"knobInner", @"camera", @"bezel"]) {
+                             @"frame", @"axisRod", @"trimEquatorKnob", @"trimOrbitKnob", @"camera", @"bezel"]) {
         XCTAssertNotNil(OMFindNodeNamed(globusView.scene.rootNode, name), @"missing 3D node %@", name);
     }
     SCNNode *globe = OMFindNodeNamed(globusView.scene.rootNode, @"globe");
@@ -750,103 +749,123 @@ static void OMAssertCenteredTransportButtons(NSView *root, NSArray<NSString *> *
     [wc close];
 }
 
-- (void)testCorrectionDialFitsSeamAndReachesAllValues {
+- (void)testTrimKnobsFitSeamAndDriveEngineTrims {
     OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:[OMMission vostok1Preset]];
     [engine update];
     OMGlobusInstrumentView *instrument = [[OMGlobusInstrumentView alloc] initWithEngine:engine];
     NSRect bounds = instrument.bounds;
     CGFloat u = MIN(NSWidth(bounds) / 1080.0, NSHeight(bounds) / 720.0);
     NSRect seam = NSInsetRect(bounds, 22.0 * u, 22.0 * u);
-    NSRect dial = instrument.correctionDialBoundingFrame;
-    XCTAssertGreaterThan(NSMinX(dial), NSMinX(seam), @"dial clears the left seam");
-    XCTAssertGreaterThan(NSMinY(dial), NSMinY(seam), @"readout clears the bottom seam");
-    XCTAssertLessThan(NSMaxX(dial), NSMaxX(seam), @"dial clears the right seam");
-    XCTAssertLessThan(NSMaxY(dial), NSMaxY(seam), @"dial clears the top seam");
+    NSRect dial = instrument.trimDialBoundingFrame;
+    XCTAssertGreaterThan(NSMinX(dial), NSMinX(seam), @"trim knobs clear the left seam");
+    XCTAssertGreaterThan(NSMinY(dial), NSMinY(seam), @"trim readouts clear the bottom seam");
+    XCTAssertLessThan(NSMaxX(dial), NSMaxX(seam), @"trim knobs clear the right seam");
+    XCTAssertLessThan(NSMaxY(dial), NSMaxY(seam), @"trim heading clears the top seam");
+
+    NSRect equatorKnob = [instrument trimKnobFrameForAxis:OMGlobusTrimAxisEquator];
+    NSRect orbitKnob = [instrument trimKnobFrameForAxis:OMGlobusTrimAxisOrbit];
+    XCTAssertFalse(NSIntersectsRect(equatorKnob, orbitKnob),
+                   @"Э and О are separate physical knobs");
+    XCTAssertEqualWithAccuracy(NSMidY(equatorKnob), NSMidY(orbitKnob), 1e-9,
+                               @"the two calibration knobs sit on one row");
 
     OMGlobusConfiguration *cfg = engine.globusModel.configuration;
-    [instrument selectCorrectionParameter:0];
-    [instrument applyCorrectionDialDeltaDegrees:-1000.0];
-    XCTAssertEqualWithAccuracy(cfg.periodCorrectionMinutes, -5.0, 1e-9, @"T minimum");
-    XCTAssertEqualWithAccuracy(instrument.correctionNeedleFraction, 0.0, 1e-9);
-    [instrument applyCorrectionDialDeltaDegrees:180.0];
-    XCTAssertEqualWithAccuracy(cfg.periodCorrectionMinutes, 5.0, 1e-9, @"T maximum");
-    XCTAssertEqualWithAccuracy(instrument.correctionNeedleFraction, 1.0, 1e-9);
+    double period = cfg.periodCorrectionMinutes;
+    double lambda = cfg.lambda0Deg;
+    double alpha = cfg.alpha0Deg;
 
-    [instrument selectCorrectionParameter:1];
-    [instrument applyCorrectionDialDeltaDegrees:-1000.0];
-    XCTAssertEqualWithAccuracy(cfg.lambda0Deg, -180.0, 1e-9, @"λ minimum");
-    XCTAssertEqualWithAccuracy(instrument.correctionNeedleFraction, 0.0, 1e-9);
-    [instrument applyCorrectionDialDeltaDegrees:180.0];
-    XCTAssertEqualWithAccuracy(cfg.lambda0Deg, 180.0, 1e-9, @"λ maximum");
-    XCTAssertEqualWithAccuracy(instrument.correctionNeedleFraction, 1.0, 1e-9);
-
-    [instrument selectCorrectionParameter:2];
-    [instrument applyCorrectionDialDeltaDegrees:-1000.0];
-    XCTAssertEqualWithAccuracy(cfg.alpha0Deg, 0.0, 1e-9, @"α minimum");
-    XCTAssertEqualWithAccuracy(instrument.correctionNeedleFraction, 0.0, 1e-9);
-    [instrument applyCorrectionDialDeltaDegrees:180.0];
-    XCTAssertEqualWithAccuracy(cfg.alpha0Deg, 360.0, 1e-9, @"α maximum");
-    XCTAssertEqualWithAccuracy(instrument.correctionNeedleFraction, 1.0, 1e-9);
-
-    // Grab the engraved scale outside the metal knob and sweep the lower arc
-    // in small steps, then reverse. The needle must track every step and move
-    // immediately after an overshoot past the end stop. Point hooks keep this
-    // headless; a synthetic NSWindow made the SceneKit-backed view tear down
-    // unpredictably in the unit-test process.
-    [instrument selectCorrectionParameter:0];
-    [instrument applyCorrectionDialDeltaDegrees:1000.0]; // fraction 1 at right
-    NSRect knob = instrument.correctionKnobFrame;
-    NSPoint center = NSMakePoint(NSMidX(knob), NSMidY(knob));
-    CGFloat radius = NSWidth(knob) / 2.0 + 10.0 * u;
-    NSPoint (^scalePoint)(double) = ^NSPoint(double angle) {
-        return NSMakePoint(center.x + cos(angle) * radius,
-                           center.y + sin(angle) * radius);
-    };
-    const NSInteger steps = 24;
-    XCTAssertTrue([instrument beginCorrectionDialDragAtPoint:scalePoint(0.0)],
-                  @"the engraved scale is grabbable outside the metal knob");
-    for (NSInteger i = 1; i <= steps; i++) {
-        double angle = -M_PI * (double)i / (double)steps;
-        [instrument continueCorrectionDialDragToPoint:scalePoint(angle)];
-        XCTAssertEqualWithAccuracy(cfg.periodCorrectionMinutes,
-                                   5.0 - 10.0 * (double)i / (double)steps, 1e-9,
-                                   @"lower-arc step %ld moves smoothly", (long)i);
+    for (NSInteger i = 0; i < 2; i++) {
+        OMGlobusTrimAxis axis = (OMGlobusTrimAxis)i;
+        XCTAssertEqualWithAccuracy([instrument trimDegreesForAxis:axis], 0.0, 1e-9,
+                                   @"a fresh instrument starts at the detent");
+        [instrument applyTrimDeltaDegrees:90.0 forAxis:axis];
+        XCTAssertEqualWithAccuracy([instrument trimDegreesForAxis:axis], 90.0, 1e-9);
+        [instrument applyTrimDeltaDegrees:1000.0 forAxis:axis];
+        XCTAssertEqualWithAccuracy([instrument trimDegreesForAxis:axis], 180.0, 1e-9,
+                                   @"trim upper stop");
+        [instrument applyTrimDeltaDegrees:-1000.0 forAxis:axis];
+        XCTAssertEqualWithAccuracy([instrument trimDegreesForAxis:axis], -180.0, 1e-9,
+                                   @"trim lower stop");
     }
 
-    // Drag past the left end stop, then reverse by a single step. The extra
-    // travel must not be stored and replayed as a jump.
-    [instrument continueCorrectionDialDragToPoint:scalePoint(-M_PI - M_PI / 9.0)];
-    XCTAssertEqualWithAccuracy(cfg.periodCorrectionMinutes, -5.0, 1e-9,
-                               @"overshoot stays at the end stop");
-    for (NSInteger i = steps - 1; i >= 0; i--) {
-        double angle = -M_PI * (double)i / (double)steps;
-        [instrument continueCorrectionDialDragToPoint:scalePoint(angle)];
-        XCTAssertEqualWithAccuracy(cfg.periodCorrectionMinutes,
-                                   5.0 - 10.0 * (double)i / (double)steps, 1e-9,
-                                   @"reversing step %ld moves immediately", (long)i);
-    }
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, -180.0, 1e-9);
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, -180.0, 1e-9);
+    XCTAssertEqualWithAccuracy(cfg.periodCorrectionMinutes, period, 1e-9,
+                               @"the Э / О knobs do not touch Configuration T");
+    XCTAssertEqualWithAccuracy(cfg.lambda0Deg, lambda, 1e-9,
+                               @"the Э / О knobs do not touch Configuration λ");
+    XCTAssertEqualWithAccuracy(cfg.alpha0Deg, alpha, 1e-9,
+                               @"the Э / О knobs do not touch Configuration α");
+
+    [instrument resetTrims];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 0.0, 1e-9);
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 0.0, 1e-9);
+
+    // A longitude-only trim must invalidate the cached globe bitmap; using
+    // the frame angle alone would leave the map looking unchanged.
+    [instrument ensureTextures];
+    [instrument rebuildGlobeIfNeeded];
+    NSUInteger generation = instrument.globeImageGeneration;
+    [instrument setTrimDegrees:12.0 forAxis:OMGlobusTrimAxisEquator];
+    [instrument rebuildGlobeIfNeeded];
+    XCTAssertGreaterThan(instrument.globeImageGeneration, generation,
+                         @"Э-only changes rebuild the globe image");
+    [instrument resetTrims];
 }
 
-- (void)testCorrectionSelectorMatchesVoskhodPanel {
+- (void)testTrimKnobDragTracksPointerAndClickResets {
     OMSimulationEngine *engine = [[OMSimulationEngine alloc] initWithMission:[OMMission vostok1Preset]];
     [engine update];
     OMGlobusInstrumentView *instrument = [[OMGlobusInstrumentView alloc] initWithEngine:engine];
+    CGFloat u = MIN(NSWidth(instrument.bounds) / 1080.0,
+                    NSHeight(instrument.bounds) / 720.0);
 
-    // The real faceplate puts С at the top, П to the left and Л on the
-    // lower-left. The default С selection therefore points north (up); the
-    // yellow value needle is separate and rests at the bottom for T = 0.
-    [instrument selectCorrectionParameter:0];
-    XCTAssertEqualWithAccuracy([instrument correctionSelectorAngleRadians], M_PI_2, 1e-9,
-                               @"С points up/north");
-    [instrument selectCorrectionParameter:1];
-    XCTAssertEqualWithAccuracy([instrument correctionSelectorAngleRadians], M_PI, 1e-9,
-                               @"П points left");
-    [instrument selectCorrectionParameter:2];
-    XCTAssertEqualWithAccuracy([instrument correctionSelectorAngleRadians], 5.0 * M_PI / 4.0, 1e-9,
-                               @"Л points to the lower-left");
+    NSRect knob = [instrument trimKnobFrameForAxis:OMGlobusTrimAxisEquator];
+    NSPoint center = NSMakePoint(NSMidX(knob), NSMidY(knob));
+    CGFloat radius = NSWidth(knob) / 2.0 + 10.0 * u;
+    NSPoint (^pointAt)(double) = ^NSPoint(double angle) {
+        return NSMakePoint(center.x + cos(angle) * radius,
+                           center.y + sin(angle) * radius);
+    };
 
-    [instrument selectCorrectionParameter:0];
-    XCTAssertEqual(instrument.selectedCorrectionParameter, 0);
+    XCTAssertTrue([instrument beginTrimDragAtPoint:pointAt(0.0)],
+                  @"the engraved tick ring is grabbable outside the metal knob");
+    [instrument continueTrimDragToPoint:pointAt(M_PI_4)];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 45.0, 1e-6,
+                               @"a quarter-turn drag is 45° of trim");
+    [instrument continueTrimDragToPoint:pointAt(M_PI_2)];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 90.0, 1e-6);
+    [instrument endTrimDrag];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 90.0, 1e-6,
+                               @"a real drag does not snap back to the detent");
+
+    // A click without travel is the reset gesture for that knob. The orbit
+    // trim must not move when the equator knob is reset.
+    [instrument applyTrimDeltaDegrees:20.0 forAxis:OMGlobusTrimAxisOrbit];
+    XCTAssertTrue([instrument beginTrimDragAtPoint:center]);
+    [instrument endTrimDrag];
+    XCTAssertEqualWithAccuracy(engine.equatorTrimDeg, 0.0, 1e-9,
+                               @"clicking Э returns it to neutral");
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 20.0, 1e-9,
+                               @"the other knob keeps its setting");
+
+    // Dragging to an end stop and reversing must respond immediately.
+    NSRect orbitKnob = [instrument trimKnobFrameForAxis:OMGlobusTrimAxisOrbit];
+    NSPoint orbitCenter = NSMakePoint(NSMidX(orbitKnob), NSMidY(orbitKnob));
+    CGFloat orbitRadius = NSWidth(orbitKnob) / 2.0 + 10.0 * u;
+    NSPoint (^orbitPointAt)(double) = ^NSPoint(double angle) {
+        return NSMakePoint(orbitCenter.x + cos(angle) * orbitRadius,
+                           orbitCenter.y + sin(angle) * orbitRadius);
+    };
+    [instrument setTrimDegrees:170.0 forAxis:OMGlobusTrimAxisOrbit];
+    XCTAssertTrue([instrument beginTrimDragAtPoint:orbitPointAt(0.0)]);
+    [instrument continueTrimDragToPoint:orbitPointAt(M_PI / 18.0)];
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 180.0, 1e-6,
+                               @"overshoot clamps at the stop");
+    [instrument continueTrimDragToPoint:orbitPointAt(0.0)];
+    XCTAssertEqualWithAccuracy(engine.orbitTrimDeg, 170.0, 1e-5,
+                               @"reversing leaves the stop immediately");
+    [instrument endTrimDrag];
 }
 
 - (void)testGlobus3DHasNoXRayControls {
@@ -1104,36 +1123,49 @@ static void OMAssertCenteredTransportButtons(NSView *root, NSArray<NSString *> *
     XCTAssertEqualWithAccuracy(offset.x, 0.0f, 1e-6);
     XCTAssertEqualWithAccuracy(offset.y, 0.0f, 1e-6);
 
-    // The 3D outer pointer must traverse the lower semicircle once, like the
-    // 2D engraved scale, instead of spinning a full 360° turn. The inner knob
-    // is the С/П/Л selector, so it stays parked at С (top) while λ changes.
-    OMGlobusConfiguration *knobConfig = engine.globusModel.configuration;
-    SCNNode *outerKnob = OMFindNodeNamed(view.scene.rootNode, @"knobOuter");
-    SCNNode *innerKnob = OMFindNodeNamed(view.scene.rootNode, @"knobInner");
-    XCTAssertNotNil(outerKnob);
-    XCTAssertNotNil(innerKnob);
-    SCNNode *innerPointer = OMFindNodeNamed(innerKnob, @"pointer");
-    XCTAssertNotNil(innerPointer);
+    // The separate Э and О pointers mirror the 2D trims: neutral points up,
+    // +90° right and −90° left. They are instrument knobs only; the engine's
+    // 3D spacecraft state must not move.
+    SCNNode *equatorKnob = OMFindNodeNamed(view.scene.rootNode, @"trimEquatorKnob");
+    SCNNode *orbitKnob = OMFindNodeNamed(view.scene.rootNode, @"trimOrbitKnob");
+    XCTAssertNotNil(equatorKnob);
+    XCTAssertNotNil(orbitKnob);
+    SCNNode *equatorPointer = OMFindNodeNamed(equatorKnob, @"pointer");
+    SCNNode *orbitPointer = OMFindNodeNamed(orbitKnob, @"pointer");
+    XCTAssertNotNil(equatorPointer);
+    XCTAssertNotNil(orbitPointer);
 
-    knobConfig.periodCorrectionMinutes = -5.0;
-    knobConfig.lambda0Deg = -180.0;
+    engine.equatorTrimDeg = 0.0;
+    engine.orbitTrimDeg = 0.0;
     [controller stepSceneAtTime:0.0];
-    XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, -M_PI_2, 1e-5);
-    XCTAssertEqualWithAccuracy(fabs(innerKnob.eulerAngles.y), M_PI, 1e-5);
-    XCTAssertGreaterThan(innerPointer.simdWorldPosition.y - innerKnob.simdWorldPosition.y, 0.01f,
-                         @"the inner pointer parks at С, pointing up not down");
+    XCTAssertEqualWithAccuracy(fabs(equatorKnob.eulerAngles.y), M_PI, 1e-5,
+                               @"neutral Э points up");
+    XCTAssertEqualWithAccuracy(fabs(orbitKnob.eulerAngles.y), M_PI, 1e-5,
+                               @"neutral О points up");
 
-    knobConfig.periodCorrectionMinutes = 0.0;
-    knobConfig.lambda0Deg = 0.0;
+    double baseKeplerLat = engine.keplerLatitudeDeg;
+    double baseKeplerLon = engine.keplerLongitudeDeg;
+    engine.equatorTrimDeg = 90.0;
+    engine.orbitTrimDeg = -90.0;
     [controller stepSceneAtTime:0.0];
-    XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, 0.0, 1e-5);
-    XCTAssertEqualWithAccuracy(fabs(innerKnob.eulerAngles.y), M_PI, 1e-5);
+    XCTAssertEqualWithAccuracy(equatorKnob.eulerAngles.y, M_PI_2, 1e-5,
+                               @"+90° trim points right");
+    XCTAssertGreaterThan(equatorPointer.simdWorldPosition.x - equatorKnob.simdWorldPosition.x,
+                         0.01f);
+    XCTAssertEqualWithAccuracy(orbitKnob.eulerAngles.y, 3.0 * M_PI_2, 1e-5,
+                               @"−90° trim points left");
+    XCTAssertLessThan(orbitPointer.simdWorldPosition.x - orbitKnob.simdWorldPosition.x,
+                      -0.01f);
+    XCTAssertEqualWithAccuracy(engine.keplerLatitudeDeg, baseKeplerLat, 1e-9,
+                               @"3D knobs do not move the spacecraft");
+    XCTAssertEqualWithAccuracy(engine.keplerLongitudeDeg, baseKeplerLon, 1e-9);
 
-    knobConfig.periodCorrectionMinutes = 5.0;
-    knobConfig.lambda0Deg = 180.0;
+    engine.equatorTrimDeg = 180.0;
+    engine.orbitTrimDeg = 180.0;
     [controller stepSceneAtTime:0.0];
-    XCTAssertEqualWithAccuracy(outerKnob.eulerAngles.y, M_PI_2, 1e-5);
-    XCTAssertEqualWithAccuracy(fabs(innerKnob.eulerAngles.y), M_PI, 1e-5);
+    XCTAssertEqualWithAccuracy(fabs(equatorKnob.eulerAngles.y), 0.0, 1e-5,
+                               @"±180° points down");
+    XCTAssertEqualWithAccuracy(fabs(orbitKnob.eulerAngles.y), 0.0, 1e-5);
 }
 
 - (void)testLookAtMatrixFacesTarget {

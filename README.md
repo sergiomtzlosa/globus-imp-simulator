@@ -28,14 +28,14 @@ open GlobusIMPSimulator.xcodeproj
   digit). It reads `00.0` at launch, stays there before orbital insertion and
   counts completed revolutions afterwards,
   day/night terminator shading, the green printed Vostok 1 route under the
-  crosshair, and **working КОРРЕКЦИЯ knobs** (click the
-  inner knob to select С/П/Л, drag the outer knob or its engraved scale along
-  the lower arc to cover the full T / λ / α range smoothly). The dial is a
-  correction-parameter indicator, not a compass: for T its lower semicircle
-  runs −5 … 0 … +5, so the default T = 0 parks the yellow value needle at the
-  bottom, while the red inner pointer rests at the top (north) for the default
-  С selection, matching the Voskhod faceplate. The dial, ticks,
-  labels and readout fit inside the recessed panel seam. Scroll the mouse wheel
+  crosshair, and **working Э / О calibration knobs**. The Э knob offsets the
+  dead-reckoning longitude; the О knob advances or retards the mechanical
+  position along the orbit, turning the printed route beneath the crosshair.
+  Both are full-turn trims with their own readouts and detents: drag a knob to
+  turn it, or click it without dragging to return that trim to zero. The
+  period, node and starting angle (T / λ / α) stay in Configuration, where
+  they belong. The two knobs, tick rings, labels and readouts fit inside the
+  recessed panel seam. Scroll the mouse wheel
   over the instrument to zoom the
   globe; the default-style Reset view button at the top right restores zoom and
   center. The retired E/LS rocker and
@@ -160,13 +160,18 @@ open GlobusIMPSimulator.xcodeproj
 
 ## The authentic math
 
-The instrument's own circular-track model remains available for custom routes
-and the КОРРЕКЦИЯ controls:
+The instrument's own circular-track model remains available for custom routes,
+the Configuration T / λ / α controls and the faceplate Э / О trims:
 
 ```
 lat = asin(sin i · sin(2πt/T))
 lon = atan2(cos i · sin θ, cos θ) + Ω⊕ · t + λ0
 ```
+
+The Э trim adds directly to the displayed longitude. The О trim shifts the
+mechanical sample time by trim/360 of an orbital period, so it moves both the
+globe position and the revolution-counter fraction without touching the 3D
+spacecraft state.
 
 The Vostok 1 preset, however, follows the bundled measured route in
 `Resources/route.json` (named events), `Resources/route-interpolated.json`
