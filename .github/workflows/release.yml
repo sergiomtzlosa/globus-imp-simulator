@@ -29,6 +29,15 @@ jobs:
           xcodebuild -version
           xcode-select -p
 
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate
+          echo "✓ Generated $PROJECT_NAME"
+
       - name: Cache DerivedData
         uses: actions/cache@v4
         with:
