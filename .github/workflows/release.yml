@@ -129,15 +129,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            ${{ env.APP_NAME }}-${{ github.ref_name }}-macos.zip
-            ${{ env.APP_NAME }}-${{ github.ref_name }}-source.tar.gz
+            ${{ env.APP_NAME }}-*-macos.zip
+            ${{ env.APP_NAME }}-*-source.tar.gz
             checksums.txt
           generate_release_notes: true
           fail_on_unmatched_files: true
           body: |
             ## Installation
             
-            Download `${{ env.APP_NAME }}-${{ github.ref_name }}-macos.zip` and extract it.
+            Download the macOS zip file and extract it.
             
             ## Checksums
             
